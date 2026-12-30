@@ -13,9 +13,15 @@ venv/
 /pip-install-*/
 /pip-unpack-*/
 .env
+.env.*
+!.env.example
 var/
 data/raw/swin/_fetch_log.json
 *.sqlite3
 *.db
 .DS_Store
 Thumbs.db
+
+# Local handoff notes: kept in the working tree, never pushed to GitHub.
+/AGENTS.md
+/docs/HANDOFF.md

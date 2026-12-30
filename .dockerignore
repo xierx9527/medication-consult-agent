@@ -13,3 +13,6 @@ __pycache__
 *.pyc
 *.db
 .env
+.env.*
+AGENTS.md
+docs/HANDOFF.md

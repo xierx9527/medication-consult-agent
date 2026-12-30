@@ -130,6 +130,7 @@ docker compose up --build
 - 全局 `C:/Users/HP/.gitconfig` 设置了 `http.sslVerify=false`，这是 GCM 的 TLS 警告来源；不要在未征得用户同意时改全局配置。
 - 本机 Docker Desktop 未启动；`docker compose config` 可跑，`docker compose up` 尚未验证。
 - 界面细节修复备忘：长答案自动滚动到回答顶部；药品详情模态框使用显式 `top/right/bottom/left:0`（`inset:0` 在旧 Chromium 下曾导致定位异常）。
+- PyCharm 打开项目后会生成 `.venv/`、`.idea/` 和临时 `pip-*` 目录；`requirements.txt` 没有第三方包，虚拟环境为空也能运行。上述目录已在 `.gitignore` / `.dockerignore` 中忽略；根目录若出现随机 `tmp*` 锁文件，通常是 PyCharm 正在安装/初始化，等它结束后再清理，不要提交。
 
 ## 6. 建议留给用户的新会话模板
 

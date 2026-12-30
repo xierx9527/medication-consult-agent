@@ -6,6 +6,12 @@ __pycache__/
 .ruff_cache/
 .venv/
 venv/
+.idea/
+.vscode/
+/pip-build-tracker-*/
+/pip-ephem-wheel-cache-*/
+/pip-install-*/
+/pip-unpack-*/
 .env
 var/
 data/raw/swin/_fetch_log.json
@@ -13,4 +19,3 @@ data/raw/swin/_fetch_log.json
 *.db
 .DS_Store
 Thumbs.db
-

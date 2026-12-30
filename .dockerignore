@@ -2,6 +2,9 @@
 .github
 .venv
 venv
+.idea
+.vscode
+pip-*
 var
 tests
 docs
@@ -10,4 +13,3 @@ __pycache__
 *.pyc
 *.db
 .env
-

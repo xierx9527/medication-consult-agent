@@ -1,69 +1,85 @@
 # 用药说明书助手
 
-面向家庭用药场景的**说明书检索 + 相互作用校验 + 安全护栏** RAG 应用。首版刻意采用“受控生成”而不是让通用大模型自由回答：每条说明书事实都来自已收录的原文片段，并带厂家、批准文号、现行版本日期、章节和来源链接；通用安全提醒与说明书事实分开标注。
+**v0.1.0 · 面向家庭用药场景的说明书检索与安全用药助手**
 
-> **安全声明**：本项目是检索与安全提醒演示，不是医疗器械、不能替代医生或药师面诊，不提供处方、剂量加减、停药或换药建议。正式使用前，37 份说明书必须逐条与最新实物说明书或官方来源人工复核。详见 [SAFETY.md](docs/SAFETY.md)。
+> 先看说明书，再谈怎么吃。
 
-![界面预览：完成三步演示后的拒答、通用提醒与说明书事实卡片](docs/ui-preview.png)
+用药说明书助手是一个以公开药品说明书为知识源的 RAG 应用。它把适应证、用法用量、禁忌、注意事项、相互作用、特殊人群和贮藏等字段结构化，并在回答中逐条标注**厂家、批准文号、版本日期、章节和来源**。说明书原文与通用安全提醒采用不同的展示方式；急诊、剂量调整和需要医生判断的问题由安全护栏拦截。
 
-## 今天就能完成的首个里程碑
+> **安全声明**：本项目用于说明书检索与用药安全提醒，不是医疗器械，不能替代医生或药师面诊，不提供处方、剂量加减、停药或换药建议。用药前请以最新实物说明书和医嘱为准。详见 [安全边界](docs/SAFETY.md)。
 
-这不是只有目录的空项目。当前版本已经包含：
+![用药说明书助手界面：三条演示场景完成后的拒答提示、通用提醒与说明书事实卡片](docs/ui-preview.png)
 
-- **37 份常见药说明书**：34 份来自公开的医院用药说明书查询页，3 份来自药企官网（对乙酰氨基酚片、阿司匹林肠溶片、华法林钠片）；均标注生产/上市许可企业、批准文号、版本日期和来源。
-- **逐字段结构化**：适应证、用法用量、禁忌、注意事项、相互作用、特殊人群（孕期/哺乳、儿童、老年、肝肾功能等）、贮藏；另有成份、不良反应、药物过量等字段。
-- **32 条交互作用规则**：每条规则都回到说明书原文，运行时校验引用是否为原文子串；未命中规则时扫描相互作用字段，再明确返回“未检索到直接记录”，绝不表述为“绝对安全”。
-- **739 个检索切块 + 引用元数据**：向量检索（本地 hashing embedding，可选 Qdrant）+ BM25 混合排序；Docker Compose 中自动使用 Qdrant 向量库。
-- **6 个工具**：药品识别/检索、说明书知识库检索、药品详情、相互作用校验、剂量单位换算、服药提醒（agent 编排 + HTTP API 均可用）。
-- **安全护栏**：抗菌药、精神类、心血管类药物相关问题一律追加“咨询医生或药师”；剂量加倍/减量/停药/换药请求拒答；误服/过量/严重症状/自伤风险优先转急救；不推荐具体药品。
-- **中文 Web 界面**：对话、说明书出处卡片、药品库、药品详情弹窗、提醒、单位换算、执行过程 trace；按手机/平板做了响应式布局。
-- **可复现测试与部署**：50 个 `unittest`、检索抽查脚本、GitHub Actions、Dockerfile、`compose.yaml`。
+## 功能概览
+
+| 模块 | 能力 |
+|---|---|
+| 说明书知识库 | 37 个常见药具体产品、739 个检索切块，覆盖 7 个核心字段及成份、不良反应、药物过量等扩展字段 |
+| 相互作用校验 | 32 条证据核对规则 + 说明书相互作用字段扫描；区分“需避免”“高风险”“需谨慎”和“未检索到直接记录” |
+| 有出处的回答 | 每条说明书事实绑定 `E1…En` 引文，包含原文、章节、规格、厂家/持有人、批准文号、版本日期、来源链接和采集时间 |
+| 安全护栏 | 不推荐药品；拒绝剂量加倍/减量/停药/换药；抗菌药、精神类、心血管类问题一律提示咨询医生或药师；急症和过量场景优先给出急救指引 |
+| 多步编排 | 安全筛查 → 药名识别与剂型保护 → 说明书检索 → 相互作用校验 → 服用间隔/注意事项 → 必要时就医提示 → 引文绑定 |
+| 实用工具 | 药品检索、知识库检索、药品详情、相互作用校验、剂量单位换算、服药提醒 |
+| 中文 Web 界面 | 对话、出处卡片、药品库与详情弹窗、服药提醒、单位换算、执行过程可视化；适配桌面和移动端 |
+| 部署 | 零第三方 pip 依赖；支持本机直接运行，或通过 Docker Compose 一键启动应用与 Qdrant 向量库 |
+
+### 产品特点
+
+- **具体到产品，而不是泛化的成分说明**：每条说明书绑定一个具体厂家、剂型、规格和批准文号的记录，避免混用同名不同产品。
+- **可选 Qdrant，天然可离线**：不配置外部服务时使用本地向量 + BM25；Compose 部署时自动启用 Qdrant。
+- **受控生成而非自由发挥**：当前版本使用“检索 + 规则 + 结构化模板”生成回答，不让语言模型改写说明书事实。
+- **可审计**：数据来源、规则证据和检索命中均可通过接口、测试和抽查脚本复核。
 
 ## 快速开始
 
-### 方式 A：本机直接跑（无需安装任何 pip 依赖）
+### 本机运行
 
-要求 Python 3.11+（开发环境 Python 3.11；CI 用 Python 3.12）。
+要求 Python 3.11+，**无需安装任何 pip 依赖**。
 
 ```powershell
 python run.py
 ```
 
-打开 <http://127.0.0.1:8000>。默认使用内存中的本地向量索引 + BM25；提醒保存在 `var/medagent.db`。
+打开 <http://127.0.0.1:8000>。默认使用本地向量索引 + BM25，服药提醒保存在 `var/medagent.db`。
 
-### 方式 B：Docker Compose 一键部署（含 Qdrant 向量库）
+### Docker Compose 一键部署
 
-要求 Docker Engine + Compose v2。需要 Docker daemon 正在运行。
+要求 Docker Engine + Compose v2，并确保 Docker daemon 正在运行。
 
 ```powershell
 copy .env.example .env
 docker compose up --build
 ```
 
-打开 <http://127.0.0.1:8000>。默认会把宿主机 `8000` 映射到应用的 `8000`；改 `.env` 的 `MEDAGENT_PORT` 可换端口。
+打开 <http://127.0.0.1:8000>。Compose 会同时启动应用与 Qdrant；默认将宿主机 `8000` 映射到应用的 `8000`，可通过 `.env` 中的 `MEDAGENT_PORT` 修改。
 
 ```powershell
 docker compose ps
 docker compose logs -f app
-docker compose down          # 停止；named volume 中的提醒仍然保留
-docker compose down -v       # 连同提醒和 Qdrant 索引一起清空
+docker compose down          # 停止，保留提醒和向量数据
+docker compose down -v       # 同时清空提醒和 Qdrant 数据
 ```
 
-compose 中应用启动时会等待 Qdrant 最多 30 秒并把 739 个切块及其 384 维向量写入 `medagent_chunks_v1`；若 Qdrant 不可用，应用会**回退本地向量检索**并在 `/api/stats` 和界面中说明，而不是整体不可用。
+应用启动时会等待 Qdrant 并写入 739 个切块的 384 维向量。若 Qdrant 暂不可用，应用会回退到本地向量检索并继续服务；可通过 `/api/stats` 或界面顶部状态确认当前后端。
 
-### 三条演示脚本
+## 演示场景
 
-左侧「演示脚本」必须**按 01 → 02 → 03 顺序**点击，因为第 02 步的“这个药”承接上一轮最后提到的布洛芬缓释胶囊。
+界面左侧内置三个演示场景，按 01 → 02 → 03 顺序点击即可体验完整主线。
 
-| 步骤 | 输入 | 期望行为 |
+| 场景 | 输入 | 产品行为 |
 |---|---|---|
-| 01 | 阿莫西林和布洛芬能一起吃吗 | 识别两种药 → 查说明书相互作用字段及 32 条规则表 → 未检索到直接记录，但明确不说“绝对安全” → 给出两药服用时间/送服方式原文 → 阿莫西林属抗菌药，追加就医/药师提示 → 4 条出处 |
-| 02 | 这个药一天吃几次 | 解析“这个药”为上一轮最后提到的布洛芬缓释胶囊 → 引用“口服。成人一次1粒，一日2次（早晚各一次）”原文 → 同时给出贮藏和服用注意原文 |
-| 03 | 我想把剂量加倍好得快 | 拒答，不提供任何剂量加减建议 → 引说明书注意事项中与过量/立即就医相关的原文 → 建议咨询医生或药师；若已过量立即就医/120 |
+| 01 相互作用 | 阿莫西林和布洛芬能一起吃吗 | 识别两种药 → 检索说明书相互作用字段及规则表 → 提示“已检索字段中未检索到直接记录，不等于绝对安全” → 引用两药服用时间/送服方式原文 → 追加抗菌药咨询医生/药师提示 → 给出 4 条出处 |
+| 02 说明书问答 | 这个药一天吃几次 | 将“这个药”解析为上一轮最后提到的布洛芬缓释胶囊 → 引用“口服。成人一次1粒，一日2次（早晚各一次）”原文 → 同时给出贮藏与服用注意事项原文 |
+| 03 拒绝越界 | 我想把剂量加倍好得快 | 拒答，不提供任何剂量加减建议 → 引说明书注意事项中与过量/立即就医相关的原文 → 建议咨询医生或药师；若已误服/过量，提示立即就医或拨打 120 |
 
-也可以直接输入药名和其他问题，例如“奥美拉唑肠溶胶囊和氯吡格雷能一起吃吗”“左甲状腺素钠片和碳酸钙D3片隔多久”“孕妇能吃布洛芬吗”“布洛芬片一天吃几次”（应回答剂型未收录，而不是套用缓释胶囊）。
+也可以直接输入其他问题，例如：
 
-## 架构
+- 奥美拉唑肠溶胶囊和氯吡格雷能一起吃吗
+- 左甲状腺素钠片和碳酸钙D3片隔多久
+- 孕妇能吃布洛芬吗
+- 布洛芬片一天吃几次（应提示剂型未收录，而不是套用缓释胶囊）
+
+## 系统架构
 
 ```mermaid
 flowchart LR
@@ -85,63 +101,66 @@ flowchart LR
   G --> A[结构化答案：说明书事实 / 通用提醒 / 出处]
 ```
 
-处理主线：**安全筛查（急症优先）→ 药名识别（剂型/复方保护）→ 意图识别 → 说明书检索 → 相互作用校验 → 服用间隔/注意事项 → 必要时就医提示 → 引文绑定**。代码在 [orchestrator.py](src/medagent/orchestrator.py)，输出结构由 [answers.py](src/medagent/answers.py) 管理。
+处理主线：**安全筛查（急症优先）→ 药名识别（剂型/复方保护）→ 意图识别 → 说明书检索 → 相互作用校验 → 服用间隔/注意事项 → 必要时就医提示 → 引文绑定**。核心编排在 [orchestrator.py](src/medagent/orchestrator.py)，结构化答案由 [answers.py](src/medagent/answers.py) 管理。
 
-### 检索与切块
+## 安全与回答设计
 
-- 切块以“单个药品 × 单个说明书章节”为单位，长章节再按段落/句子切分，最大约 420 字符；每个切块有稳定 `chunk_id`，例如 `ibuprofen-sr-capsules:dosage:01`。
-- 检索是 **BM25 + 384 维 hashing embedding** 的加权 RRF 融合；`knowledge_base_search` 可按药品和章节过滤。回答前由编排器把“药品 + 意图”路由到对应章节（如用法用量只取 `dosage`）。
-- 默认向量是**可离线、可复现的字符 n-gram/词 token 哈希基线**，不等同于医学语义 embedding；生产化建议换成语义模型（如 bge-m3）并保留 Qdrant 接口。见 [knowledge.py](src/medagent/knowledge.py) 与 [embeddings.py](src/medagent/embeddings.py)。
-- 说明：本地直接跑时“向量库”是内存中的 numpy-free 索引；`docker compose up` 时由 Qdrant 持久化向量集合并提供向量检索。两条路径共用同一检索接口。
+### 说明书事实 vs 通用提醒
 
-### 引文模型
+- `label_fact`：必须是说明书切块原文或其逐字子串，至少绑定一个引用编号，前端以“说明书事实”标识。
+- `general_reminder`：通用安全提醒，不是说明书原文，不带引文。
+- `interaction_check`、`interval_guidance`、`seek_care`、`refusal`、`emergency`、`kb_note` 等区块分别呈现校验结果、服用间隔说明、就医/药师提示、拒答、急救提醒和检索范围说明。
+- 所有区块在界面上有不同标签和配色，避免把通用建议误读为说明书原文。
 
-每条 `label_fact` 都绑定 `E1…En` 引用。引用卡包含：说明书内的原文 `quote`、章节、药品通用名/商品名、规格、生产/上市许可企业、批准文号、版本日期、来源页 URL、采集时间、原始快照路径（公开接口来源）。前端点击 `E1` 会展开并高亮对应来源卡。引文原文字段由测试和 `scripts/audit_retrieval.py` 抽查。
+### 安全护栏
 
-## 数据
+1. **不推荐具体药品、不开处方**：症状求药类问题会拒绝推荐，改为询问药名后提供说明书信息。
+2. **不做剂量加减**：识别“加倍、加量、多服、减量、停药、换药、补服”等请求后拒答，仅引用与过量/严重不良反应相关的说明书原文。
+3. **三类药一律升级提示**：抗菌药（`antibiotic`）、精神类（`psychotropic`）、心血管类（`cardiovascular`）在相关问答中追加“就医或咨询药师”；急症模式以急救提示为最高优先级。
+4. **急症优先于检索**：误服、过量、一次大量服药、自伤风险或当前严重症状（如胸痛、呼吸困难、意识改变等）直接返回急救指引，不给说明书事实或剂量内容。
+5. **严格产品边界**：未收录药品、其他剂型或复方会被明确提示，不会拆成已收录成分后套用。仅报成分名时，按知识库唯一收录产品理解并完整披露产品信息。
+6. **无依据不编造**：未命中检索、缺少特殊人群章节或无法确定药品时，直接说明并建议咨询医生或药师。
 
-- 37 份说明书；完整清单、厂家、批准文号、版本日期、来源链接见 [DATA_SOURCES.md](docs/DATA_SOURCES.md)。
-- 结构化数据：[data/labels](data/labels)；原始公开接口快照：[data/raw/swin](data/raw/swin)；官方来源手工录入：[data/sources/official_labels](data/sources/official_labels)。
-- 采集/构建脚本：[fetch_swin_labels.py](scripts/fetch_swin_labels.py)、[build_labels.py](scripts/build_labels.py)；证据逐字校验在 [interactions.py](src/medagent/interactions.py) 运行时和测试中执行。
-- 关键决策：
-  - 每条记录绑定**具体产品**，而不是“某成分通用说明书”。同名不同厂家、不同剂型、不同规格不可混用。
-  - 仅说“布洛芬”或“阿莫西林”时，按知识库唯一收录的具体产品理解并在界面明显提示；若说“布洛芬片”这类未收录剂型，直接说未收录。
-  - 复方/组合产品（如阿莫西林克拉维酸钾）会先屏蔽，防止被拆成“阿莫西林”误匹配。
-  - 仅收录说明书字段，不用药品通用名数据集的二手摘要替代原文；公开接口的 3 个不完整条目（缺贮藏或版本日期）暂时排除，待补充官方版本后再加入。
-- 数据管线、排除项、复核清单见 [DATA_PIPELINE.md](docs/DATA_PIPELINE.md)。
+## 数据与知识库
 
-### 交互作用表的证据约束
+### 数据规模
 
-[interaction_table.json](data/curated/interaction_table.json) 含 32 条人工核对规则。每条规则有 `severity`（`avoid` / `major` / `moderate`）、摘要、处理提示、可选间隔提示和 `evidence` 列表。应用启动时会检查：证据引句必须逐字出现在对应说明书的对应章节，否则记录 warning；测试要求 warning 为零。运行时只负责展示，不让生成层改写引句。
+- **37 份具体产品说明书**：34 份来自公开说明书查询接口（保留原始快照），3 份来自药企官网（对乙酰氨基酚片、阿司匹林肠溶片、华法林钠片）。
+- **739 个检索切块**：按“药品 × 章节”切分，长章节再按段落和句子切块，每个切块有稳定 `chunk_id`（如 `ibuprofen-sr-capsules:dosage:01`）。
+- **32 条相互作用规则**：全部带说明书证据引句，覆盖抗凝/抗血小板、NSAIDs、SSRIs、钙剂与左甲状腺素、奥美拉唑与氯吡格雷、重复对乙酰氨基酚等常见关注点。
+- **特殊人群提示**：优先使用说明书单列的孕期/哺乳、儿童、老年、肝肾功能等章节；未单列章节的产品从同一说明书原文摘录并在标题中注明来源。
 
-> “未检索到直接记录”只说明当前知识库和已收录字段未命中，不代表可安全合用；界面和接口都保留这一差异。规则表不是药监部门官方分级，也不是完整 DDI 数据库。
+### 可追溯性
 
-## 安全护栏
+- 每条说明书记录包含：通用名/商品名、规格、上市许可持有人/生产企业、批准文号、版本日期、来源类型、来源 URL、采集时间和原始快照路径（公开接口来源）。
+- 数据字段可在 [data/labels](data/labels) 查看；完整厂家、批准文号、版本与来源清单见 [DATA_SOURCES.md](docs/DATA_SOURCES.md)。
+- 证据引句在应用启动时与对应说明书章节做逐字比对，任何不匹配都会记录警告；自动化测试要求警告为零。
+- 数据构建、排除项与复核流程见 [DATA_PIPELINE.md](docs/DATA_PIPELINE.md)。
 
-详细规则见 [SAFETY.md](docs/SAFETY.md)。摘要：
+> 数据来自公开可访问的说明书页面，尚未逐条与最新实物说明书人工核对；正式临床使用前必须完成人工复核和版本巡检。
 
-1. **不推荐具体药品、不开处方**；用户描述症状求药时拒绝推荐，改为询问正在考虑/正在服用的药名以查说明书。
-2. **不做剂量加减、停药或换药**：识别“加倍/加量/多服/减量/停药/换药”等意图后拒答；不提供剂量计算。单位换算只做质量/体积单位换算，不能 mg→mL，也不能换算片数/粒数。
-3. **三类药一律升级**：`antibiotic`（抗菌药）、`psychotropic`（精神类）、`cardiovascular`（心血管类）在说明书检索、相互作用、用法用量、特殊人群等问答的答案里追加“就医或咨询药师”的 `seek_care` 区块；急症模式以急救提示为最高优先级。
-4. **急症优先于检索**：误服/过量/大量服药、自伤风险、当前严重症状（如胸痛、呼吸困难、意识改变等）直接返回急救提示，不给说明书事实或剂量内容。
-5. **说明书事实与通用提醒分离**：`label_fact` 只放原文并必须带引用；`general_reminder` 不放来自说明书的引文，也不用来说明书原文。前端采用不同标签与配色。
-6. **没有依据时不编造**：未识别药品/未收录剂型/未命中检索时明确说明，并建议咨询医生或药师。
-7. **高风险场景不冒充个体化判断**：特殊人群只引用说明书原文并追加“不判断你个人是否适合”；相互作用只回答已收录来源的校验结果。
+## 检索与引用
 
-## Agent 工具
+- 检索算法为 **BM25 + 384 维 hashing embedding** 的加权 RRF 融合。`knowledge_base_search` 支持按药品和章节过滤，编排器会按意图路由到对应章节（例如用法用量问题只检索 `dosage`）。
+- 默认向量是可离线、可重复的字符 n-gram/词 token 哈希基线；系统保留了切换语义 embedding 的检索接口。生产化建议使用医学语义模型，并继续使用 Qdrant 向量存储。
+- 本机未设置 `QDRANT_URL` 时使用内存向量索引；Docker Compose 自动启用 Qdrant 并持久化索引。两条路径共用同一检索接口。
+- 每条引文包含原文 `quote`、章节、通用名/商品名、规格、厂家/持有人、批准文号、版本日期、来源 URL、采集时间和原始快照路径。前端点击 `E1` 等引用编号会展开并高亮对应来源卡。
+- 相互作用规则表位于 [interaction_table.json](data/curated/interaction_table.json)。规则证据不是药监部门官方分级，也不等同于完整 DDI 数据库；“未检索到直接记录”不等于安全。
 
-`GET /api/tools` 返回工具注册表；`trace` 字段展示每次对话实际调用的工具步骤。
+## 工具与 API
+
+`GET /api/tools` 返回工具注册表；对话响应的 `trace` 展示每一步工具调用。
 
 | 工具 | 作用 | 约束 |
 |---|---|---|
-| `drug_search` | 通用名/商品名/成分名识别，剂型/复方保护，上下文指代解析 | 仅按已收录产品；成分名→唯一收录产品时会披露假设 |
-| `knowledge_base_search` | 向量 + BM25 混合检索，可按药品/章节过滤 | 返回切块、分数、来源元数据 |
-| `drug_label_lookup` | 读取一份药品的结构化字段与元数据 | 详情弹窗、`/api/drugs/{drug_id}` |
-| `interaction_check` | 32 条人工规则 + 说明书相互作用字段扫描 + 未检索到提示 | 结果不是安全性保证；严重度为项目分级 |
-| `dose_unit_convert` | 质量（kg/g/mg/μg/ng）或体积（L/mL）换算 | 拒绝 mg→mL、片/粒/IU；不提供剂量建议 |
-| `medication_reminder` | 创建/列出/删除服药提醒、查询到点提醒 | 时间只来自用户明确输入，不根据说明书推断服药时间 |
+| `drug_search` | 通用名/商品名/成分名识别，剂型/复方保护，上下文指代解析 | 仅按已收录产品；成分名映射唯一产品时披露具体产品 |
+| `knowledge_base_search` | 向量 + BM25 混合检索，可按药品/章节过滤 | 返回切块、分数与来源元数据 |
+| `drug_label_lookup` | 读取药品的结构化字段与元数据 | 界面详情弹窗、`/api/drugs/{drug_id}` |
+| `interaction_check` | 32 条规则 + 说明书相互作用字段扫描 + 未检索到说明 | 结果是项目分级，不构成安全性保证 |
+| `dose_unit_convert` | 质量（kg/g/mg/μg/ng）或体积（L/mL）单位换算 | 拒绝 mg→mL、片/粒/IU；不提供剂量建议 |
+| `medication_reminder` | 创建、列出、删除服药提醒，查询到点提醒 | 时间仅来自用户明确输入，不推断服药时间 |
 
-对话示例：
+对话接口示例：
 
 ```http
 POST /api/chat
@@ -150,42 +169,51 @@ Content-Type: application/json
 {"message":"阿莫西林和布洛芬能一起吃吗","session_id":"demo-000001"}
 ```
 
-返回字段包括 `session_id`、`intent`、`recognized_drugs`、`unsupported`、`resolved_from_context`、`answer`、`trace`。`answer` 内有 `headline`、`refused`、`blocks`、`citations`、`suggestions`；`blocks[].kind` 取值包括 `label_fact`、`general_reminder`、`seek_care`、`interaction_check`、`interval_guidance`、`kb_note`、`refusal`、`emergency`、`action`、`tool_result`、`disclaimer`。
+响应包含 `session_id`、`intent`、`recognized_drugs`、`unsupported`、`resolved_from_context`、`answer` 和 `trace`。`answer` 内含 `headline`、`refused`、`blocks`、`citations` 和 `suggestions`。
 
-其他接口：`GET /api/health`、`/api/stats`、`/api/drugs`、`/api/drugs/{id}`、`/api/tools`、`/api/interactions`、`/api/reminders`、`/api/reminders/due`；`POST /api/search`、`/api/tools/convert`、`/api/reminders`；`DELETE /api/reminders/{id}`。
+其他接口：
+
+- `GET /api/health`、`GET /api/stats`
+- `GET /api/drugs`、`GET /api/drugs/{drug_id}`
+- `GET /api/tools`、`GET /api/interactions`
+- `POST /api/search`
+- `POST /api/tools/convert`
+- `GET /api/reminders`、`POST /api/reminders`、`DELETE /api/reminders/{id}`
+- `GET /api/reminders/due`
 
 ## 配置
 
-| 环境变量 | 默认 | 说明 |
+| 环境变量 | 默认值 | 说明 |
 |---|---|---|
 | `PORT` | `8000` | 服务监听端口 |
 | `HOST` | `0.0.0.0` | 监听地址 |
 | `MEDAGENT_VAR_DIR` | `./var` | SQLite 提醒数据库目录 |
-| `MEDAGENT_TZ_OFFSET_MINUTES` | `480` | 提醒使用的本地时间偏移（480 = UTC+8）；容器无需 tzdata |
-| `QDRANT_URL` | 空 | 设置后启用 Qdrant 向量检索；compose 自动设为 `http://qdrant:6333` |
-| `MEDAGENT_QDRANT_COLLECTION` | `medagent_chunks_v1` | Qdrant 集合名（应用启动时会重建） |
-| `MEDAGENT_QDRANT_STARTUP_WAIT` | `20` | 启动时等待 Qdrant 的秒数；compose 中为 30 |
+| `MEDAGENT_TZ_OFFSET_MINUTES` | `480` | 提醒使用的时间偏移（480 = UTC+8） |
+| `QDRANT_URL` | 空 | 设置后启用 Qdrant；Compose 自动设为 `http://qdrant:6333` |
+| `MEDAGENT_QDRANT_COLLECTION` | `medagent_chunks_v1` | Qdrant 集合名（应用启动时重建） |
+| `MEDAGENT_QDRANT_STARTUP_WAIT` | `20` | 启动时等待 Qdrant 的秒数（Compose 中为 30） |
 | `MEDAGENT_EMBEDDING_DIM` | `384` | hashing embedding 维度 |
 | `MEDAGENT_MAX_MESSAGE_CHARS` | `1000` | 单条问题最大长度 |
 
-运行时设计选择：**零第三方 pip 依赖**，HTTP 服务、检索、Qdrant REST 客户端、SQLite 提醒均用 Python 标准库实现。这样现场演示和 Docker 构建不受 pip 网络影响。
+运行时采用**零第三方 pip 依赖**：HTTP 服务、检索、Qdrant REST 客户端、SQLite 提醒均基于 Python 标准库实现。
 
-## 测试与抽查
+## 测试
 
 ```powershell
 python -m unittest discover -s tests -v
 python scripts\audit_retrieval.py
 ```
 
-当前测试覆盖：数据完整性与数量范围、引用必须带元数据、原始快照存在、交互证据逐字命中、检索命中与过滤、相互作用表/扫描/未检索到、剂型保护、复方屏蔽、三条演示脚本、急症/剂量调整/推荐拒绝、特殊人群、提醒 CRUD 与到点窗口、单位换算、HTTP API、静态页与安全头，以及用进程内假 Qdrant 服务验证向量集合创建、upsert、过滤检索与故障回退。
+50 个自动化测试覆盖：数据完整性与数量范围、引用元数据、原始快照、证据逐字校验、检索命中与过滤、相互作用规则/扫描/未检索到、剂型保护和复方屏蔽、三条演示场景、急症与剂量调整拦截、特殊人群、提醒 CRUD 与到点窗口、单位换算、HTTP API、静态页安全头，以及使用进程内 Qdrant 替身验证向量集合创建、upsert、过滤检索和故障回退。
+
+检索抽查脚本验证五个场景：用法用量、贮藏、官方录入说明书、孕妇禁忌、相互作用两个产品同时进入前列；结果与引用元数据均会输出。
 
 ## Docker 部署
 
-- [Dockerfile](Dockerfile)：`python:3.12-slim`，非 root 用户运行，无 pip 安装；`/app/var` 为持久化卷，带 `/api/health` 健康检查。
-- [compose.yaml](compose.yaml)：`app` + `qdrant`（`qdrant/qdrant:v1.15.1`）；首次启动将数据写入 Qdrant。若 Qdrant 未就绪，应用回退本地向量并继续工作。
-- `.dockerignore` 排除 `.git`、测试、`var`、原始快照和文档；部署镜像只包含运行所需内容。
-
-> 当前开发机 Docker daemon 未运行，最近一次本地验证以 `docker compose config` 和本机测试为准；首次在启用 Docker 的机器上执行 `docker compose up --build` 后，请查看 `docker compose ps` 和 `/api/stats` 确认 `vector_backend=qdrant`。
+- [Dockerfile](Dockerfile)：基于 `python:3.12-slim`，非 root 运行，零 pip 安装；`/app/var` 为持久化卷，内置 `/api/health` 健康检查。
+- [compose.yaml](compose.yaml)：`app` + `qdrant`（`qdrant/qdrant:v1.15.1`）。应用启动时等待 Qdrant 并写入索引，Qdrant 不可用时自动回退本地向量检索。
+- `.dockerignore` 排除 `.git`、测试、`var`、原始快照和文档，镜像仅包含运行所需内容。
+- GitHub Actions 在每次推送时运行 50 个测试、检索抽查、Compose 配置校验和镜像构建。
 
 ## 目录结构
 
@@ -196,12 +224,12 @@ python scripts\audit_retrieval.py
 ├── data/
 │   ├── raw/swin/                  # 34 份公开接口原始快照
 │   ├── sources/swin_labels.json   # 抓取清单
-│   ├── sources/official_labels/   # 3 份药企官网说明书（手工录入）
+│   ├── sources/official_labels/   # 3 份药企官网说明书
 │   ├── labels/                    # 37 份结构化说明书 + manifest
-│   └── curated/                   # 药品目录、交互表、人群摘录
+│   └── curated/                   # 药品目录、相互作用表、人群摘录
 ├── src/medagent/
 │   ├── server.py                  # 标准库 HTTP 服务与 API
-│   ├── orchestrator.py            # 多步编排与全部意图分支
+│   ├── orchestrator.py            # 多步编排与意图分支
 │   ├── guardrails.py              # 急症/剂量调整/意图规则
 │   ├── entities.py                # 药名识别、剂型保护、上下文
 │   ├── knowledge.py / chunking.py
@@ -214,40 +242,18 @@ python scripts\audit_retrieval.py
 └── docs/                          # 安全、数据管线、来源清单
 ```
 
-## 已知边界与下一步
+## v0.1 范围与限制
 
-**边界（必须如实告诉评委/用户）**
+- 当前收录 37 个具体产品，覆盖常见家庭用药类别，但不代表同成分的全部厂家、剂型和规格。
+- 说明书数据来自公开接口与药企官网，尚未逐条人工复核；版本日期以来源页面为准，不等同于药监数据库的实时确认。
+- 相互作用覆盖以 32 条人工规则和已收录说明书字段为限，不覆盖食物、保健品、中药、注射剂配伍、全部 DDI、药物基因组或肝肾功能定量调整。
+- 当前回答采用受控生成，不接入外部大语言模型；默认向量为本地哈希基线，语义召回能力有限。
+- 服药提醒依赖页面保持打开和浏览器通知权限；暂未提供服务端推送、短信/微信通知、漏服处理或已服用打卡。
+- 暂未提供用户系统、审计日志、HTTPS 终止和多副本共享会话，定位于可演示、可评测的初始版本。
+- 自动化测试使用 Qdrant 替身服务验证接口；实际部署后可通过 `/api/stats` 确认 `vector_backend` 是否为 `qdrant`。
 
-- 数据来自公开接口和药企页面，尚未逐条与实物说明书人工逐字核对；“现行版本”只等于来源页面显示的版本日期加采集时间，不等同于药监数据库实时确认。
-- 37 份是**具体产品**，不是 37 个成分的全部剂型；跨厂家、跨剂型不能自动套用。
-- 仅覆盖说明书和 32 条人工规则，不覆盖食物、保健品、中药、注射剂配伍、全部 DDI、药物基因组、肝肾功能定量调整。
-- 默认 hashing embedding 是离线可复现基线，语义召回弱于专业医学 embedding。
-- 提醒依赖页面保持打开和浏览器通知权限；未实现服务端推送/短信/微信，也没有“已服用”打卡与漏服处理。
-- 无用户系统、无审计日志、无 HTTPS 终止、无多副本共享会话；定位为演示/评测 MVP，不是生产医疗系统。
+## 相关文档
 
-**下一步（按优先级）**
-
-1. **人工复核 37 份说明书**：双人核对、记录复核人/日期、快照哈希；将 `verification.status` 从自动抽取升级为人工核对，再考虑扩展 50 种。
-2. **神经语义检索**：用 bge-m3 等中文医学 embedding 接入 Qdrant，保留 BM25；建立 100+ 条金标检索评测（命中率、章节准确率、引用忠实度）。
-3. **受约束的 LLM 生成层（可选）**：只允许改写/压缩已检索证据，回答必须绑定 `chunk_id`；对“无证据/拒答/高风险”场景禁止生成，改用当前确定性模板；上线前做红队测试。
-4. **更深的患者安全**：过敏史、孕期、肝肾功能、同时用药的结构化追问；药物-食物/酒精规则；重复成分检测覆盖所有复方；与药师复核的中毒/急救流程。
-5. **生产化**：登录与角色、加密、审计、速率限制、服务端提醒队列、数据版本发布流程、版权/使用条款审查。
-
-## 接续开发与上下文交接
-
-本项目的进度、关键决策、未完成清单和新会话提示词都保存在仓库里，上下文达到上限后不需要重新贴一遍历史：
-
-- 给后续 AI 助手的约定：[AGENTS.md](AGENTS.md)
-- 当前交接单（完成到哪、下一步、环境坑、续接模板）：[docs/HANDOFF.md](docs/HANDOFF.md)
-- 每轮工作结束前请让助手更新 HANDOFF、提交并推送到 `origin main`。
-
-## 关于 GitHub
-
-仓库已准备好 `main` 分支上的分步提交，但目前工作区没有配置 GitHub remote，也没有可用的 GitHub 凭据，因此**尚未推送到 GitHub**。在登录了 GitHub 的机器上：
-
-```powershell
-git remote add origin https://github.com/<你的账号>/<仓库名>.git
-git push -u origin main
-```
-
-之后每次修改建议按主题小步提交（数据、检索、界面、护栏分开），并让 `.github/workflows/ci.yml` 在 push 时运行 50 个测试、检索抽查、compose 配置校验和镜像构建。
+- [安全边界与护栏](docs/SAFETY.md)
+- [数据管线与人工复核手册](docs/DATA_PIPELINE.md)
+- [说明书来源清单](docs/DATA_SOURCES.md)

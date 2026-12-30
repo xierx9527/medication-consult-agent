@@ -27,14 +27,7 @@ services:
     volumes:
       - qdrant-data:/qdrant/storage
     restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "bash -c 'cat < /dev/null > /dev/tcp/127.0.0.1/6333' || exit 1"]
-      interval: 10s
-      timeout: 5s
-      retries: 6
-      start_period: 10s
 
 volumes:
   app-data:
   qdrant-data:
-

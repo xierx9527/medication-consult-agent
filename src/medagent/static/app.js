@@ -531,9 +531,7 @@ function appendTyping() {
   main.appendChild(box);
   message.appendChild(main);
   byId('messages').appendChild(message);
-  // Long, card-based answers should be read from the headline down, not from
-  // whichever citation happens to be at the bottom.
-  scrollChildToTop(message);
+  scrollChatToBottom();
   return message;
 }
 
@@ -698,7 +696,9 @@ function appendAssistantMessage(response) {
 
   message.appendChild(main);
   byId('messages').appendChild(message);
-  scrollChatToBottom();
+  // Long, card-based answers should be read from the headline down, not from
+  // whichever citation happens to be at the bottom.
+  scrollChildToTop(message);
 }
 
 function renderQuickPrompts(suggestions) {

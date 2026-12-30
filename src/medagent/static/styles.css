@@ -552,7 +552,7 @@ summary:focus-visible {
     linear-gradient(180deg, #f8fbfc 0, #ffffff 310px);
   scrollbar-width: thin;
   scrollbar-color: #c7d9e1 transparent;
-  scroll-behavior: smooth;
+  overflow-anchor: none;
 }
 
 .welcome {

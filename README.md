@@ -257,3 +257,4 @@ python scripts\audit_retrieval.py
 - [安全边界与护栏](docs/SAFETY.md)
 - [数据管线与人工复核手册](docs/DATA_PIPELINE.md)
 - [说明书来源清单](docs/DATA_SOURCES.md)
+- [v0.1 功能测试用例（Excel，45 条）](docs/test-cases-v0.1.xlsx)

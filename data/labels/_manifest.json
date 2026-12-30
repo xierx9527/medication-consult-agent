@@ -1,0 +1,556 @@
+{
+  "generated_at": "2026-12-30T08:15:49+00:00",
+  "schema_version": "1.0",
+  "count": 37,
+  "labels": [
+    {
+      "drug_id": "acarbose-capsules",
+      "generic_name": "阿卡波糖胶囊",
+      "trade_name": "贝希",
+      "manufacturer": "四川绿叶制药股份有限公司",
+      "approval_number": "国药准字H20020391",
+      "version_date": "2020-12-30",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "antidiabetic"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "acetaminophen-tablets",
+      "generic_name": "对乙酰氨基酚片",
+      "trade_name": "",
+      "manufacturer": "成都通德药业有限公司",
+      "approval_number": "国药准字H51021207",
+      "version_date": "2025-11-10",
+      "source_type": "official_manufacturer_website",
+      "risk_tags": [
+        "analgesic",
+        "antipyretic"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "alprazolam-tablets",
+      "generic_name": "阿普唑仑片",
+      "trade_name": "",
+      "manufacturer": "北京益民药业有限公司",
+      "approval_number": "国药准字H11020890",
+      "version_date": "2025-08-31",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "psychotropic",
+        "benzodiazepine"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "ambroxol-oral-solution",
+      "generic_name": "盐酸氨溴索口服溶液",
+      "trade_name": "",
+      "manufacturer": "江苏汉晨药业有限公司",
+      "approval_number": "国药准字H20103641",
+      "version_date": "2015-12-01",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "respiratory"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "amlodipine-tablets",
+      "generic_name": "苯磺酸氨氯地平片",
+      "trade_name": "络活喜（Norvasc）",
+      "manufacturer": "晖致制药（大连）有限公司",
+      "approval_number": "5mg：国药准字H10950224；\n10mg：国药准字H20093660",
+      "version_date": "2024-04-23",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "cardiovascular",
+        "antihypertensive"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "amoxicillin-capsules",
+      "generic_name": "阿莫西林胶囊",
+      "trade_name": "",
+      "manufacturer": "石药集团中诺药业（石家庄）有限公司",
+      "approval_number": "国药准字H13023964",
+      "version_date": "2024-09-07",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "antibiotic",
+        "penicillin"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "aspirin-ec-tablets",
+      "generic_name": "阿司匹林肠溶片",
+      "trade_name": "",
+      "manufacturer": "江苏万高药业股份有限公司",
+      "approval_number": "国药准字H20243166",
+      "version_date": "2024-03-12",
+      "source_type": "official_manufacturer_website",
+      "risk_tags": [
+        "cardiovascular",
+        "antiplatelet",
+        "nsaid"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "atorvastatin-tablets",
+      "generic_name": "阿托伐他汀钙片",
+      "trade_name": "立普妥",
+      "manufacturer": "Pfizer Pharmaceuticals LLC",
+      "approval_number": "(1)进口小包装注册证号:10mg:H20170215；\n20mg:H20170216；\n40mg:H20170217\n(2)进口大包装注册证号:10mg:H20170218;20mg:H20170219;40mg:H20170220；10mg：国药准字J20171062；\n20mg：国药准字J20171063；\n40mg：国药准字J20171065",
+      "version_date": "2020-05-19",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "cardiovascular",
+        "statin"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "azithromycin-tablets",
+      "generic_name": "阿奇霉素片",
+      "trade_name": "希舒美",
+      "manufacturer": "辉瑞制药有限公司",
+      "approval_number": "国药准字H10960167",
+      "version_date": "2022-05-31",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "antibiotic",
+        "macrolide"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "calcium-carbonate-d3-tablets",
+      "generic_name": "碳酸钙D3片（Ⅰ）",
+      "trade_name": "",
+      "manufacturer": "赫力昂(苏州)制药有限公司",
+      "approval_number": "国药准字H10950029",
+      "version_date": "2024-05-27",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "supplement"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "cefixime-granules",
+      "generic_name": "头孢克肟颗粒",
+      "trade_name": "",
+      "manufacturer": "浙江巨泰药业有限公司",
+      "approval_number": "国药准字H20213737",
+      "version_date": "2022-08-12",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "antibiotic",
+        "cephalosporin"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "cetirizine-tablets",
+      "generic_name": "盐酸西替利嗪片",
+      "trade_name": "希瓦丁",
+      "manufacturer": "苏州中化药品工业有限公司",
+      "approval_number": "国药准字H20030447",
+      "version_date": "2021-03-02",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "antihistamine"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "clopidogrel-tablets",
+      "generic_name": "硫酸氢氯吡格雷片",
+      "trade_name": "",
+      "manufacturer": "乐普药业股份有限公司",
+      "approval_number": "国药准字H20123115",
+      "version_date": "2019-12-01",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "cardiovascular",
+        "antiplatelet"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "compound-paracetamol-tablets",
+      "generic_name": "复方对乙酰氨基酚片（Ⅱ）",
+      "trade_name": "散利痛",
+      "manufacturer": "拜耳医药保健有限公司",
+      "approval_number": "国药准字H20056948",
+      "version_date": "2021-03-11",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "analgesic",
+        "contains_acetaminophen",
+        "contains_caffeine"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "escitalopram-tablets",
+      "generic_name": "草酸艾司西酞普兰片",
+      "trade_name": "",
+      "manufacturer": "山东京卫制药有限公司",
+      "approval_number": "（1）5mg：国药准字H20080599\n（2）10mg：国药准字H20103327\n（3）20mg：国药准字H20103548",
+      "version_date": "2026-03-23",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "psychotropic",
+        "ssri"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "estazolam-tablets",
+      "generic_name": "艾司唑仑片",
+      "trade_name": "",
+      "manufacturer": "山东信谊制药有限公司",
+      "approval_number": "国药准字H37023047",
+      "version_date": "2021-12-01",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "psychotropic",
+        "benzodiazepine"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "furosemide-injection",
+      "generic_name": "呋塞米注射液",
+      "trade_name": "",
+      "manufacturer": "上海禾丰制药有限公司",
+      "approval_number": "国药准字H31021063",
+      "version_date": "2020-12-30",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "cardiovascular",
+        "diuretic",
+        "injection"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "glimepiride-tablets",
+      "generic_name": "格列美脲片",
+      "trade_name": "佑苏",
+      "manufacturer": "四川海汇药业有限公司",
+      "approval_number": "国药准字H20073592",
+      "version_date": "2022-01-12",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "antidiabetic"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "huoxiang-zhengqi-soft-capsules",
+      "generic_name": "藿香正气软胶囊",
+      "trade_name": "",
+      "manufacturer": "津药达仁堂集团股份有限公司达仁堂制药厂",
+      "approval_number": "国药准字Z10890019",
+      "version_date": "2025-10-01",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "tcm",
+        "gi"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "ibuprofen-sr-capsules",
+      "generic_name": "布洛芬缓释胶囊",
+      "trade_name": "",
+      "manufacturer": "中美天津史克制药有限公司",
+      "approval_number": "国药准字H10900089",
+      "version_date": "2025-10-01",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "nsaid",
+        "analgesic",
+        "antipyretic"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "levofloxacin-tablets",
+      "generic_name": "左氧氟沙星片",
+      "trade_name": "可乐必妥",
+      "manufacturer": "北京吉洛华制药有限公司",
+      "approval_number": "国药准字H20040091",
+      "version_date": "2025-07-15",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "antibiotic",
+        "quinolone"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "levothyroxine-tablets",
+      "generic_name": "左甲状腺素钠片",
+      "trade_name": "优甲乐（Euthyrox）",
+      "manufacturer": "MERCK SANTE s.a.s.",
+      "approval_number": "国药准字HJ20140052（50μg），国药准字HJ20140051（100μg）",
+      "version_date": "2024-03-26",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "hormone"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "loratadine-tablets",
+      "generic_name": "氯雷他定片",
+      "trade_name": "开瑞坦",
+      "manufacturer": "拜耳医药（上海）有限公司",
+      "approval_number": "国药准字H10970410",
+      "version_date": "2021-02-01",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "antihistamine"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "metformin-tablets",
+      "generic_name": "盐酸二甲双胍片",
+      "trade_name": "",
+      "manufacturer": "寿光富康制药有限公司",
+      "approval_number": "国药准字H20227136",
+      "version_date": "2023-01-10",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "antidiabetic"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "metronidazole-tablets",
+      "generic_name": "甲硝唑片",
+      "trade_name": "",
+      "manufacturer": "四川科伦药业股份有限公司",
+      "approval_number": "国药准字H20057236",
+      "version_date": "2022-07-25",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "antibiotic",
+        "nitroimidazole"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "montelukast-tablets",
+      "generic_name": "孟鲁司特钠片",
+      "trade_name": "顺尔宁",
+      "manufacturer": "N.V.Organon",
+      "approval_number": "国药准字HJ20181187\n国药准字HJ20181188",
+      "version_date": "2022-11-29",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "respiratory"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "montmorillonite-powder",
+      "generic_name": "蒙脱石散",
+      "trade_name": "肯特令",
+      "manufacturer": "浙江仟源海力生制药有限公司",
+      "approval_number": "国药准字H19980050",
+      "version_date": "2025-10-01",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "gi",
+        "adsorbent"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "mupirocin-ointment",
+      "generic_name": "莫匹罗星软膏",
+      "trade_name": "",
+      "manufacturer": "中美天津史克制药有限公司",
+      "approval_number": "国药准字H10930064",
+      "version_date": "2023-02-14",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "antibiotic",
+        "topical"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "olanzapine-tablets",
+      "generic_name": "奥氮平片",
+      "trade_name": "",
+      "manufacturer": "Dr.Reddy’Laboratories Limited",
+      "approval_number": "5mg：H20150141\n10mg：H20150142",
+      "version_date": "2020-09-09",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "psychotropic",
+        "antipsychotic"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "omeprazole-ec-capsules",
+      "generic_name": "奥美拉唑肠溶胶囊",
+      "trade_name": "",
+      "manufacturer": "海南海灵化学制药有限公司",
+      "approval_number": "国药准字H10920092",
+      "version_date": "2022-04-18",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "ppi",
+        "gi"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "ors-iii-powder",
+      "generic_name": "口服补液盐散（Ⅲ）",
+      "trade_name": "",
+      "manufacturer": "西安安健药业有限公司",
+      "approval_number": "国药准字H20090205",
+      "version_date": "2025-10-09",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "rehydration"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "probiotics-triple-powder",
+      "generic_name": "双歧杆菌三联活菌散",
+      "trade_name": "培菲康",
+      "manufacturer": "上海上药信谊药厂有限公司",
+      "approval_number": "国药准字S10970105",
+      "version_date": "2021-03-15",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "gi",
+        "probiotic"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "rivaroxaban-tablets",
+      "generic_name": "利伐沙班片",
+      "trade_name": "",
+      "manufacturer": "正大天晴药业集团股份有限公司",
+      "approval_number": "（1）10mg：国药准字H20193225；\n（2）15mg：国药准字H20227139；\n（3）20mg：国药准字H20227140。",
+      "version_date": "2025-03-03",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "cardiovascular",
+        "anticoagulant"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "sertraline-tablets",
+      "generic_name": "盐酸舍曲林片",
+      "trade_name": "乐元",
+      "manufacturer": "浙江华海药业股份有限公司",
+      "approval_number": "国药准字H20080141",
+      "version_date": "2023-01-16",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "psychotropic",
+        "ssri"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "spironolactone-tablets",
+      "generic_name": "螺内酯片",
+      "trade_name": "",
+      "manufacturer": "浙江亚太药业股份有限公司",
+      "approval_number": "国药准字H33020111",
+      "version_date": "2022-10-18",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "cardiovascular",
+        "diuretic"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "valsartan-capsules",
+      "generic_name": "缬沙坦胶囊",
+      "trade_name": "代文",
+      "manufacturer": "北京诺华制药有限公司",
+      "approval_number": "80mg：国药准字H20040217",
+      "version_date": "2025-08-28",
+      "source_type": "hospital_knowledge_base_public_page",
+      "risk_tags": [
+        "cardiovascular",
+        "antihypertensive"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    },
+    {
+      "drug_id": "warfarin-tablets",
+      "generic_name": "华法林钠片",
+      "trade_name": "",
+      "manufacturer": "河南中杰药业有限公司",
+      "approval_number": "国药准字H19993692",
+      "version_date": "2026-05-15",
+      "source_type": "official_manufacturer_website",
+      "risk_tags": [
+        "cardiovascular",
+        "anticoagulant"
+      ],
+      "required_sections_complete": true,
+      "warnings": []
+    }
+  ]
+}

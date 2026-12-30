@@ -1,0 +1,34 @@
+{
+  "web_his_id": 33366,
+  "expected_generic": "盐酸氨溴索口服溶液",
+  "slug": "ambroxol-oral-solution",
+  "source_name": "智业软件公开说明书查询页（swin.zy91.com）",
+  "source_type": "hospital_knowledge_base_public_page",
+  "api_url": "https://swin.zy91.com/knowledge/api/v1/rest/instruction/mapProductInfo?hospitalCode=1&webHisId=33366",
+  "page_url": "https://swin.zy91.com/pages/m-instruction/m.instruction.html?hospitalCode=1&webHisId=33366",
+  "retrieved_at": "2026-12-30T08:13:11+00:00",
+  "payload": {
+    "code": "200",
+    "message": "操作成功。",
+    "data": {
+      "说明书修订日期": "<span><span></span></span><span><br/></span><span>2015</span><span><span>年</span></span><span>12</span><span><span>月</span></span><span>01</span><span><span>日</span></span><span><br/></span><span><span></span></span>",
+      "药品名称": "<span><span></span></span><span><br/></span><span><span>通用名称：盐酸氨溴索口服溶液</span></span><span><br/></span><span><span>英文名称：</span></span><span>Ambroxol Hydrochloride Oral Solution</span><span><br/></span><span><span>汉语拼音：</span></span><span>Yansuan Anxiusuo Koufurongye</span><span><br/></span><span><span></span></span>",
+      "成份": "<span><span></span></span><span><br/></span><span><span>本品每</span></span><span>100</span><span>毫</span><span><span>升含盐酸氨溴索</span><span>0.</span></span><span>6</span><span><span>克，辅料为丙二醇、甘油、羟乙基纤维素、苯甲酸钠、糖精钠、山梨醇、桔子香精、杏子香精、薄荷脑、柠檬酸。</span></span><span><br/></span><span><span></span></span>",
+      "性状": "<p><span><span></span></span><span><br/></span><span><span>本品为无色至微黄色的澄清液体。</span></span></p><p><span><span></span></span></p>",
+      "适应症": "<span><span></span></span><span><br/></span><span><span>适用于痰液粘稠不易咳出者。</span></span><span><br/></span><span><span></span></span>",
+      "规格": "<span><span></span></span><span><br/></span><span>6</span><span><span>毫克</span>/<span>毫升</span><span>(</span><span>无糖型</span><span>)</span></span><span><br/></span><span><span></span></span>",
+      "用法用量": "<p><span><span></span></span></p><p><span><span>本品最好在进餐时间服用，成人及</span></span><span>12</span><span><span>岁以上的儿童：每次</span></span><span>10</span><span><span>毫升，一日</span></span><span>2</span><span><span>次。</span></span></p><p><span>12</span><span><span>岁以下儿童：</span></span><span><br/></span><span>6-12</span><span><span>岁儿童，每次</span></span><span>5</span><span><span>毫升，一日</span></span><span>2-3</span><span><span>次；</span></span><span><br/></span><span>2-6</span><span><span>岁儿童，每次</span></span><span>2.5</span><span><span>毫升，一日</span></span><span>3</span><span><span>次；</span></span><span><br/></span><span>1-2</span><span><span>岁儿童，每次</span></span><span>2.5</span><span><span>毫升，一日</span></span><span>2</span><span><span>次。</span></span><span><br/></span><span><span></span></span></p>",
+      "不良反应": "<span><span></span></span><span><br/></span><span><span>偶见皮疹、恶心、胃部不适、食欲缺乏、腹痛、腹泻。</span></span><span><br/></span><span><span></span></span>",
+      "禁忌": "<span><span></span></span><span><br/></span><span><span>对本品过敏者禁用。</span></span><span><br/></span><span><span></span></span>",
+      "注意事项": "<p><span><span></span></span><span><br/></span><span>1</span><span><span>、孕妇、哺乳期妇女慎用。</span></span></p><p><span>2</span><span><span>、儿童用量请咨询医师或药师。</span></span></p><p><span>3</span><span><span>、应避免与中枢性镇咳药</span></span><span>(</span><span><span>如右美沙芬等</span></span><span>)</span><span><span>同时使用，以免稀化的痰液堵塞气道。</span></span></p><p><span>4</span><span><span>、本品为一种粘液调节剂，仅对咯痰症状有一定作用，在使用时应注意咳嗽、咯痰的原因，如使用</span></span><span>7</span><span><span>日后未见好转，应及时就医。</span></span></p><p><span>5</span><span><span>、如服用过量或发生严重不良反应时应立即就医。</span></span></p><p><span>6</span><span><span>、对本品过敏者禁用，过敏体质慎用。</span></span></p><p><span>7</span><span><span>、对本品性状发生改变时禁止使用。</span></span></p><p><span>8</span><span><span>、请将本品放在儿童不能接触的地方。</span></span></p><p><span>9</span><span><span>、儿童必须在成人监护下使用。</span></span></p><p><span>10</span><span><span>、如正在使用其他药品，使用本品前请咨询医师或药师。</span></span><span><br/></span><span><span></span></span></p>",
+      "药物相互作用": "<p><span><span></span></span><span><br/></span><span>1.</span><span><span>本品与抗生素</span></span><span>(</span><span><span>阿莫西林、头孢呋新、红霉素、强力霉素</span></span><span>)</span><span><span>同时服用。可导致抗生素在肺组织浓度升高。</span></span></p><p><span>2.</span><span><span>如与其他药物同时使用可能发生药物相互作用，详情请咨询医师或药师。</span></span><span><br/></span><span><span></span></span></p>",
+      "药理作用": "<p><span><span></span></span><span><br/></span><span><span>本品为粘液溶解剂，能增加呼吸道黏膜浆液腺的分泌，减少粘液腺分泌，从而降低痰液粘度，促进肺表面活性物质的分泌，增加支气管纤毛运动，使痰液易于咳出。</span></span></p><p><span><span></span></span></p>",
+      "贮藏": "<span><span></span></span><span><br/></span><span><span>遮光，密封保存。</span></span><span><br/></span><span><span></span></span>",
+      "包装": "<span><span></span></span><span><br/></span><span><span>塑料瓶包装，</span></span><span><span>每</span></span><span><span>瓶</span></span><span>100</span><span><span>毫升，每盒</span><span>1</span><span>瓶</span></span><span><span>。</span></span><span><br/></span><span><span></span></span>",
+      "有效期": "<span><span></span></span><span><br/></span><span>24</span><span><span>个月</span></span><span><span>。</span></span><span><br/></span><span><span></span></span>",
+      "执行标准": "<span><span></span></span><span><br/></span><span><span>《中国药典》</span></span><span>2015</span><span><span>年版二部</span></span><span><br/></span><span><span></span></span>",
+      "批准文号": "<span><span></span></span><span><br/></span><span><span>国药准字</span></span><span>H20</span><span>103641</span><span><br/></span><span><span></span></span>",
+      "生产企业": "<p><span><span></span></span><span><br/></span><span><span>企业名称：江苏汉晨药业有限公司</span></span><span><br/></span><span><span>生产地址：江苏省海门市悦来工业区三条桥路</span></span><span>188</span><span><span>号</span></span><span><br/></span><span><span>邮政编码：</span></span><span>226132</span><span><br/></span><span><span>电话：</span></span><span>800 828 1378</span><span><br/></span><span><span>传真：</span></span><span>0513-82190114<br/>网址：www.hanchen.cc</span></p><p><span><span>如有问题可与生产企业联系</span></span></p>"
+    }
+  }
+}

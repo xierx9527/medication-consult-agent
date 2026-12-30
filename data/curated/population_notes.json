@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "description": "当公开说明书接口未单列特殊人群章节时，从同一份说明书的禁忌、注意事项或用法用量中摘录原文，供特殊人群检索。heading 标明摘录来源，不把改写内容伪装成说明书原文。",
+  "drugs": {
+    "ambroxol-oral-solution": [
+      {
+        "heading": "孕期/哺乳期（摘自说明书注意事项）",
+        "category": "pregnancy_lactation",
+        "text": "孕妇、哺乳期妇女慎用。"
+      },
+      {
+        "heading": "儿童（摘自说明书注意事项）",
+        "category": "pediatric",
+        "text": "儿童用量请咨询医师或药师。儿童必须在成人监护下使用。"
+      }
+    ],
+    "calcium-carbonate-d3-tablets": [
+      {
+        "heading": "肝肾功能不全/肾结石（摘自说明书注意事项）",
+        "category": "other_population",
+        "text": "心肾功能不全者慎用。肾结石患者应在医师指导下使用。"
+      }
+    ],
+    "cetirizine-tablets": [
+      {
+        "heading": "孕期/哺乳期（摘自说明书注意事项）",
+        "category": "pregnancy_lactation",
+        "text": "孕妇给药时需特别注意。妊娠头3个月妇女不推荐使用。哺乳期妇女不可使用西替利嗪，因为该药物会进入母乳。"
+      },
+      {
+        "heading": "儿童（摘自说明书注意事项）",
+        "category": "pediatric",
+        "text": "不建议6岁以下儿童服用本品，因包衣片无法准确调整剂量。2-6岁儿童建议使用盐酸西替利嗪滴剂。"
+      },
+      {
+        "heading": "肾功能不全（摘自说明书禁忌/注意事项）",
+        "category": "other_population",
+        "text": "严重肾功能损害患者禁用。肾功能不全患者应在医生指导下使用。"
+      }
+    ],
+    "compound-paracetamol-tablets": [
+      {
+        "heading": "孕期/哺乳期（摘自说明书注意事项）",
+        "category": "pregnancy_lactation",
+        "text": "孕妇及哺乳期妇女不宜使用。"
+      },
+      {
+        "heading": "儿童（摘自说明书用法用量）",
+        "category": "pediatric",
+        "text": "6岁以上儿童一次0.5-1片；"
+      },
+      {
+        "heading": "肝肾功能不全（摘自说明书禁忌/注意事项）",
+        "category": "other_population",
+        "text": "对本品过敏者、溶血性贫血史者、严重肾功能不全者、严重肝功能不全者（Child-Pugh分级＞9）禁用。轻至中度肝功能不全者（Child-Pugh分级＜9）慎用。肾脏疾病的患者在服用本品前咨询医生，因为可能需要调整剂量。肾功能不全者慎用。"
+      }
+    ],
+    "huoxiang-zhengqi-soft-capsules": [
+      {
+        "heading": "孕期/哺乳期（摘自说明书注意事项）",
+        "category": "pregnancy_lactation",
+        "text": "儿童、孕妇、哺乳期妇女慎用，且应有医师指导；"
+      },
+      {
+        "heading": "儿童（摘自说明书注意事项）",
+        "category": "pediatric",
+        "text": "儿童、孕妇、哺乳期妇女慎用，且应有医师指导；儿童必须在成人监护下使用。"
+      },
+      {
+        "heading": "慢性病严重者（摘自说明书注意事项）",
+        "category": "other_population",
+        "text": "有高血压、心脏病、肝病、糖尿病、肾病等慢性病严重者应在医生指导下服用。"
+      }
+    ],
+    "ibuprofen-sr-capsules": [
+      {
+        "heading": "孕期/哺乳期（摘自说明书禁忌/注意事项）",
+        "category": "pregnancy_lactation",
+        "text": "孕妇及哺乳期妇女禁用。孕妇请勿使用本品。"
+      },
+      {
+        "heading": "儿童（摘自说明书注意事项）",
+        "category": "pediatric",
+        "text": "本布洛芬胶囊制剂仅适用于成人。12岁以下儿童请勿服用。"
+      },
+      {
+        "heading": "老年人（摘自说明书注意事项）",
+        "category": "geriatric",
+        "text": "有下列情况患者应慎用并在医师指导下使用：60岁以上、支气管哮喘或过敏性疾病或鼻息肉患者（可能引起支气管痉挛）、凝血机制或血小板功能障碍（如血友病或其他出血性疾病）、胃肠道不适、近期进行过胃部手术、溃疡性结肠炎或克罗恩病（Crohn's disease）、心功能不全、高血压、已被告知有动脉狭窄（症状包括运动时小腿疼痛或小卒中）。"
+      },
+      {
+        "heading": "肝肾疾病（摘自说明书禁忌）",
+        "category": "other_population",
+        "text": "肝病、肾病及心脏疾病患者禁用。"
+      }
+    ],
+    "loratadine-tablets": [
+      {
+        "heading": "孕期/哺乳期（摘自说明书注意事项）",
+        "category": "pregnancy_lactation",
+        "text": "妊娠期及哺乳期妇女使用前应咨询医生。"
+      },
+      {
+        "heading": "儿童（摘自说明书用法用量）",
+        "category": "pediatric",
+        "text": "●成人及12岁以上儿童：一日1次，一次1片（10毫克）\n2岁-12岁儿童：\n体重>30公斤：一日1次，一次1片（10毫克）\n体重≤30公斤：一日1次，一次半片（5毫克）"
+      },
+      {
+        "heading": "肝功能不全（摘自说明书注意事项）",
+        "category": "other_population",
+        "text": "肝功能不全的患者请在医生指导下使用。"
+      }
+    ],
+    "montmorillonite-powder": [
+      {
+        "heading": "儿童（摘自说明书注意事项）",
+        "category": "pediatric",
+        "text": "儿童用量请咨询医师或药师。儿童急性腹泻服用本品1天后，慢性腹泻服用2-3天后症状未改善，请咨询医师或药师。儿童必须在成人监护下使用。"
+      }
+    ],
+    "mupirocin-ointment": [
+      {
+        "heading": "孕期/哺乳期（摘自说明书注意事项）",
+        "category": "pregnancy_lactation",
+        "text": "孕妇及备孕妇女慎用，使用前请咨询医师。哺乳期妇女慎用，尚不清楚本品的成份是否可进入乳汁，使用前请咨询医师。哺乳期妇女涂药时应防止药物进入婴儿眼内。如果是在乳头区域使用，请在哺乳前彻底清洗。"
+      },
+      {
+        "heading": "肾损害（摘自说明书注意事项）",
+        "category": "other_population",
+        "text": "有中度或重度肾损害者慎用。因此当皮肤大面积破损，特别是合并肾脏疾病的患者，应避免使用本品，并去医院就诊。"
+      }
+    ],
+    "probiotics-triple-powder": [
+      {
+        "heading": "儿童（摘自说明书用法用量）",
+        "category": "pediatric",
+        "text": "0-1岁儿童，一次半包；1-5岁儿童，一次1包；6岁以上儿童及成人，一次2包；一日3次。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "drug_id": "ambroxol-oral-solution",
+  "generic_name": "盐酸氨溴索口服溶液",
+  "trade_name": "",
+  "specification": "6毫克/毫升(无糖型)",
+  "validity": "24个月。",
+  "marketing_authorization_holder": "江苏汉晨药业有限公司",
+  "manufacturer": "江苏汉晨药业有限公司",
+  "approval_number": "国药准字H20103641",
+  "version": {
+    "approved_date": "2015-12-01",
+    "revised_date": "2015-12-01",
+    "revision_dates": [
+      "2015-12-01"
+    ],
+    "effective_version_date": "2015-12-01",
+    "raw": "2015年12月01日"
+  },
+  "source": {
+    "name": "智业软件公开说明书查询页（swin.zy91.com）",
+    "type": "hospital_knowledge_base_public_page",
+    "web_his_id": 33366,
+    "page_url": "https://swin.zy91.com/pages/m-instruction/m.instruction.html?hospitalCode=1&webHisId=33366",
+    "api_url": "https://swin.zy91.com/knowledge/api/v1/rest/instruction/mapProductInfo?hospitalCode=1&webHisId=33366",
+    "retrieved_at": "2026-12-30T08:13:11+00:00",
+    "raw_snapshot": "data/raw/swin/33366.json"
+  },
+  "verification": {
+    "status": "auto_extracted_from_public_source",
+    "extracted_at": "2026-12-30T08:15:49+00:00",
+    "notes": [
+      "字段文本由公开说明书查询接口自动抽取，未与纸质说明书或药监原始批件人工逐字核对。",
+      "正式使用前请核对实物说明书；同名不同厂家、不同剂型、不同规格的说明书不可混用。"
+    ]
+  },
+  "sections": {
+    "indication": "适用于痰液粘稠不易咳出者。",
+    "dosage": "本品最好在进餐时间服用，成人及12岁以上的儿童：每次10毫升，一日2次。\n12岁以下儿童：\n6-12岁儿童，每次5毫升，一日2-3次；\n2-6岁儿童，每次2.5毫升，一日3次；\n1-2岁儿童，每次2.5毫升，一日2次。",
+    "contraindications": "对本品过敏者禁用。",
+    "precautions": "1、孕妇、哺乳期妇女慎用。\n2、儿童用量请咨询医师或药师。\n3、应避免与中枢性镇咳药(如右美沙芬等)同时使用，以免稀化的痰液堵塞气道。\n4、本品为一种粘液调节剂，仅对咯痰症状有一定作用，在使用时应注意咳嗽、咯痰的原因，如使用7日后未见好转，应及时就医。\n5、如服用过量或发生严重不良反应时应立即就医。\n6、对本品过敏者禁用，过敏体质慎用。\n7、对本品性状发生改变时禁止使用。\n8、请将本品放在儿童不能接触的地方。\n9、儿童必须在成人监护下使用。\n10、如正在使用其他药品，使用本品前请咨询医师或药师。",
+    "interactions": "1.本品与抗生素(阿莫西林、头孢呋新、红霉素、强力霉素)同时服用。可导致抗生素在肺组织浓度升高。\n2.如与其他药物同时使用可能发生药物相互作用，详情请咨询医师或药师。",
+    "storage": "遮光，密封保存。",
+    "adverse_reactions": "偶见皮疹、恶心、胃部不适、食欲缺乏、腹痛、腹泻。",
+    "composition": "本品每100毫升含盐酸氨溴索0.6克，辅料为丙二醇、甘油、羟乙基纤维素、苯甲酸钠、糖精钠、山梨醇、桔子香精、杏子香精、薄荷脑、柠檬酸。"
+  },
+  "special_populations": [
+    {
+      "heading": "孕期/哺乳期（摘自说明书注意事项）",
+      "category": "pregnancy_lactation",
+      "text": "孕妇、哺乳期妇女慎用。"
+    },
+    {
+      "heading": "儿童（摘自说明书注意事项）",
+      "category": "pediatric",
+      "text": "儿童用量请咨询医师或药师。儿童必须在成人监护下使用。"
+    }
+  ],
+  "composition_text": "本品每100毫升含盐酸氨溴索0.6克，辅料为丙二醇、甘油、羟乙基纤维素、苯甲酸钠、糖精钠、山梨醇、桔子香精、杏子香精、薄荷脑、柠檬酸。",
+  "risk_tags": [
+    "respiratory"
+  ],
+  "aliases": [
+    {
+      "text": "氨溴索",
+      "type": "ingredient"
+    }
+  ],
+  "ingredient": "氨溴索"
+}

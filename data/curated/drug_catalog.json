@@ -1,0 +1,422 @@
+{
+  "schema_version": "1.0",
+  "notes": [
+    "risk_tags 是项目自定的安全规则分类，不是说明书原文。",
+    "ingredient 类型别名仅用于没有写出剂型的成分名；匹配后会提示按知识库唯一收录的具体产品理解。",
+    "unsupported_terms 中的组合产品/其他剂型会先被屏蔽，防止把复方或不同剂型误当成已收录产品。"
+  ],
+  "unsupported_terms": [
+    "阿莫西林克拉维酸钾",
+    "阿莫西林克拉维酸",
+    "阿莫西林双氯西林",
+    "阿司匹林双嘧达莫片",
+    "复方阿司匹林",
+    "阿司匹林维生素C泡腾片",
+    "阿司匹林泡腾片",
+    "阿司匹林片",
+    "阿司匹林散",
+    "拜阿司匹灵",
+    "布洛芬片",
+    "布洛芬颗粒",
+    "布洛芬混悬液",
+    "布洛芬混悬滴剂",
+    "布洛芬栓",
+    "芬必得酚咖片",
+    "美林",
+    "对乙酰氨基酚缓释片",
+    "对乙酰氨基酚颗粒",
+    "对乙酰氨基酚混悬液",
+    "对乙酰氨基酚栓",
+    "对乙酰氨基酚维生素C片",
+    "对乙酰氨基酚维C片",
+    "复方氨酚烷胺",
+    "氨酚黄那敏",
+    "氨酚咖那敏",
+    "泰诺林",
+    "泰诺",
+    "必理通",
+    "白加黑",
+    "康泰克",
+    "快克",
+    "感康",
+    "感冒灵颗粒",
+    "感冒灵",
+    "999感冒灵",
+    "连花清瘟",
+    "双黄连",
+    "维C银翘片",
+    "藿香正气水",
+    "藿香正气口服液",
+    "藿香正气胶囊",
+    "藿香正气丸",
+    "藿香正气颗粒",
+    "头孢氨苄",
+    "头孢拉定",
+    "头孢呋辛",
+    "头孢地尼",
+    "头孢丙烯",
+    "头孢他啶",
+    "头孢哌酮",
+    "罗红霉素",
+    "克拉霉素",
+    "诺氟沙星",
+    "环丙沙星",
+    "莫西沙星",
+    "奥司他韦",
+    "玛巴洛沙韦",
+    "氯硝西泮",
+    "地西泮",
+    "劳拉西泮",
+    "右佐匹克隆",
+    "唑吡坦",
+    "帕罗西汀",
+    "氟西汀",
+    "文拉法辛",
+    "米氮平",
+    "喹硫平",
+    "利培酮",
+    "阿立哌唑",
+    "氢氯噻嗪",
+    "吲达帕胺",
+    "厄贝沙坦",
+    "氯沙坦",
+    "替米沙坦",
+    "比索洛尔",
+    "卡托普利",
+    "依那普利",
+    "硝苯地平",
+    "非洛地平",
+    "地尔硫卓",
+    "辛伐他汀",
+    "瑞舒伐他汀",
+    "依折麦布",
+    "胺碘酮",
+    "地高辛",
+    "西地那非",
+    "他达拉非",
+    "酒石酸美托洛尔片",
+    "美托洛尔片",
+    "美托洛尔",
+    "琥珀酸美托洛尔缓释片",
+    "硝酸甘油",
+    "沙丁胺醇",
+    "吸入用硫酸沙丁胺醇溶液",
+    "二甲双胍缓释片",
+    "二甲双胍肠溶片",
+    "格列齐特",
+    "格列吡嗪",
+    "格列本脲",
+    "胰岛素",
+    "甘精胰岛素",
+    "门冬胰岛素",
+    "阿卡波糖片",
+    "伏格列波糖",
+    "利拉鲁肽",
+    "司美格鲁肽",
+    "格华止",
+    "拜唐苹",
+    "思密达",
+    "雷贝拉唑",
+    "泮托拉唑",
+    "艾司奥美拉唑",
+    "奥美拉唑肠溶片",
+    "法莫替丁",
+    "铝碳酸镁",
+    "多潘立酮",
+    "吗丁啉",
+    "乳果糖",
+    "洛哌丁胺",
+    "口服补液盐I",
+    "口服补液盐II",
+    "口服补液盐散（Ⅰ）",
+    "口服补液盐散（Ⅱ）",
+    "碳酸钙D3颗粒",
+    "钙尔奇",
+    "雷替斯",
+    "百多邦",
+    "沐舒坦",
+    "氨溴索口服液",
+    "右美沙芬",
+    "氯苯那敏",
+    "扑尔敏"
+  ],
+  "drugs": [
+    {
+      "drug_id": "amoxicillin-capsules",
+      "generic_name": "阿莫西林胶囊",
+      "ingredient": "阿莫西林",
+      "aliases": [{"text": "阿莫西林", "type": "ingredient"}],
+      "risk_tags": ["antibiotic", "penicillin"]
+    },
+    {
+      "drug_id": "ibuprofen-sr-capsules",
+      "generic_name": "布洛芬缓释胶囊",
+      "ingredient": "布洛芬",
+      "aliases": [
+        {"text": "布洛芬", "type": "ingredient"},
+        {"text": "芬必得", "type": "brand"}
+      ],
+      "risk_tags": ["nsaid", "analgesic", "antipyretic"]
+    },
+    {
+      "drug_id": "acetaminophen-tablets",
+      "generic_name": "对乙酰氨基酚片",
+      "ingredient": "对乙酰氨基酚",
+      "aliases": [{"text": "对乙酰氨基酚", "type": "ingredient"}],
+      "risk_tags": ["analgesic", "antipyretic"]
+    },
+    {
+      "drug_id": "aspirin-ec-tablets",
+      "generic_name": "阿司匹林肠溶片",
+      "ingredient": "阿司匹林",
+      "aliases": [{"text": "阿司匹林", "type": "ingredient"}],
+      "risk_tags": ["cardiovascular", "antiplatelet", "nsaid"]
+    },
+    {
+      "drug_id": "loratadine-tablets",
+      "generic_name": "氯雷他定片",
+      "ingredient": "氯雷他定",
+      "aliases": [{"text": "氯雷他定", "type": "ingredient"}],
+      "risk_tags": ["antihistamine"]
+    },
+    {
+      "drug_id": "omeprazole-ec-capsules",
+      "generic_name": "奥美拉唑肠溶胶囊",
+      "ingredient": "奥美拉唑",
+      "aliases": [{"text": "奥美拉唑", "type": "ingredient"}],
+      "risk_tags": ["ppi", "gi"]
+    },
+    {
+      "drug_id": "montmorillonite-powder",
+      "generic_name": "蒙脱石散",
+      "ingredient": "蒙脱石",
+      "aliases": [{"text": "蒙脱石", "type": "ingredient"}],
+      "risk_tags": ["gi", "adsorbent"]
+    },
+    {
+      "drug_id": "levofloxacin-tablets",
+      "generic_name": "左氧氟沙星片",
+      "ingredient": "左氧氟沙星",
+      "aliases": [{"text": "左氧氟沙星", "type": "ingredient"}],
+      "risk_tags": ["antibiotic", "quinolone"]
+    },
+    {
+      "drug_id": "metformin-tablets",
+      "generic_name": "盐酸二甲双胍片",
+      "ingredient": "二甲双胍",
+      "aliases": [{"text": "二甲双胍", "type": "ingredient"}],
+      "risk_tags": ["antidiabetic"]
+    },
+    {
+      "drug_id": "amlodipine-tablets",
+      "generic_name": "苯磺酸氨氯地平片",
+      "ingredient": "氨氯地平",
+      "aliases": [
+        {"text": "氨氯地平", "type": "ingredient"},
+        {"text": "络活喜", "type": "brand"},
+        {"text": "Norvasc", "type": "brand"}
+      ],
+      "risk_tags": ["cardiovascular", "antihypertensive"]
+    },
+    {
+      "drug_id": "atorvastatin-tablets",
+      "generic_name": "阿托伐他汀钙片",
+      "ingredient": "阿托伐他汀",
+      "aliases": [{"text": "阿托伐他汀", "type": "ingredient"}],
+      "risk_tags": ["cardiovascular", "statin"]
+    },
+    {
+      "drug_id": "azithromycin-tablets",
+      "generic_name": "阿奇霉素片",
+      "ingredient": "阿奇霉素",
+      "aliases": [{"text": "阿奇霉素", "type": "ingredient"}],
+      "risk_tags": ["antibiotic", "macrolide"]
+    },
+    {
+      "drug_id": "cefixime-granules",
+      "generic_name": "头孢克肟颗粒",
+      "ingredient": "头孢克肟",
+      "aliases": [{"text": "头孢克肟", "type": "ingredient"}],
+      "risk_tags": ["antibiotic", "cephalosporin"]
+    },
+    {
+      "drug_id": "metronidazole-tablets",
+      "generic_name": "甲硝唑片",
+      "ingredient": "甲硝唑",
+      "aliases": [{"text": "甲硝唑", "type": "ingredient"}],
+      "risk_tags": ["antibiotic", "nitroimidazole"]
+    },
+    {
+      "drug_id": "probiotics-triple-powder",
+      "generic_name": "双歧杆菌三联活菌散",
+      "ingredient": "",
+      "aliases": [],
+      "risk_tags": ["gi", "probiotic"]
+    },
+    {
+      "drug_id": "cetirizine-tablets",
+      "generic_name": "盐酸西替利嗪片",
+      "ingredient": "西替利嗪",
+      "aliases": [{"text": "西替利嗪", "type": "ingredient"}],
+      "risk_tags": ["antihistamine"]
+    },
+    {
+      "drug_id": "montelukast-tablets",
+      "generic_name": "孟鲁司特钠片",
+      "ingredient": "孟鲁司特",
+      "aliases": [{"text": "孟鲁司特", "type": "ingredient"}],
+      "risk_tags": ["respiratory"]
+    },
+    {
+      "drug_id": "valsartan-capsules",
+      "generic_name": "缬沙坦胶囊",
+      "ingredient": "缬沙坦",
+      "aliases": [{"text": "缬沙坦", "type": "ingredient"}],
+      "risk_tags": ["cardiovascular", "antihypertensive"]
+    },
+    {
+      "drug_id": "clopidogrel-tablets",
+      "generic_name": "硫酸氢氯吡格雷片",
+      "ingredient": "氯吡格雷",
+      "aliases": [{"text": "氯吡格雷", "type": "ingredient"}],
+      "risk_tags": ["cardiovascular", "antiplatelet"]
+    },
+    {
+      "drug_id": "rivaroxaban-tablets",
+      "generic_name": "利伐沙班片",
+      "ingredient": "利伐沙班",
+      "aliases": [{"text": "利伐沙班", "type": "ingredient"}],
+      "risk_tags": ["cardiovascular", "anticoagulant"]
+    },
+    {
+      "drug_id": "furosemide-injection",
+      "generic_name": "呋塞米注射液",
+      "ingredient": "呋塞米",
+      "aliases": [{"text": "呋塞米", "type": "ingredient"}],
+      "risk_tags": ["cardiovascular", "diuretic", "injection"]
+    },
+    {
+      "drug_id": "spironolactone-tablets",
+      "generic_name": "螺内酯片",
+      "ingredient": "螺内酯",
+      "aliases": [{"text": "螺内酯", "type": "ingredient"}],
+      "risk_tags": ["cardiovascular", "diuretic"]
+    },
+    {
+      "drug_id": "acarbose-capsules",
+      "generic_name": "阿卡波糖胶囊",
+      "ingredient": "阿卡波糖",
+      "aliases": [{"text": "阿卡波糖", "type": "ingredient"}],
+      "risk_tags": ["antidiabetic"]
+    },
+    {
+      "drug_id": "glimepiride-tablets",
+      "generic_name": "格列美脲片",
+      "ingredient": "格列美脲",
+      "aliases": [{"text": "格列美脲", "type": "ingredient"}],
+      "risk_tags": ["antidiabetic"]
+    },
+    {
+      "drug_id": "estazolam-tablets",
+      "generic_name": "艾司唑仑片",
+      "ingredient": "艾司唑仑",
+      "aliases": [{"text": "艾司唑仑", "type": "ingredient"}],
+      "risk_tags": ["psychotropic", "benzodiazepine"]
+    },
+    {
+      "drug_id": "alprazolam-tablets",
+      "generic_name": "阿普唑仑片",
+      "ingredient": "阿普唑仑",
+      "aliases": [{"text": "阿普唑仑", "type": "ingredient"}],
+      "risk_tags": ["psychotropic", "benzodiazepine"]
+    },
+    {
+      "drug_id": "sertraline-tablets",
+      "generic_name": "盐酸舍曲林片",
+      "ingredient": "舍曲林",
+      "aliases": [{"text": "舍曲林", "type": "ingredient"}],
+      "risk_tags": ["psychotropic", "ssri"]
+    },
+    {
+      "drug_id": "escitalopram-tablets",
+      "generic_name": "草酸艾司西酞普兰片",
+      "ingredient": "艾司西酞普兰",
+      "aliases": [{"text": "艾司西酞普兰", "type": "ingredient"}],
+      "risk_tags": ["psychotropic", "ssri"]
+    },
+    {
+      "drug_id": "olanzapine-tablets",
+      "generic_name": "奥氮平片",
+      "ingredient": "奥氮平",
+      "aliases": [{"text": "奥氮平", "type": "ingredient"}],
+      "risk_tags": ["psychotropic", "antipsychotic"]
+    },
+    {
+      "drug_id": "huoxiang-zhengqi-soft-capsules",
+      "generic_name": "藿香正气软胶囊",
+      "ingredient": "",
+      "aliases": [],
+      "risk_tags": ["tcm", "gi"]
+    },
+    {
+      "drug_id": "levothyroxine-tablets",
+      "generic_name": "左甲状腺素钠片",
+      "ingredient": "左甲状腺素",
+      "aliases": [
+        {"text": "左甲状腺素", "type": "ingredient"},
+        {"text": "优甲乐", "type": "brand"},
+        {"text": "Euthyrox", "type": "brand"}
+      ],
+      "risk_tags": ["hormone"]
+    },
+    {
+      "drug_id": "calcium-carbonate-d3-tablets",
+      "generic_name": "碳酸钙D3片（Ⅰ）",
+      "ingredient": "碳酸钙D3",
+      "aliases": [
+        {"text": "碳酸钙D3", "type": "ingredient"},
+        {"text": "碳酸钙D3片", "type": "brand"}
+      ],
+      "risk_tags": ["supplement"]
+    },
+    {
+      "drug_id": "ors-iii-powder",
+      "generic_name": "口服补液盐散（Ⅲ）",
+      "ingredient": "口服补液盐",
+      "aliases": [
+        {"text": "口服补液盐", "type": "ingredient"},
+        {"text": "口服补液盐散", "type": "brand"},
+        {"text": "口服补液盐III", "type": "brand"}
+      ],
+      "risk_tags": ["rehydration"]
+    },
+    {
+      "drug_id": "mupirocin-ointment",
+      "generic_name": "莫匹罗星软膏",
+      "ingredient": "莫匹罗星",
+      "aliases": [{"text": "莫匹罗星", "type": "ingredient"}],
+      "risk_tags": ["antibiotic", "topical"]
+    },
+    {
+      "drug_id": "ambroxol-oral-solution",
+      "generic_name": "盐酸氨溴索口服溶液",
+      "ingredient": "氨溴索",
+      "aliases": [{"text": "氨溴索", "type": "ingredient"}],
+      "risk_tags": ["respiratory"]
+    },
+    {
+      "drug_id": "compound-paracetamol-tablets",
+      "generic_name": "复方对乙酰氨基酚片（Ⅱ）",
+      "ingredient": "",
+      "aliases": [{"text": "复方对乙酰氨基酚片", "type": "brand"}],
+      "risk_tags": ["analgesic", "contains_acetaminophen", "contains_caffeine"]
+    },
+    {
+      "drug_id": "warfarin-tablets",
+      "generic_name": "华法林钠片",
+      "ingredient": "华法林",
+      "aliases": [{"text": "华法林", "type": "ingredient"}],
+      "risk_tags": ["cardiovascular", "anticoagulant"]
+    }
+  ]
+}

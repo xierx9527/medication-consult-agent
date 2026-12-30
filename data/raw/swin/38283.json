@@ -1,0 +1,35 @@
+{
+  "web_his_id": 38283,
+  "expected_generic": "氯雷他定片",
+  "slug": "loratadine-tablets",
+  "source_name": "智业软件公开说明书查询页（swin.zy91.com）",
+  "source_type": "hospital_knowledge_base_public_page",
+  "api_url": "https://swin.zy91.com/knowledge/api/v1/rest/instruction/mapProductInfo?hospitalCode=1&webHisId=38283",
+  "page_url": "https://swin.zy91.com/pages/m-instruction/m.instruction.html?hospitalCode=1&webHisId=38283",
+  "retrieved_at": "2026-12-30T08:08:05+00:00",
+  "payload": {
+    "code": "200",
+    "message": "操作成功。",
+    "data": {
+      "说明书修订日期": "<p><span></span></p><p><span>202</span><span><span>1</span></span><span>年</span><span><span>02</span></span><span>月</span><span>01</span><span>日</span></p><p><span></span></p>",
+      "药品名称": "<p><span></span></p><p><span>通用名称：氯雷他定片</span></p><p><span>商品名称：开瑞坦</span><sup><span>®</span></sup></p><p><span>英文名称：</span><span>Loratadine Tablets</span></p><p><span>汉语拼音：</span><span>Lü Lei Ta Ding Pian</span></p><p><span></span></p>",
+      "成份": "<p><span></span></p><p><span>本品每片含氯雷他定</span><span>10</span><span>毫克。辅料为：乳糖、玉米淀粉、硬脂酸镁。</span></p><p><span></span></p>",
+      "性状": "<p><span></span></p><p><span>本品为白色或类白色片。</span></p><p><span></span></p>",
+      "适应症": "<p><span></span></p><p><span>●</span><span>用于缓解过敏性鼻炎有关的症状，如喷嚏、流涕、鼻痒、鼻塞以及眼部痒及烧灼感。口服药物后，鼻和眼部症状及体征得以迅速缓解。</span></p><p><span>●</span><span>亦适用于缓解慢性荨麻疹、瘙痒性皮肤病及其他过敏性皮肤病的症状及体征。</span></p><p><span></span></p>",
+      "规格": "<p><span></span></p><p><span>10</span><span>毫克</span></p><p><span></span></p>",
+      "用法用量": "<p><span></span></p><p><span>●</span><span>口服</span></p><p><span>●</span><span>成人及</span><span>12</span><span>岁以上儿童：一日</span><span>1</span><span>次，一次</span><span>1</span><span>片（</span><span>10</span><span>毫克）</span></p><p><span>2</span><span>岁</span><span>-12</span><span>岁儿童：</span></p><p><span>体重</span><span>&gt;30</span><span>公斤：一日</span><span>1</span><span>次，一次</span><span>1</span><span>片（</span><span>10</span><span>毫克）</span></p><p><span>体重</span><span>≤30</span><span>公斤：一日</span><span>1</span><span>次，一次半片（</span><span>5</span><span>毫克）</span></p><p><span></span></p>",
+      "不良反应": "<p><span></span></p><p><span>●</span><span>在每天</span><span>10</span><span>毫克的推荐剂量下，本品未见明显的镇静作用，其发生率与安慰剂相似。</span></p><p><span>●</span><span>常见不良反应有乏力、头痛、嗜睡、口干、胃肠道不适包括恶心、胃炎以及皮疹等。</span></p><p><span>●</span><span>罕见不良反应有脱发、包括血管性水肿在内的过敏反应、肝功能异常、心动过速、心悸、头晕及惊厥等。</span></p><p><span></span></p>",
+      "禁忌": "<p><span></span></p><p><span>已知对氯雷他定或本品中其他成分过敏者禁用。</span></p><p><span></span></p>",
+      "注意事项": "<p><span></span></p><p><span>●</span><span>肝功能不全的患者请在医生指导下使用。</span></p><p><span>●</span><span>妊娠期及哺乳期妇女使用前应咨询医生。</span></p><p><span>●</span><span>在做皮试前约</span><span>48</span><span>小时应中止使用本品，因抗组胺药能阻止或降低皮试的阳性反应发生。</span></p><p><span>●</span><span>对本品过敏者禁用，过敏体质者慎用。</span></p><p><span>●</span><span>本品性状发生改变时禁止使用。</span></p><p><span>●</span><span>请将本品放在儿童不能接触的地方。</span></p><p><span>●</span><span>儿童必须在成人监护下使用。</span></p><p><span>●</span><span>如正在使用其他药品，使用本品前请咨询医师或药师。</span></p><p><span>●</span><span>如服用过量，请立即向医务人员求助。</span></p><p><span>●</span><span>当与酒精同时服用时，根据精神运动试验研究表明氯雷他定无药效协同作用。</span></p><p><span>●</span><span>无本品滥用或药物依赖的证据。</span></p><p><span></span></p>",
+      "药物相互作用": "<p><span></span></p><p><span>●</span><span>同时服用酮康唑、大环内酯类抗生素、西咪替丁、茶碱等药物，会提高氯雷他定在血浆中的浓度，应慎用。其他已知能抑制肝脏代谢的药物，在未明确与氯雷他定相互作用前应谨慎合用。</span></p><p><span>●</span><span>如与其他药物同时使用可能发生药物相互作用，详情请咨询医师或药师。</span></p><p><span></span></p>",
+      "药理作用": "<p><span></span></p><p><span>本品为高效、作用持久的三环类抗组胺药，为选择性外周</span><span>H</span><sub><span>1</span></sub><span>受体拮抗剂。可缓解过敏反应引起的各种症状。</span></p><p><span></span></p>",
+      "贮藏": "<p><span></span></p><p><span>遮光，密封保存。</span></p><p><span></span></p>",
+      "包装": "<p><span></span></p><p><span>铝塑包装，每盒一板</span><span>6</span><span>片或每盒两板共</span><span>12</span><span>片。</span></p><p><span></span></p>",
+      "有效期": "<p><span></span></p><p><span>48</span><span>个月</span></p><p><span></span></p>",
+      "执行标准": "<p><span></span></p><p><span>YBH06602018</span></p><p><span></span></p>",
+      "批准文号": "<p><span></span></p><p><span>国药准字</span><span>H10970410</span></p><p><span></span></p>",
+      "上市许可持有人": "<p><span></span></p><p><span>公司名称：拜耳医药（上海）有限公司</span></p><p><span>注册地址：</span><span>中国（</span><span>上海</span><span>）</span><span>自由贸易试验区</span><span>海阳西路</span><span>399</span><span>号前滩时代广场第</span><span>10</span><span>层</span><span>（</span><span><span>实际楼层第</span><span>9层</span></span><span>）</span><span>1001A</span><span>单元</span></p><p><span>邮政编码：</span><span>200126</span></p><p><span>市场部联系传真：</span><span>021 61468585</span></p><p><span></span></p>",
+      "生产企业": "<p><span></span></p><p><span>企业名称：拜耳医药保健有限公司启东分公司</span></p><p><span>生产地址：启东市汇龙镇民乐中路</span><span>282</span><span>号</span></p><p><span>邮政编码：</span><span>226200</span></p><p><span>电话：</span><span>0513 83392118</span></p><p><span>[</span><span>热线</span><span>]4008100360</span></p><p><span>如有问题可与药品上市许可持有人联系</span></p><p><span> </span></p><p><br/></p>"
+    }
+  }
+}

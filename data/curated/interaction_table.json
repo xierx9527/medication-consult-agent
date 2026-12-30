@@ -1,0 +1,413 @@
+{
+  "schema_version": "1.0",
+  "title": "说明书证据支持的相互作用/配伍提示表",
+  "scope": "仅覆盖本知识库已收录药品说明书【药物相互作用】等字段中明确提及的药物组合，以及据此人工核对的规则。不覆盖全部静脉配伍、食物、保健品、中药和个体情况；严重程度与处理提示不是药监部门的官方分级。",
+  "last_reviewed": "2026-12-30",
+  "rules": [
+    {
+      "id": "omeprazole-clopidogrel-avoid",
+      "drug_ids": ["omeprazole-ec-capsules", "clopidogrel-tablets"],
+      "severity": "avoid",
+      "title": "奥美拉唑与氯吡格雷：应避免同时使用",
+      "summary": "奥美拉唑说明书指出，应避免同时使用奥美拉唑和氯吡格雷；氯吡格雷说明书也不推荐与奥美拉唑或埃索美拉唑联合使用。",
+      "management": "两药是否合用、是否更换胃药或抗血小板方案，应由医生或药师评估；不要自行合用、停用或换药。",
+      "interval_guidance": "氯吡格雷说明书提到，奥美拉唑与氯吡格雷同服或间隔12小时服用均会降低氯吡格雷活性代谢物水平；不推荐通过自行错开服药时间来替代医生或药师的评估。",
+      "evidence": [
+        {"drug_id": "omeprazole-ec-capsules", "section": "interactions", "quote": "关于奥美拉唑和氯吡格雷PK/PD相互作用在重大心血管事件的临床意义，观察性研究和临床研究均有不一致的数据报告，应避免同时使用奥美拉唑和氯吡格雷。"},
+        {"drug_id": "clopidogrel-tablets", "section": "interactions", "quote": "不推荐氯吡格雷与奥美拉唑或埃索美拉唑联合使用（参见[注意事项]）。"},
+        {"drug_id": "clopidogrel-tablets", "section": "interactions", "quote": "奥美拉唑80mg每日一次，与氯吡格雷同服或间隔12小时服用，均使氯吡格雷活性代谢物的血药浓度下降45%（负荷剂量）和40%（维持剂量）。"}
+      ]
+    },
+    {
+      "id": "levothyroxine-calcium-interval",
+      "drug_ids": ["levothyroxine-tablets", "calcium-carbonate-d3-tablets"],
+      "severity": "moderate",
+      "title": "左甲状腺素与含钙制剂：吸收可能降低，需错开服用",
+      "summary": "左甲状腺素说明书在“铝、铁和钙盐”部分提示，含铁和钙盐的药物与含铝药物情况相同，可能降低左甲状腺素的作用，并给出了服用顺序与间隔要求。",
+      "management": "是否联用、具体间隔和是否需要调整左甲状腺素用量，应由医生或药师根据甲状腺功能检查决定；不要自行调整剂量或停药。",
+      "interval_guidance": "该说明书提示：含铁和钙盐的药物与含铝药物情况相同，应在服用含铝药物之前至少2小时服用左甲状腺素。原文针对含铝药物给出该间隔；具体到碳酸钙D3片应如何安排，请让医生或药师确认，不要自行调整剂量。",
+      "evidence": [
+        {"drug_id": "levothyroxine-tablets", "section": "interactions", "quote": "含铁和钙盐的药物与含铝药物情况相同。"},
+        {"drug_id": "levothyroxine-tablets", "section": "interactions", "quote": "因此，应在服用含铝药物之前至少2小时服用含有左甲状腺素的药物。"}
+      ]
+    },
+    {
+      "id": "warfarin-aspirin-bleeding",
+      "drug_ids": ["warfarin-tablets", "aspirin-ec-tablets"],
+      "severity": "major",
+      "title": "华法林与阿司匹林：出血风险增加",
+      "summary": "华法林说明书将阿司匹林列为增强本品抗凝作用的药物；阿司匹林说明书也提示抗凝血药合用可增加出血风险。",
+      "management": "是否联用应由医生根据抗凝指征和出血风险决定，并按要求监测INR及出血征象；不要自行合用、停用或调整剂量。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "warfarin-tablets", "section": "interactions", "quote": "增强本品抗凝作用的药物有：阿司匹林、水杨酸钠、胰高血糖素、奎尼丁、吲哚美辛、保泰松、奎宁、利尿酸、甲磺丁脲、甲硝唑、别嘌呤醇、红霉素、氯霉素、某些氨基糖苷类抗生素、头孢菌素类、苯碘达隆、西咪替丁、氯贝丁酯、右旋甲状腺素、对乙酰氨基酚等。"},
+        {"drug_id": "aspirin-ec-tablets", "section": "interactions", "quote": "抗凝血药/溶栓剂：如在溶栓治疗前服用，阿司匹林能增加出血风险。"}
+      ]
+    },
+    {
+      "id": "warfarin-ibuprofen-bleeding",
+      "drug_ids": ["warfarin-tablets", "ibuprofen-sr-capsules"],
+      "severity": "major",
+      "title": "华法林与布洛芬：出血风险增加",
+      "summary": "布洛芬说明书提示，与华法林等抗凝药同用可导致凝血酶原时间延长，增加出血倾向。",
+      "management": "不要自行合用；如医生认为必须合用，应评估出血风险并按要求监测凝血指标和出血征象。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "ibuprofen-sr-capsules", "section": "interactions", "quote": "本品与肝素、双香豆素类（如华法林）等抗凝药同用时，可导致凝血酶原时间延长，增加出血倾向。"}
+      ]
+    },
+    {
+      "id": "warfarin-paracetamol-bleeding",
+      "drug_ids": ["warfarin-tablets", "acetaminophen-tablets"],
+      "severity": "moderate",
+      "title": "华法林与对乙酰氨基酚：长期规律使用可能增加出血风险",
+      "summary": "对乙酰氨基酚说明书指出，长期规律每日服用可增强华法林和其他香豆素类的抗凝作用、增加出血风险；偶尔服用无显著影响。",
+      "management": "如正在服用华法林或类似药物，使用对乙酰氨基酚前请咨询医生或药师；不要自行长期规律合用。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "acetaminophen-tablets", "section": "interactions", "quote": "长期规律的每日服用对乙酰氨基酚可增强华法林和其他香豆素类的抗凝作用，因而可增加出血风险；偶尔服用无显著影响。如正在服用华法林或类似药物，使用本品前请咨询医师。"}
+      ]
+    },
+    {
+      "id": "warfarin-compound-paracetamol-inr",
+      "drug_ids": ["warfarin-tablets", "compound-paracetamol-tablets"],
+      "severity": "major",
+      "title": "华法林与复方对乙酰氨基酚片（Ⅱ）：INR升高与出血风险",
+      "summary": "复方对乙酰氨基酚片（Ⅱ）说明书提示，与华法林等香豆素衍生物的相互作用可能导致INR升高及出血风险增加；无医学监督时不能长期使用。",
+      "management": "正在口服抗凝药的患者不要在无医学监督的情况下长期使用本品；如需使用，请先咨询医生或药师。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "compound-paracetamol-tablets", "section": "interactions", "quote": "本品与华法林或香豆素衍生物之间的相互作用可能导致国际标准化比值（INR）升高，以及出血风险增加。因此，口服抗凝剂的患者在没有医学监督的情况下不能长期使用本品。"}
+      ]
+    },
+    {
+      "id": "warfarin-metronidazole-bleeding",
+      "drug_ids": ["warfarin-tablets", "metronidazole-tablets"],
+      "severity": "major",
+      "title": "华法林与甲硝唑：抗凝作用增强与出血风险",
+      "summary": "甲硝唑说明书提示可增强华法林等口服香豆素抗凝剂的抗凝作用，导致凝血酶原时间延长，并要求密切监测凝血酶原时间和INR。",
+      "management": "不要自行合用；如医生评估需要合用，应监测凝血酶原时间、INR和出血征象，由医生或药师决定后续方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "metronidazole-tablets", "section": "interactions", "quote": "据报道，甲硝唑能增强华法令和其他口服香豆素抗凝血剂的抗凝血作用，导致凝血酶原时间延长。"},
+        {"drug_id": "metronidazole-tablets", "section": "interactions", "quote": "当对这类抗凝治疗的患者使用本品时，应密切监测凝血酶原时间和INR。"}
+      ]
+    },
+    {
+      "id": "warfarin-levofloxacin-bleeding",
+      "drug_ids": ["warfarin-tablets", "levofloxacin-tablets"],
+      "severity": "major",
+      "title": "华法林与左氧氟沙星：抗凝作用增强与出血风险",
+      "summary": "左氧氟沙星说明书提及上市后监测报告显示其可增强华法林药效，延长凝血酶原时间，导致出血时间延长，并建议监测凝血酶原时间、INR或其它抗凝试验。",
+      "management": "不要自行合用；如医生评估需要合用，应监测凝血指标和出血表现，并由医生或药师决定后续方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "levofloxacin-tablets", "section": "interactions", "quote": "曾有上市后监测报告指出左氧氟沙星可以增强华法林的药效。"},
+        {"drug_id": "levofloxacin-tablets", "section": "interactions", "quote": "同时应用左氧氟沙星和华法林时应密切监测凝血酶原时间、国际标准化比值（INR）或其他抗凝试验，并注意患者有无出血的表现。"}
+      ]
+    },
+    {
+      "id": "warfarin-azithromycin-inr",
+      "drug_ids": ["warfarin-tablets", "azithromycin-tablets"],
+      "severity": "moderate",
+      "title": "华法林与阿奇霉素：可能增强抗凝作用",
+      "summary": "阿奇霉素说明书提及自发性上市后报告提示其可能增强口服抗凝药的作用；合并使用时应严密监测凝血酶原时间。",
+      "management": "不要自行合用；如医生评估需要合用，应按要求监测凝血酶原时间和出血征象。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "azithromycin-tablets", "section": "interactions", "quote": "在一项针对22名健康男性的研究中，为期5天的阿奇霉素治疗随后服用华法林并没有影响凝血酶原时间，尽管如此，自发性上市后报告提示合并使用阿奇霉素可能增强口服抗凝药的作用。"},
+        {"drug_id": "azithromycin-tablets", "section": "interactions", "quote": "患者合并使用阿奇霉素和口服抗凝药物时，应严密监测凝血酶原时间。"}
+      ]
+    },
+    {
+      "id": "warfarin-amoxicillin-inr",
+      "drug_ids": ["warfarin-tablets", "amoxicillin-capsules"],
+      "severity": "moderate",
+      "title": "华法林与阿莫西林：可能影响INR",
+      "summary": "阿莫西林说明书提及，使用华法林等口服抗凝药的患者合并一个疗程阿莫西林时，有INR增加的情况，并可能需调整抗凝剂剂量。",
+      "management": "合用前请咨询医生或药师；如医生评估需要合用，应监测INR和出血征象，不要自行调整抗凝药或抗生素的剂量。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "amoxicillin-capsules", "section": "interactions", "quote": "然而，根据文献，使用醋硝香豆素或华法林的患者合并使用一个疗程的阿莫西林，有国际标准化比值增加的情况。"},
+        {"drug_id": "amoxicillin-capsules", "section": "interactions", "quote": "此外，可能需要调整口服抗凝剂的剂量（见[注意事项]和[不良反应]）。"}
+      ]
+    },
+    {
+      "id": "warfarin-sertraline-bleeding",
+      "drug_ids": ["warfarin-tablets", "sertraline-tablets"],
+      "severity": "moderate",
+      "title": "华法林与舍曲林：监测凝血酶原时间",
+      "summary": "舍曲林说明书提示，与华法林合用可引起较小但有统计学意义的凝血酶原时间延长；联用或停用时需密切监测。",
+      "management": "不要自行合用、停用或调整剂量；正在使用华法林的患者应在医生或药师指导下监测凝血指标和出血征象。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "sertraline-tablets", "section": "interactions", "quote": "华法林：舍曲林200mg/日与华法林合用可引起较小的但有统计学意义的凝血酶原时间的延长，其临床意义尚不明确。"},
+        {"drug_id": "sertraline-tablets", "section": "interactions", "quote": "因此，舍曲林与华法林联合应用或停用时应密切监测凝血酶原时间。"}
+      ]
+    },
+    {
+      "id": "warfarin-clopidogrel-bleeding",
+      "drug_ids": ["warfarin-tablets", "clopidogrel-tablets"],
+      "severity": "major",
+      "title": "华法林与氯吡格雷：不提倡合用",
+      "summary": "氯吡格雷说明书指出，口服抗凝药因能增加出血强度，不提倡氯吡格雷与华法林合用；两药联合使用会增加出血风险。",
+      "management": "不要自行合用、停用或调整剂量；是否联用应由医生评估，并密切监测出血征象及凝血指标。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "clopidogrel-tablets", "section": "interactions", "quote": "口服抗凝药：因能增加出血强度，不提倡氯吡格雷与华法林合用（参见[注意事项]）。"},
+        {"drug_id": "clopidogrel-tablets", "section": "interactions", "quote": "尽管每天服用75mg氯吡格雷不会改变长期接受华法林治疗的患者的S-华法林的药代动力学或国际标准化比值，由于各自独立抑制止血过程，华法林与氯吡格雷联合使用会增加出血风险。"}
+      ]
+    },
+    {
+      "id": "warfarin-escitalopram-bleeding",
+      "drug_ids": ["warfarin-tablets", "escitalopram-tablets"],
+      "severity": "moderate",
+      "title": "华法林与艾司西酞普兰：抗凝效应可能改变",
+      "summary": "艾司西酞普兰说明书提示，与口服抗凝剂合用可能改变抗凝效应；开始或停止本品治疗时应特别注意监测抗凝效应。",
+      "management": "不要自行合用、停用或调整剂量；正在使用华法林的患者应由医生或药师评估并监测抗凝效应和出血征象。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "escitalopram-tablets", "section": "interactions", "quote": "本品与口服抗凝剂合用时，可能会改变此类药物的抗凝效应。"},
+        {"drug_id": "escitalopram-tablets", "section": "interactions", "quote": "接受口服抗凝剂治疗的患者应特别注意在开始或停止本品治疗时监测抗凝效应。"}
+      ]
+    },
+    {
+      "id": "aspirin-ibuprofen-bleeding",
+      "drug_ids": ["aspirin-ec-tablets", "ibuprofen-sr-capsules"],
+      "severity": "major",
+      "title": "阿司匹林与布洛芬：抗血小板作用可能减弱，出血风险增加",
+      "summary": "阿司匹林说明书提示，布洛芬等NSAIDs可能减弱阿司匹林的抗血小板作用，并增加胃肠道损伤和出血风险；除非有医嘱，阿司匹林肠溶片不得与上述药物合并服用。布洛芬说明书也提示与阿司匹林等抗血小板药物联用应慎用或在医师指导下使用。",
+      "management": "除非医生明确嘱咐，不要自行合用阿司匹林和布洛芬，也不要用布洛芬自行替代或停用阿司匹林。",
+      "interval_guidance": "说明书未给出可通过固定错开时间避免该相互作用的建议；是否合用、如何安排，请咨询医生或药师。",
+      "evidence": [
+        {"drug_id": "aspirin-ec-tablets", "section": "interactions", "quote": "NSAIDs：同时使用（同一天）某些NSAIDs（阿司匹林除外），如布洛芬或萘普生会减弱阿司匹林的不可逆抗血小板作用。"},
+        {"drug_id": "aspirin-ec-tablets", "section": "interactions", "quote": "因此，除非有医嘱，否则阿司匹林肠溶片不得与上述任何药物合并服用。"},
+        {"drug_id": "ibuprofen-sr-capsules", "section": "interactions", "quote": "布洛芬与氨基糖苷类、糖皮质激素、抗血小板药物如阿司匹林、环孢霉素、CYP2C9抑制剂（如伏立康唑和氟康唑）、利尿剂、锂、喹诺酮类药物、齐多夫定、选择性5-羟色胺再摄取抑制剂联合使用已有相互作用的报道，应慎用或在医师指导下使用。"}
+      ]
+    },
+    {
+      "id": "aspirin-clopidogrel-bleeding",
+      "drug_ids": ["aspirin-ec-tablets", "clopidogrel-tablets"],
+      "severity": "major",
+      "title": "阿司匹林与氯吡格雷：出血风险增加",
+      "summary": "两药说明书均提示，阿司匹林与氯吡格雷合用可能增加出血风险；这类联合有时由医生用于特定心血管情况，但不能自行开始、停用或加减。",
+      "management": "如医生已同时处方这两种药，请按医嘱使用并注意出血征象；不要自行合用或停用，也不要自行调整剂量。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "aspirin-ec-tablets", "section": "interactions", "quote": "抗血小板药，比如：噻氯匹定、氯吡格雷：能延长出血时间。"},
+        {"drug_id": "clopidogrel-tablets", "section": "interactions", "quote": "氯吡格雷与阿司匹林之间可能存在药效学相互作用，使出血危险性增加，所以，两药合用时应注意观察（参见[注意事项]）。"}
+      ]
+    },
+    {
+      "id": "aspirin-rivaroxaban-bleeding",
+      "drug_ids": ["aspirin-ec-tablets", "rivaroxaban-tablets"],
+      "severity": "major",
+      "title": "阿司匹林与利伐沙班：出血风险增加",
+      "summary": "利伐沙班说明书提示，与阿司匹林等NSAIDs及血小板聚集抑制剂合用时通常提高出血风险，应小心使用。",
+      "management": "是否联用应由医生根据抗凝/抗血小板指征评估；不要自行合用、停用或调整剂量，并注意出血征象。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "rivaroxaban-tablets", "section": "interactions", "quote": "当使用利伐沙班的患者联用非甾体抗炎药（包括乙酰水杨酸）和血小板聚集抑制剂时，应小心使用，因为这些药物通常会提高出血风险。"}
+      ]
+    },
+    {
+      "id": "aspirin-escitalopram-bleeding",
+      "drug_ids": ["aspirin-ec-tablets", "escitalopram-tablets"],
+      "severity": "moderate",
+      "title": "阿司匹林与艾司西酞普兰：胃肠道出血风险",
+      "summary": "阿司匹林说明书提示，与SSRIs合用因协同作用增加胃肠道出血风险；艾司西酞普兰说明书也提示与阿司匹林等影响血小板功能的药物合用需谨慎。",
+      "management": "不要自行合用；如医生评估需要合用，应注意出血征象并由医生或药师决定是否需要进一步监测或调整方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "aspirin-ec-tablets", "section": "interactions", "quote": "选择性血清素再吸收抑制剂（SSRIs）：由于存在协同作用，增加了胃肠道出血风险。"},
+        {"drug_id": "escitalopram-tablets", "section": "precautions", "quote": "在服用SSRIs，特别是合并使用口服抗凝血剂及已知会影响血小板功能的药物（例如：非典型抗精神病药物、吩噻嗪类药物、大部分三环类抗抑郁药物、阿司匹林、非甾体抗炎药、噻氯匹定和双嘧达莫）的患者及具有出血性疾病史的患者，需谨慎使用。"}
+      ]
+    },
+    {
+      "id": "aspirin-sertraline-bleeding",
+      "drug_ids": ["aspirin-ec-tablets", "sertraline-tablets"],
+      "severity": "moderate",
+      "title": "阿司匹林与舍曲林：出血风险",
+      "summary": "阿司匹林说明书提示与SSRIs合用增加胃肠道出血风险；舍曲林说明书提示与阿司匹林等影响凝血的药物合用存在出血风险。",
+      "management": "不要自行合用；如医生评估需要合用，应观察出血征象并由医生或药师决定后续监测或方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "aspirin-ec-tablets", "section": "interactions", "quote": "选择性血清素再吸收抑制剂（SSRIs）：由于存在协同作用，增加了胃肠道出血风险。"},
+        {"drug_id": "sertraline-tablets", "section": "precautions", "quote": "应警告患者，含曲林与NSAIDs、阿司匹林或其它可影响凝血的药物合用存在出血风险。"}
+      ]
+    },
+    {
+      "id": "clopidogrel-ibuprofen-bleeding",
+      "drug_ids": ["clopidogrel-tablets", "ibuprofen-sr-capsules"],
+      "severity": "moderate",
+      "title": "氯吡格雷与布洛芬：胃肠道出血风险需关注",
+      "summary": "氯吡格雷说明书提示，非甾体抗炎药与氯吡格雷合用时应小心；其临床试验观察到与萘普生合用使胃肠道隐性出血增加，并指出缺乏与其他NSAIDs的研究。",
+      "management": "不要自行合用；如医生评估需要合用，应关注胃肠道出血征象并由医生或药师决定后续方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "clopidogrel-tablets", "section": "interactions", "quote": "因此，非甾体抗炎药包括Cox-2抑制剂和氯吡格雷合用时应小心（参见[注意事项]）。"}
+      ]
+    },
+    {
+      "id": "clopidogrel-escitalopram-bleeding",
+      "drug_ids": ["clopidogrel-tablets", "escitalopram-tablets"],
+      "severity": "moderate",
+      "title": "氯吡格雷与艾司西酞普兰：出血风险可能增加",
+      "summary": "氯吡格雷说明书提示，SSRIs和SNRIs与氯吡格雷合用可能增加出血风险。",
+      "management": "不要自行合用；如医生评估需要合用，应关注出血征象并由医生或药师决定后续方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "clopidogrel-tablets", "section": "interactions", "quote": "选择性5-羟色胺再摄取抑制剂（SSRIs）和5-羟色胺去甲肾上腺素再摄取抑制剂（SNRIs）：因为影响血小板激活，因此，SSRIs和SNRIs与氯吡格雷合用可能增加出血风险。"}
+      ]
+    },
+    {
+      "id": "clopidogrel-sertraline-bleeding",
+      "drug_ids": ["clopidogrel-tablets", "sertraline-tablets"],
+      "severity": "moderate",
+      "title": "氯吡格雷与舍曲林：出血风险可能增加",
+      "summary": "氯吡格雷说明书提示，SSRIs和SNRIs与氯吡格雷合用可能增加出血风险；舍曲林属于SSRI。",
+      "management": "不要自行合用；如医生评估需要合用，应关注出血征象并由医生或药师决定后续方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "clopidogrel-tablets", "section": "interactions", "quote": "选择性5-羟色胺再摄取抑制剂（SSRIs）和5-羟色胺去甲肾上腺素再摄取抑制剂（SNRIs）：因为影响血小板激活，因此，SSRIs和SNRIs与氯吡格雷合用可能增加出血风险。"}
+      ]
+    },
+    {
+      "id": "rivaroxaban-ibuprofen-bleeding",
+      "drug_ids": ["rivaroxaban-tablets", "ibuprofen-sr-capsules"],
+      "severity": "major",
+      "title": "利伐沙班与布洛芬：出血风险增加",
+      "summary": "利伐沙班说明书提示，联用非甾体抗炎药（包括阿司匹林）和血小板聚集抑制剂时应小心，因为这些药物通常会提高出血风险。",
+      "management": "不要自行合用；如医生评估需要合用，应关注出血征象并由医生或药师决定后续方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "rivaroxaban-tablets", "section": "interactions", "quote": "当使用利伐沙班的患者联用非甾体抗炎药（包括乙酰水杨酸）和血小板聚集抑制剂时，应小心使用，因为这些药物通常会提高出血风险。"}
+      ]
+    },
+    {
+      "id": "rivaroxaban-escitalopram-bleeding",
+      "drug_ids": ["rivaroxaban-tablets", "escitalopram-tablets"],
+      "severity": "moderate",
+      "title": "利伐沙班与艾司西酞普兰：出血风险可能增加",
+      "summary": "利伐沙班说明书提示，与SSRI或SNRI合并用药可能使出血风险增加。",
+      "management": "不要自行合用；如医生评估需要合用，应关注出血征象并由医生或药师决定后续方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "rivaroxaban-tablets", "section": "interactions", "quote": "利伐沙班与其他抗凝剂一样，由于其对血小板的影响，当与SSRI或SNRI合并用药时可能使患者的出血风险增加。"}
+      ]
+    },
+    {
+      "id": "rivaroxaban-sertraline-bleeding",
+      "drug_ids": ["rivaroxaban-tablets", "sertraline-tablets"],
+      "severity": "moderate",
+      "title": "利伐沙班与舍曲林：出血风险可能增加",
+      "summary": "利伐沙班说明书提示，与SSRI或SNRI合并用药可能使出血风险增加；舍曲林属于SSRI。",
+      "management": "不要自行合用；如医生评估需要合用，应关注出血征象并由医生或药师决定后续方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "rivaroxaban-tablets", "section": "interactions", "quote": "利伐沙班与其他抗凝剂一样，由于其对血小板的影响，当与SSRI或SNRI合并用药时可能使患者的出血风险增加。"}
+      ]
+    },
+    {
+      "id": "ibuprofen-escitalopram-bleeding",
+      "drug_ids": ["ibuprofen-sr-capsules", "escitalopram-tablets"],
+      "severity": "moderate",
+      "title": "布洛芬与艾司西酞普兰：出血风险需关注",
+      "summary": "布洛芬说明书提示，与选择性5-羟色胺再摄取抑制剂联合使用已有相互作用的报道，应慎用或在医师指导下使用；艾司西酞普兰说明书提示与非甾体抗炎药合用可能增加出血风险。",
+      "management": "不要自行合用；如医生评估需要合用，应关注出血征象并由医生或药师决定后续方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "ibuprofen-sr-capsules", "section": "interactions", "quote": "布洛芬与氨基糖苷类、糖皮质激素、抗血小板药物如阿司匹林、环孢霉素、CYP2C9抑制剂（如伏立康唑和氟康唑）、利尿剂、锂、喹诺酮类药物、齐多夫定、选择性5-羟色胺再摄取抑制剂联合使用已有相互作用的报道，应慎用或在医师指导下使用。"},
+        {"drug_id": "escitalopram-tablets", "section": "interactions", "quote": "与非甾体抗炎药物合用可能增加出血的风险。"}
+      ]
+    },
+    {
+      "id": "ibuprofen-sertraline-bleeding",
+      "drug_ids": ["ibuprofen-sr-capsules", "sertraline-tablets"],
+      "severity": "moderate",
+      "title": "布洛芬与舍曲林：出血风险需关注",
+      "summary": "布洛芬说明书提示与SSRI联合使用应慎用或在医师指导下使用；舍曲林说明书提示与NSAIDs合用存在出血风险。",
+      "management": "不要自行合用；如医生评估需要合用，应关注出血征象并由医生或药师决定后续方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "ibuprofen-sr-capsules", "section": "interactions", "quote": "布洛芬与氨基糖苷类、糖皮质激素、抗血小板药物如阿司匹林、环孢霉素、CYP2C9抑制剂（如伏立康唑和氟康唑）、利尿剂、锂、喹诺酮类药物、齐多夫定、选择性5-羟色胺再摄取抑制剂联合使用已有相互作用的报道，应慎用或在医师指导下使用。"},
+        {"drug_id": "sertraline-tablets", "section": "precautions", "quote": "应警告患者，含曲林与NSAIDs、阿司匹林或其它可影响凝血的药物合用存在出血风险。"}
+      ]
+    },
+    {
+      "id": "valsartan-ibuprofen-pressure-renal",
+      "drug_ids": ["valsartan-capsules", "ibuprofen-sr-capsules"],
+      "severity": "moderate",
+      "title": "缬沙坦与布洛芬：降压作用可能减弱，肾功能风险需关注",
+      "summary": "缬沙坦说明书提示，与NSAIDs合用会降低抗高血压作用，并可能使部分高危患者肾功能恶化风险升高。",
+      "management": "不要自行长期合用；如医生评估需要合用，应监测血压和肾功能，并由医生或药师决定后续方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "valsartan-capsules", "section": "interactions", "quote": "非甾体类抗炎药（NSAIDs）包括选择性环氧化酶2抑制剂（COX-2）：当同时服用血管紧张素Ⅱ受体拮抗剂和非甾体类抗炎药，会降低抗高血压作用。"},
+        {"drug_id": "valsartan-capsules", "section": "interactions", "quote": "此外，对于老年患者、血容量减少患者（包括接受利尿剂治疗者）、或有肾功能损害者，同时使用血管紧张素Ⅱ受体拮抗剂和非甾体类抗炎药，可能会使肾功能恶化的风险升高。"}
+      ]
+    },
+    {
+      "id": "valsartan-spironolactone-hyperkalemia",
+      "drug_ids": ["valsartan-capsules", "spironolactone-tablets"],
+      "severity": "moderate",
+      "title": "缬沙坦与螺内酯：高钾血症风险需关注",
+      "summary": "螺内酯说明书提示，与血管紧张素Ⅱ受体拮抗剂等药物合用时发生高钾血症的机会增加。",
+      "management": "不要自行合用；如医生评估需要合用，应按要求监测血钾和肾功能，并由医生或药师决定后续方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "spironolactone-tablets", "section": "interactions", "quote": "与下列药物合用时，发生高钾血症的机会增加，如含钾药物、库存血（含钾30mmol/L，如库存10日以上含钾高达65mmol/L）、血管紧张素转换酶抑制剂、血管紧张素Ⅱ受体拮抗剂和环孢素A等。"}
+      ]
+    },
+    {
+      "id": "acetaminophen-compound-duplicate",
+      "drug_ids": ["acetaminophen-tablets", "compound-paracetamol-tablets"],
+      "severity": "major",
+      "title": "对乙酰氨基酚片与复方对乙酰氨基酚片（Ⅱ）：重复成分与肝损伤风险",
+      "summary": "复方对乙酰氨基酚片（Ⅱ）每片含对乙酰氨基酚250毫克；两份说明书均提示应避免合并使用含有对乙酰氨基酚的药品，以免药物过量或毒性协同作用。",
+      "management": "不要同时服用这两种药，也不要再叠加其他含对乙酰氨基酚的感冒药或止痛药。如已经同时服用或不确定用量，请咨询医生/药师；如怀疑过量，请立即就医。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "compound-paracetamol-tablets", "section": "composition", "quote": "本品为复方制剂，每片含对乙酰氨基酚250毫克、异丙安替比林150毫克、无水咖啡因50毫克。"},
+        {"drug_id": "acetaminophen-tablets", "section": "precautions", "quote": "应尽量避免合并使用含有对乙酰氨基酚或其他解热镇痛药的药品，以避免药物过量或导致毒性协同作用。"},
+        {"drug_id": "compound-paracetamol-tablets", "section": "precautions", "quote": "应尽量避免合并使用含有对乙酰氨基酚或其他解热镇痛药的药品，以避免药物过量或导致毒性协同作用。"}
+      ]
+    },
+    {
+      "id": "levofloxacin-ibuprofen-cns",
+      "drug_ids": ["levofloxacin-tablets", "ibuprofen-sr-capsules"],
+      "severity": "moderate",
+      "title": "左氧氟沙星与布洛芬：CNS刺激和抽搐风险",
+      "summary": "左氧氟沙星说明书提示，同时使用非甾体类抗炎药和包括左氧氟沙星在内的喹诺酮类抗菌药物，可以增加发生中枢神经系统刺激和抽搐发作的危险。",
+      "management": "不要自行合用；如医生评估需要合用，应关注神经系统症状，并由医生或药师决定后续方案。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "levofloxacin-tablets", "section": "interactions", "quote": "同时使用非甾体类抗炎药物和包括左氧氟沙星在内的喹诺酮类抗菌药物可以增加发生 CNS 刺激和抽搐发作的危险。"}
+      ]
+    },
+    {
+      "id": "metformin-warfarin-effect",
+      "drug_ids": ["metformin-tablets", "warfarin-tablets"],
+      "severity": "moderate",
+      "title": "二甲双胍与华法林：可能增加抗凝血倾向",
+      "summary": "二甲双胍说明书提示，二甲双胍有增加华法林的抗凝血倾向。",
+      "management": "不要自行合用或调整剂量；如医生评估需要合用，应监测凝血指标和出血征象。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "metformin-tablets", "section": "interactions", "quote": "9.二甲双胍有增加华法林的抗凝血倾向。"}
+      ]
+    },
+    {
+      "id": "glimepiride-acarbose-hypoglycemia",
+      "drug_ids": ["glimepiride-tablets", "acarbose-capsules"],
+      "severity": "moderate",
+      "title": "格列美脲与阿卡波糖：低血糖风险",
+      "summary": "阿卡波糖说明书提示，与磺脲类药物联用可能引起进一步血糖降低、增加低血糖可能性，已有低血糖休克的个案报告。",
+      "management": "不要自行合用、调整剂量或停药；如医生评估需要合用，应按要求监测血糖并了解低血糖征象。",
+      "interval_guidance": "",
+      "evidence": [
+        {"drug_id": "acarbose-capsules", "section": "interactions", "quote": "3.磺脲类药物或胰岛素可能引起低血糖，阿卡波糖与磺脲类或胰岛素联用可能引起进一步血糖降低，增加低血糖可能性，已有报告低血糖休克的个案，应密切观察。"}
+      ]
+    }
+  ]
+}

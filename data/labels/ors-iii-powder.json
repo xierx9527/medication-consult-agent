@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "drug_id": "ors-iii-powder",
+  "generic_name": "口服补液盐散（Ⅲ）",
+  "trade_name": "",
+  "specification": "每包5.125g（氯化钠0.65g，氯化钾0.375g，枸橼酸钠0.725g，无水葡萄糖3.375g）。",
+  "validity": "36个月",
+  "marketing_authorization_holder": "西安安健药业有限公司",
+  "manufacturer": "西安安健药业有限公司",
+  "approval_number": "国药准字H20090205",
+  "version": {
+    "approved_date": "2009-06-04",
+    "revised_date": "2025-10-09",
+    "revision_dates": [
+      "2025-10-09"
+    ],
+    "effective_version_date": "2025-10-09",
+    "raw": "核准日期：2009年06月04日 修改日期：2025年10月09日"
+  },
+  "source": {
+    "name": "智业软件公开说明书查询页（swin.zy91.com）",
+    "type": "hospital_knowledge_base_public_page",
+    "web_his_id": 31624,
+    "page_url": "https://swin.zy91.com/pages/m-instruction/m.instruction.html?hospitalCode=1&webHisId=31624",
+    "api_url": "https://swin.zy91.com/knowledge/api/v1/rest/instruction/mapProductInfo?hospitalCode=1&webHisId=31624",
+    "retrieved_at": "2026-12-30T08:12:53+00:00",
+    "raw_snapshot": "data/raw/swin/31624.json"
+  },
+  "verification": {
+    "status": "auto_extracted_from_public_source",
+    "extracted_at": "2026-12-30T08:15:49+00:00",
+    "notes": [
+      "字段文本由公开说明书查询接口自动抽取，未与纸质说明书或药监原始批件人工逐字核对。",
+      "正式使用前请核对实物说明书；同名不同厂家、不同剂型、不同规格的说明书不可混用。"
+    ]
+  },
+  "sections": {
+    "indication": "预防和治疗腹泻引起的轻、中度脱水。并可用于补充钠、钾、氯。",
+    "dosage": "临用前，将5.125g一袋量溶解于250ml温开水中，随时口服。\n治疗：1、成人 开始时50ml/kg，4-6小时内服完，以后根据患者脱水程度调整剂量直至腹泻停止。\n2、儿童 开始时50ml/kg，4小时内服完，以后根据患者脱水程度调整剂量直至腹泻停止。婴幼儿应用本品时需少量多次给予。\n预防：6月以下患儿每次服用50ml；6月至2岁患儿每次服用100ml；2岁至10岁患儿每次服用150ml；10岁以上患者遵医嘱。\n注意：重度脱水或严重腹泻应以静脉补液为主，一旦患者可以口服，即给予口服补液盐。或遵医嘱。",
+    "contraindications": "以下情况禁用：\n1、对本品中任何成份过敏者。\n2、肾功能不全者，特别是无尿、少尿症患者。\n3、严重失水、有休克征象时应静脉补液。\n4、严重腹泻，粪便量超过每小时30ml/kg，此时病人往往不能口服足够量的口服补液盐。\n5、葡萄糖吸收障碍。\n6、由于严重呕吐等原因不能口服者。\n7、肠梗阻、肠麻痹和肠穿孔。\n8、酸碱平衡紊乱，伴有代谢性碱中毒时。",
+    "precautions": "1、一般不用于早产儿。\n2、随访检查：①血压；②体重；③血电解质（主要为Na+和K+）；④失水体征；⑤粪便量。\n3、严重失水或应用本品后失水无明显纠正者需改为静脉补液。\n4、不能直接服用袋内粉末，也不能用牛奶或果汁等其他液体来代替水来溶解。",
+    "interactions": "未进行该项试验且无可靠参考文献。",
+    "storage": "密封，在干燥处保存。",
+    "adverse_reactions": "1、恶心呕吐，多为轻度。常发生于开始服用时，此时可分次少量服用。\n2、水过多。",
+    "overdose": "短时间内口服过多、过快可发生过量，主要为消化道症状，如：恶心、呕吐。长期过量服用可能引起水钠潴留，偶见血钾过高。",
+    "composition": "本品为复方制剂，其组份为：每包含氯化钠0.65g，氯化钾0.375g，枸橼酸钠0.725g，无水葡萄糖3.375g。"
+  },
+  "special_populations": [
+    {
+      "heading": "孕妇和哺乳期妇女用药",
+      "category": "pregnancy_lactation",
+      "text": "对于孕妇或可能妊娠妇女及哺乳期妇女，只有在权衡利弊后方可用药。"
+    },
+    {
+      "heading": "儿童用药",
+      "category": "pediatric",
+      "text": "婴幼儿应用本品时需少量多次给予。"
+    },
+    {
+      "heading": "老年用药",
+      "category": "geriatric",
+      "text": "一般情况下，由于老年患者生理机能减弱，因此，用药时应给予充分关注。"
+    }
+  ],
+  "composition_text": "本品为复方制剂，其组份为：每包含氯化钠0.65g，氯化钾0.375g，枸橼酸钠0.725g，无水葡萄糖3.375g。",
+  "risk_tags": [
+    "rehydration"
+  ],
+  "aliases": [
+    {
+      "text": "口服补液盐",
+      "type": "ingredient"
+    },
+    {
+      "text": "口服补液盐散",
+      "type": "brand"
+    },
+    {
+      "text": "口服补液盐III",
+      "type": "brand"
+    }
+  ],
+  "ingredient": "口服补液盐"
+}

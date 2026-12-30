@@ -1,0 +1,34 @@
+{
+  "web_his_id": 33113,
+  "expected_generic": "藿香正气软胶囊",
+  "slug": "huoxiang-zhengqi-soft-capsules",
+  "source_name": "智业软件公开说明书查询页（swin.zy91.com）",
+  "source_type": "hospital_knowledge_base_public_page",
+  "api_url": "https://swin.zy91.com/knowledge/api/v1/rest/instruction/mapProductInfo?hospitalCode=1&webHisId=33113",
+  "page_url": "https://swin.zy91.com/pages/m-instruction/m.instruction.html?hospitalCode=1&webHisId=33113",
+  "retrieved_at": "2026-12-30T08:12:25+00:00",
+  "payload": {
+    "code": "200",
+    "message": "操作成功。",
+    "data": {
+      "说明书修订日期": "<p><span></span></p><p><span><span>20</span></span><span><span>25</span></span><span>年</span><span><span>10</span></span><span><span>月</span><span>0</span></span><span><span>1</span></span><span>日</span></p><p><span></span></p>",
+      "药品名称": "<p><span></span></p><p><span>通用名称：藿香正气软胶囊</span></p><p><span><span>汉语拼音：</span><span>Huoxiang ZhengqiRuanjiaonang</span></span></p><p><span></span></p>",
+      "成份": "<p><span></span></p><p><span><span>苍术、陈皮、厚朴</span><span>(</span><span>姜制</span><span>)</span><span>、白芷、茯苓、大腹皮、生半夏、甘草浸膏、广藿香油、紫苏叶油。辅料为明胶、甘油。</span></span></p><p><span></span></p>",
+      "性状": "<p><span></span></p><p><span>本品为软胶囊，内容物为棕褐色的膏状物；气芳香，味辛、苦。</span></p><p><span></span></p>",
+      "适应症": "<p><span></span></p><p><span>解表化湿，理气和中。用于外感风寒、内伤湿滞或夏伤暑湿所致的感冒，症见头痛昏重、胸膈痞闷，脘腹胀痛，呕吐泄泻；胃肠型感冒见上述证候者。</span></p><p><span></span></p>",
+      "规格": "<p><span></span></p><p><span><span>每粒装</span><span>0.45</span><span>克。</span></span></p><p><span></span></p>",
+      "用法用量": "<p><span></span></p><p><span><span>口服，一次</span><span>2-4</span><span>粒，一日</span><span>2</span><span>次。</span></span></p><p><span></span></p>",
+      "不良反应": "<p><span></span></p><p><span>本品可能引起恶心、呕吐、皮疹、瘙痒、头晕等。</span></p><p><span></span></p>",
+      "禁忌": "<p><span></span></p><p><span>对本品及所含成份过敏者禁用。</span></p><p><span></span></p>",
+      "注意事项": "<p><span></span></p><p><span><span>1.</span><span>忌烟、酒及辛辣、生冷、油腻食物，饮食宜清淡。</span></span></p><p><span><span>2.</span><span>不宜在服药期间同时服用滋补性中成药。</span></span></p><p><span><span>3.</span><span>有高血压、心脏病、肝病、糖尿病、肾病等慢性病严重者应在医生指导下服用。</span></span></p><p><span><span>4.</span><span>儿童、孕妇、哺乳期妇女慎用，且应有医师指导；年老体弱者应在医师指导下服用。</span></span></p><p><span><span>5.</span><span>吐泻严重者应及时去医院就诊。</span></span></p><p><span><span>6.</span><span>本品含生半夏，应严格按用法用量服用，不宜过量或长期服用。用药后如出现说明书描述的不良反应或其他不适时应停药，症状严重者应及时去医院就诊。</span></span></p><p><span><span>7.</span><span>服药 </span><span>3 </span><span>天症状无缓解，应去医院就诊。</span></span></p><p><span><span>8.</span><span>对本品过敏者禁用，过敏体质者慎用。</span></span></p><p><span><span>9.</span><span>本品性状发生改变时禁止使用。</span></span></p><p><span><span>10.</span><span>儿童必须在成人监护下使用。</span></span></p><p><span><span>11.</span><span>请将本品放在儿童不能接触的地方。</span></span></p><p><span><span>12.</span><span>如正在使用其他药品，使用本品前请咨询医师或药师。</span></span></p><p><span></span></p>",
+      "药物相互作用": "<p><span></span></p><p><span>如与其他药物同时使用可能会发生药物相互作用，详情请咨询医师或药师。</span></p><p><span></span></p>",
+      "贮藏": "<p><span></span></p><p><span>密封，置阴凉干燥处。</span></p><p><span></span></p>",
+      "包装": "<p><span></span></p><p><span><span>药品包装用</span> <span>PTP </span><span>铝箔</span><span>-</span><span>药用 </span><span>PVC </span><span>硬片包装，</span><span>0.45 </span><span>克×</span><span>10 </span><span>粒×</span><span>2 </span><span>板。或药品包装用 </span><span>PTP </span><span>铝箔</span><span>-</span><span>药用 </span><span>PVC </span><span>硬片包装，</span><span>0.45 </span><span>克×</span><span>10 </span><span>粒×</span><span>3 </span><span>板。或药品包装用 </span><span>PTP </span><span>铝箔</span><span>-</span><span>药用 </span><span>PVC </span><span>硬片包装，</span><span>0.45 </span><span>克×</span><span>10 </span><span>粒×</span><span>5 </span><span>板。或药品包装用 </span><span>PTP </span><span>铝箔</span><span>-</span><span>药用 </span><span>PVC </span><span>硬片包装，</span><span>0.45 </span><span>克×</span><span>10 </span><span>粒×</span><span>1 </span><span>板。或药品包装用 </span><span>PTP </span><span>铝箔</span><span>-</span><span>药用 </span><span>PVC </span><span>硬片包装，</span><span>0.45 </span><span>克×</span><span>10 </span><span>粒×</span><span>4 </span><span>板。</span></span></p><p><span></span></p>",
+      "有效期": "<p><span></span></p><p><span><span>36</span><span>个月。</span></span></p><p><span></span></p>",
+      "执行标准": "<p><span></span></p><p><span><span>《中国药典》</span><span>20</span></span><span><span>2</span></span><span><span>5</span><span>年版一部。</span></span></p><p><span></span></p>",
+      "批准文号": "<p><span></span></p><p><span><span>国药准字</span><span>Z10890019</span></span></p><p><span></span></p>",
+      "生产企业": "<p><span></span></p><p><span>企业名称：津药达仁堂集团股份有限公司达仁堂制药厂</span></p><p><span><span>生产地址：天津经济技术开发区第十大街</span> <span>21 </span><span>号</span></span></p><p><span><span>邮政编码：</span><span>300457</span></span></p><p><span><span>电话号码：</span><span>4000-929-666</span></span></p><p><span><span>传真号码：</span><span>022-26266666</span></span></p><p><span><span>网</span> <span>址：</span><span>http://www.darentang.com.cn</span></span></p><p><span></span></p>",
+      "药品上市许可持有人": "<p><span></span></p><p><span>名称：津药达仁堂集团股份有限公司达仁堂制药厂</span></p><p><span><span>注册地址：天津经济技术开发区第十大街</span> <span>21 </span><span>号</span></span></p><p><span>如有问题可与生产企业联系</span></p>"
+    }
+  }
+}

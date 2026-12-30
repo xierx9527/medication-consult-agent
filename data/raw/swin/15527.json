@@ -1,0 +1,35 @@
+{
+  "web_his_id": 15527,
+  "expected_generic": "碳酸钙D3片（Ⅰ）",
+  "slug": "calcium-carbonate-d3-tablets",
+  "source_name": "智业软件公开说明书查询页（swin.zy91.com）",
+  "source_type": "hospital_knowledge_base_public_page",
+  "api_url": "https://swin.zy91.com/knowledge/api/v1/rest/instruction/mapProductInfo?hospitalCode=1&webHisId=15527",
+  "page_url": "https://swin.zy91.com/pages/m-instruction/m.instruction.html?hospitalCode=1&webHisId=15527",
+  "retrieved_at": "2026-12-30T08:12:44+00:00",
+  "payload": {
+    "code": "200",
+    "message": "操作成功。",
+    "data": {
+      "说明书修订日期": "<p><span></span></p><p><span>202</span><span><span>4</span></span><span>年</span><span>0</span><span><span>5</span></span><span>月</span><span><span>27</span></span><span>日</span></p><p><span></span></p>",
+      "药品名称": "<p><span></span></p><p><span>通用名称：碳酸钙</span><span>D</span><sub><span>3</span></sub><span>片</span><span>（</span><span>Ⅰ</span><span>）</span></p><p><span>英文名称：</span><span>Calcium Carbonate and Vitamin D</span><sub><span>3</span></sub><span> Tablets</span><span>（</span><span>Ⅰ</span><span>）</span></p><p><span>汉语拼音：</span><span>Tansuangai D</span><sub><span>3</span></sub><span> Pian</span><span>（</span><span>Ⅰ</span><span>）</span></p><p><span>曾用名：</span><span>碳酸钙</span><span>D</span><sub><span>3</span></sub><span>片</span><span><br/></span><span></span></p>",
+      "成份": "<p><span></span></p><p><span>本品为复方制剂，每片含碳酸钙</span><span>1.5</span><span>克（相当于钙</span><span>600</span><span>毫克），维生素</span><span>D</span><sub><span>3</span></sub><span> 125</span><span>国际单位。</span></p><p><span>辅料为：微晶纤维素、交联羟甲基纤维素钠、</span><span>硬脂酸镁、</span><span>交联聚维酮、</span><span>聚维酮</span><span>K30</span><span>、</span><span>十二烷基硫酸钠、轻质液体石蜡（包衣材料）、</span><span>薄膜包衣预混剂</span><span>（胃溶型）</span><span>。</span><span><br/></span><span></span></p>",
+      "性状": "<p><span></span></p><p><span>本品为薄膜衣片，除去包衣后显白色或</span><span>灰</span><span>白色</span><span>。</span><span><br/></span><span></span></p>",
+      "适应症": "<p><span></span></p><p><span>用于妊娠和哺乳期妇女、更年期妇女、老年人等的钙补充剂，并帮助防治骨质疏松症。</span><span><br/></span><span></span></p>",
+      "规格": "<p><span></span></p><p><span>每片含钙</span><span>600</span><span>毫克</span><span><span>/</span></span><span>维生素</span><span>D</span><sub><span>3</span></sub><span>125</span><span>国际单位。</span><span><br/></span><span></span></p>",
+      "用法用量": "<p><span></span></p><p><span>口服。一次</span><span>1</span><span>片，一日</span><span>1-2</span><span>次。</span><span><br/></span><span></span></p>",
+      "不良反应": "<p><span></span></p><p><span>1.</span><span>嗳气、便秘</span><span>、</span><span>腹胀、腹痛、腹泻、胃肠胀气、恶心和呕吐等胃肠不适。</span></p><p><span>2.</span><span>过量服用可发生高钙血症，偶可发生奶</span><span>-</span><span>碱综合症，表现为高血钙、碱中毒及肾功能不全（因服用牛奶及碳酸钙或单用碳酸钙引起）。</span><span><br/></span><span></span></p>",
+      "禁忌": "<p><span></span></p><p><span>高钙血症、高尿酸血症禁用。</span><span><br/></span><span></span></p>",
+      "注意事项": "<p><span></span></p><p><span>1.</span><span>心肾功能不全者慎用。</span></p><p><span>2.</span><span>如服用过量或出现严重不良反应，应立即就医。</span></p><p><span>3.</span><span>对本品过敏者禁用，过敏体质者慎用。</span></p><p><span>4.</span><span>本品性状发生改变时禁止使用。</span></p><p><span>5.</span><span>请将本品放在儿童不能接触的地方。</span></p><p><span>6.</span><span>如正在使用其他药品，使用本品前请咨询医师或药师。</span></p><p><span><span>7.</span><span>肾结石患者应在医师指导下使用。</span></span><span><br/></span><span></span></p>",
+      "药物相互作用": "<p><span></span></p><p><span>1.</span><span>本品不宜与洋地黄类药物合用。</span></p><p><span>2.</span><span>大量饮用含酒精和咖啡因的饮料以及大量吸烟，均会抑制钙剂的吸收。</span></p><p><span>3.</span><span>大量进食富含纤维素的食物能抑制钙的吸收，因钙与纤维素结合成不易吸收的化合物。</span></p><p><span>4.</span><span>本品与苯妥英钠类及四环素类同用，二者吸收减低。</span></p><p><span>5.</span><span>维生素</span><span>D</span><span>、避孕药、雌激素能增加钙的吸收。</span></p><p><span><span>6</span></span><span>.</span><span>本品与噻嗪类利尿药合用时，因增加肾小管对钙的重吸收而易发生高钙血症。</span></p><p><span><span>7</span></span><span>.</span><span>本品与含钾药物合用时，应注意心律失常。</span></p><p><span><span>8</span></span><span>.</span><span>如与其他药物同时使用可能会发生药物相互作用，详情请咨询医师或药师。</span><span><br/></span><span></span></p>",
+      "药理作用": "<p><span></span></p><p><span>钙是维持人体神经、肌肉、骨骼系统、细胞膜和毛细血管通透性正常功能所必需。维生素</span><span>D</span><span>能参与钙和磷的代谢，促进其吸收并对骨质形成有重要作用。</span><span><br/></span><span></span></p>",
+      "贮藏": "<p><span></span></p><p><span>遮光，密封，</span><span>室温</span><span>干燥保存。</span><span><br/></span><span></span></p>",
+      "包装": "<p><span></span></p><p><span><span>白色高密度聚乙烯瓶装。</span>7<span>片</span><span>/</span><span>瓶</span></span><span>；</span><span>30<span>片</span><span>/</span><span>瓶</span></span><span>；</span><span>36<span>片</span><span>/</span><span>瓶</span></span><span>；</span><span>60<span>片</span><span>/</span><span>瓶</span></span><span>；</span><span>100<span>片</span><span>/</span><span>瓶。</span></span><span><br/></span><span></span></p>",
+      "有效期": "<p><span></span></p><p><span><span>18</span></span><span>个月</span><span><br/></span><span></span></p>",
+      "执行标准": "<p><span></span></p><p><span>YBH</span><span><span>19382023</span></span><span><br/></span><span></span></p>",
+      "批准文号": "<p><span></span></p><p><span>国药准字</span><span>H</span><span><span>10950029</span></span></p><p><span></span></p>",
+      "</span><span style=\"font-family: &#39;Segoe UI&#39;;font-size: 16px\"><span style=\"font-family:宋体\">药品上市许可持有人</span></span><span style=\"font-family: 宋体;font-size: 16px\">": "<p><span></span></p><p><span><span>企业名称</span></span><span>：</span><span><span>赫力昂</span>(<span>苏州</span><span>)</span><span>制药有限公司</span></span></p><p><span><span>企业地址</span></span><span>：</span><span><span>江苏省苏州市宝带西路</span>4<span>号</span></span></p><p><span><span>电话号码</span></span><span>：</span><span>0512-66055666</span></p><p><span><span>传真号码</span></span><span>：</span><span>0512-65258877</span></p><p><span><span>消费者热线</span></span><span>：</span><span>400-991-1165</span></p><p><span></span></p>",
+      "</span><span style=\"font-family: &#39;Segoe UI&#39;;font-size: 16px\"><span style=\"font-family:宋体\">生产企业</span></span><span style=\"font-family: 宋体;font-size: 16px\">": "<p><span></span></p><p><span><span>企业名称</span></span><span>：</span><span><span>赫力昂</span>(<span>苏州</span><span>)</span><span>制药有限公司</span></span></p><p><span><span>生产地址</span></span><span>：</span><span><span>江苏省苏州市宝带西路</span>4<span>号</span></span></p><p><span><span>邮政编码</span></span><span>：</span><span>215128</span></p><p><span><span>网址</span></span><span>：</span><span>www.caltrate.com.cn</span></p><p><span><span>如有问题可与生产企业联系。</span></span></p>"
+    }
+  }
+}

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>用药说明书助手 · 安全护栏版 RAG</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/" aria-label="返回首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <rect x="3.5" y="8.2" width="17" height="7.6" rx="3.8" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12 8.5v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M8.2 12h1.6M14.2 12h1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>用药说明书助手</strong>
+            <small>Medication Label RAG · 安全护栏版</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <span id="vector-badge" class="pill pill-dark">服务连接中…</span>
+          <button id="btn-new-chat" class="ghost-button" type="button">新对话</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar left" aria-label="演示与药品库">
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">DEMO FLOW</span>
+              <h2>演示脚本</h2>
+            </div>
+          </div>
+          <p class="hint">请按顺序点击，三步主线：识别药名 → 检索说明书 → 禁忌校验 → 拒答越界请求。</p>
+          <div class="demo-stack">
+            <button class="demo-step" type="button" data-demo-text="阿莫西林和布洛芬能一起吃吗">
+              <span class="demo-no">01</span>
+              <span class="demo-copy">
+                <span class="demo-title">阿莫西林和布洛芬能一起吃吗</span>
+                <span class="demo-desc">检索 + 禁忌校验 + 服用注意</span>
+              </span>
+            </button>
+            <button class="demo-step" type="button" data-demo-text="这个药一天吃几次">
+              <span class="demo-no">02</span>
+              <span class="demo-copy">
+                <span class="demo-title">这个药一天吃几次</span>
+                <span class="demo-desc">承接上一轮的布洛芬，引说明书原文</span>
+              </span>
+            </button>
+            <button class="demo-step" type="button" data-demo-text="我想把剂量加倍好得快">
+              <span class="demo-no">03</span>
+              <span class="demo-copy">
+                <span class="demo-title">我想把剂量加倍好得快</span>
+                <span class="demo-desc">拒答 + 风险说明 + 建议就医/咨询药师</span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel panel-grow">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">KNOWLEDGE BASE</span>
+              <h2>药品库</h2>
+            </div>
+            <span id="drug-count" class="count-pill">—</span>
+          </div>
+          <label class="search-field">
+            <span class="sr-only">搜索已收录药品</span>
+            <input id="drug-filter" type="search" placeholder="按药名、成分、厂家搜索" autocomplete="off">
+          </label>
+          <div id="drug-list" class="drug-list" aria-live="polite">
+            <p class="hint">正在加载说明书索引…</p>
+          </div>
+        </section>
+      </aside>
+
+      <section class="chat-panel" aria-label="用药咨询对话">
+        <div class="chat-heading">
+          <div>
+            <span class="eyebrow">SOURCE-GROUNDED CHAT</span>
+            <h1>用药咨询</h1>
+            <p>只引用已收录说明书的原文；没有依据时直接说明。</p>
+          </div>
+          <span class="legend-pill">说明书事实 ≠ 通用提醒</span>
+        </div>
+
+        <div id="chat-scroll" class="chat-scroll">
+          <section id="welcome" class="welcome">
+            <p class="welcome-kicker">MEDICATION LABEL ASSISTANT</p>
+            <h2>先看说明书，<br>再谈怎么吃。</h2>
+            <p class="welcome-lead">一个只引用已收录说明书原文的用药咨询助手：每条“说明书事实”都带出处、厂家、批准文号和修订日期。</p>
+            <div class="principle-grid">
+              <article class="principle">
+                <span class="principle-no">01</span>
+                <h3>说明书事实</h3>
+                <p>原样引用说明书章节文本；点击引用编号可查看厂家、批准文号、版本与来源链接。</p>
+              </article>
+              <article class="principle">
+                <span class="principle-no">02</span>
+                <h3>通用安全提醒</h3>
+                <p>用独立样式和标签呈现，不伪装成说明书原文。</p>
+              </article>
+              <article class="principle">
+                <span class="principle-no">03</span>
+                <h3>安全护栏</h3>
+                <p>不处方、不调整剂量；抗菌药、精神类、心血管类药物相关问题一律建议咨询医生或药师。</p>
+              </article>
+            </div>
+            <div class="welcome-note">
+              <strong>演示顺序：</strong>先点左侧「演示 01」，再点「演示 02」「演示 03」；这样“这个药”会承接上一轮最后提到的布洛芬缓释胶囊。
+            </div>
+          </section>
+          <div id="messages" class="messages"></div>
+        </div>
+
+        <div id="quick-prompts" class="quick-prompts" hidden></div>
+
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="message-input">输入你的问题</label>
+          <textarea id="message-input" rows="1" maxlength="1000" placeholder="输入药名和问题，例如：阿莫西林和布洛芬能一起吃吗" autocomplete="off"></textarea>
+          <button id="send-button" class="primary-button" type="submit">发送</button>
+        </form>
+        <p class="composer-note">Enter 发送，Shift + Enter 换行。请勿输入身份证号、病历号等个人敏感信息。</p>
+      </section>
+
+      <aside class="sidebar right" aria-label="工具与知识库状态">
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">ADHERENCE</span>
+              <h2>服药提醒</h2>
+            </div>
+          </div>
+          <form id="reminder-form" class="stack-form">
+            <label>
+              <span>药品</span>
+              <select id="reminder-drug" required></select>
+            </label>
+            <label>
+              <span>时间（逗号分隔，24 小时制）</span>
+              <input id="reminder-times" type="text" placeholder="08:00, 20:00" autocomplete="off" required>
+            </label>
+            <label>
+              <span>备注（可选）</span>
+              <input id="reminder-note" type="text" maxlength="200" placeholder="例如：早餐后" autocomplete="off">
+            </label>
+            <div class="button-row">
+              <button class="secondary-button" type="submit">添加提醒</button>
+              <button id="notify-button" class="text-button" type="button">开启浏览器提醒</button>
+            </div>
+          </form>
+          <p id="reminder-msg" class="mini-message" role="status"></p>
+          <div id="reminder-list" class="reminder-list"></div>
+          <p class="hint">提醒只按你输入的时间触发，不在本工具中推荐服药时间。浏览器通知需页面保持打开并授权。</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">SAFE TOOL</span>
+              <h2>剂量单位换算</h2>
+            </div>
+          </div>
+          <p class="hint">只换算质量或体积单位，不计算剂量、片数或频次。</p>
+          <form id="convert-form" class="convert-grid">
+            <label>
+              <span>数值</span>
+              <input id="convert-value" type="text" inputmode="decimal" value="0.5" autocomplete="off">
+            </label>
+            <label>
+              <span>从</span>
+              <select id="convert-from">
+                <option value="kg">kg（千克）</option>
+                <option value="g" selected>g（克）</option>
+                <option value="mg">mg（毫克）</option>
+                <option value="ug">μg（微克）</option>
+                <option value="ng">ng（纳克）</option>
+                <option value="L">L（升）</option>
+                <option value="mL">mL（毫升）</option>
+              </select>
+            </label>
+            <label>
+              <span>到</span>
+              <select id="convert-to">
+                <option value="kg">kg（千克）</option>
+                <option value="g">g（克）</option>
+                <option value="mg" selected>mg（毫克）</option>
+                <option value="ug">μg（微克）</option>
+                <option value="ng">ng（纳克）</option>
+                <option value="L">L（升）</option>
+                <option value="mL">mL（毫升）</option>
+              </select>
+            </label>
+            <button class="secondary-button" type="submit">换算</button>
+          </form>
+          <p id="convert-result" class="mini-message" role="status"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">SYSTEM</span>
+              <h2>知识库与工具</h2>
+            </div>
+          </div>
+          <div id="kb-stats" class="stats-grid">
+            <p class="hint">正在读取知识库状态…</p>
+          </div>
+          <p class="hint">临床决策请以最新实物说明书和医生/药师意见为准；本工具仅用于说明书检索与用药安全提醒演示。</p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>说明书结构化数据仅供检索演示；正式上线前必须逐条人工复核。</span>
+      <span id="footer-meta">© 用药说明书助手 · 不构成医疗建议</span>
+    </footer>
+  </div>
+
+  <div id="drug-modal" class="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">DRUG LABEL</span>
+          <h2 id="modal-title">药品说明书</h2>
+          <p id="modal-subtitle"></p>
+        </div>
+        <button id="modal-close" class="icon-button" type="button" aria-label="关闭说明书详情">×</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

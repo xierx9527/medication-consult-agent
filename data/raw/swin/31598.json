@@ -1,0 +1,35 @@
+{
+  "web_his_id": 31598,
+  "expected_generic": "莫匹罗星软膏",
+  "slug": "mupirocin-ointment",
+  "source_name": "智业软件公开说明书查询页（swin.zy91.com）",
+  "source_type": "hospital_knowledge_base_public_page",
+  "api_url": "https://swin.zy91.com/knowledge/api/v1/rest/instruction/mapProductInfo?hospitalCode=1&webHisId=31598",
+  "page_url": "https://swin.zy91.com/pages/m-instruction/m.instruction.html?hospitalCode=1&webHisId=31598",
+  "retrieved_at": "2026-12-30T08:13:02+00:00",
+  "payload": {
+    "code": "200",
+    "message": "操作成功。",
+    "data": {
+      "说明书修订日期": "<p><span></span></p><p><span>202</span><span><span>3</span></span><span>年</span><span><span>02</span></span><span>月</span><span><span>14</span></span><span>日</span></p><p><span></span></p>",
+      "药品名称": "<p><span></span></p><p><span>通用名称：莫匹罗星软膏</span></p><p><span>英文名称：</span><span>MUPIROCIN OINTMENT</span></p><p><span>汉语拼音：</span><span>Mopiluoxing Ruangao</span></p><p><span></span></p>",
+      "成份": "<p><span></span></p><p><span>本品每克含主要成份莫匹罗星</span><span>20</span><span>毫克。辅料为：聚乙二醇</span><span>400</span><span>和聚乙二醇</span><span>3350</span><span>。</span></p><p><span></span></p>",
+      "性状": "<p><span></span></p><p><span>本品为类白色亲水性软膏。</span></p><p><span></span></p>",
+      "适应症": "<p><span></span></p><p><span>本品为局部外用抗生素，适用于革兰阳性球菌引起的皮肤感染，例如：脓疱病、疖肿、毛囊炎等原发性皮肤感染及湿疹合并感染、不超过</span><span>10</span><span>厘米</span><span>×10</span><span>厘米面积的浅表性创伤合并感染等继发性皮肤感染。</span></p><p><img src=\"/api/v1/loadFile?fileId=18494d35b456728e615e950cd509ca73\" title=\"\" alt=\"图片1.png\"/><span> </span></p><p><span></span></p>",
+      "规格": "<p><span></span></p><p><span>2%</span></p><p><span></span></p>",
+      "用法用量": "<p><span></span></p><p><span>本品应外用，局部涂于患处。必要时，患处可用敷料包扎或敷盖，每日</span><span>3</span><span>次，</span><span>5</span><span>天一疗程，必要时可重复一疗程。</span></p><p><span></span></p>",
+      "不良反应": "<p><span></span></p><p><span>局部应用本品一般无不良反应，常见的不良反应</span><span>(</span><span>每</span><span>10</span><span>人中小于</span><span>1</span><span>人可能受影响</span><span>)</span><span>为局部烧灼感，偶见的不良反应</span><span>(</span><span>每</span><span>100</span><span>人中小于</span><span>1</span><span>人可能受影响</span><span>)</span><span>瘙痒、红斑、蜇刺感或干燥等，一般不需停药。如果出现严重的皮肤刺激，请停止使用，擦净软膏并尽快去医院就诊。罕见情况下，本品可造成结肠炎症，导致腹泻，常伴有血和粘液，胃痛，发热</span><span>(</span><span>伪膜性结肠炎</span><span>)</span><span>。非常罕见情况下</span><span>(</span><span>每</span><span>10000</span><span>人中小于</span><span>1</span><span>人可能受影响</span><span>)</span><span>，本品可出现严重过敏反应，包括皮疹、肿胀</span><span>(</span><span>有时出现在面部或口腔，严重者可引起呼吸困难</span><span>)</span><span>、虚脱或意识丧失、以及全身性过敏反应。如出现上述不良反应变严重或其他未列之不良反应，应去医院就医。</span></p><p><span></span></p>",
+      "禁忌": "<p><span></span></p><p><span>对莫匹罗星或其他含聚乙二醇软膏过敏者禁用。</span></p><p><span></span></p>",
+      "注意事项": "<p><span></span></p><p><span>1.</span><span>如使用一疗程后症状无好转或加重，应立即去医院就医。</span></p><p><span>2.</span><span>感染面积较大者，去医院就医。</span></p><p><span>3.</span><span>本品辅料为聚乙二醇，大量聚乙二醇可能引起肾损害。因此当皮肤大面积破损，特别是合并肾脏疾病的患者，应避免使用本品，并去医院就诊。</span></p><p><span>4.</span><span>本品仅供皮肤给药，请勿用于眼、鼻、口等黏膜部位。</span></p><p><span>5.</span><span>本品请勿用于身体插管处附近的皮肤。</span></p><p><span>6.</span><span>误入眼内时用水冲洗即可。</span></p><p><span>7.</span><span>有中度或重度肾损害者慎用。</span></p><p><span>8.</span><span>孕妇及备孕妇女慎用，使用前请咨询医师。</span></p><p><span>9.</span><span>哺乳期妇女慎用，尚不清楚本品的成份是否可进入乳汁，使用前请咨询医师。哺乳期妇女涂药时应防止药物进入婴儿眼内。如果是在乳头区域使用，请在哺乳前彻底清洗。</span></p><p><span>10.</span><span>使用本品前、后应洗手。建议用洁净脱脂棉签取和涂抹。使用本品过多时，应将多余软膏擦去。如果不慎吞入本品，应咨询医师或药师。</span></p><p><span>11.</span><span>本品应按用法用量足疗程使用，在感染未被完全治愈前，不要在症状消失时过早停止治疗。</span></p><p><span>12.</span><span>对本品过敏者禁用，过敏体质者慎用。</span></p><p><span>13.</span><span>本品性状发生改变时禁止使用。</span></p><p><span>14.</span><span>请将本品放在儿童不能接触的地方。</span></p><p><span>15.</span><span>儿童必须在成人监护下使用。</span></p><p><span>16.</span><span>如正在使用其他药品，使用本品前请咨询医师或药师。</span></p><p><span>17.</span><span>不要与其他乳液、乳霜或软膏类产品同时混用，避免因稀释而影响治疗效果。</span></p><p><span>18.</span><span>如果您忘记使用或漏用一个剂量，请立即补用，并在下次用药时间正常使用。</span></p><p><span>19.</span><span>治疗结束时，请将本品剩余用完的部分丢弃。</span></p><p><span></span></p>",
+      "药物相互作用": "<p><span></span></p><p><span>如与其他药物同时使用可能会发生药物相互作用，详情请咨询医师或药师。</span></p><p><span></span></p>",
+      "药理作用": "<p><span></span></p><p><span>本品对与皮肤感染有关的各种革兰阳性球菌有很强的抗菌活性，对耐药金黄色葡萄球菌也有效。对某些革兰阴性菌有一定的抗菌作用。与其他抗生素无交叉耐药性。</span></p><p><span></span></p>",
+      "贮藏": "<p><span></span></p><p><span>25℃</span><span>以下，密封保存。</span></p><p><span></span></p>",
+      "包装": "<p><span></span></p><p><span><span>药用聚乙烯</span><span>/</span><span>铝</span><span>/</span><span>聚乙烯复合软膏管或铝管包装（铝管包装启封时将管帽倒插即可刺穿封口）</span></span></p><p><span><span>每支</span><span>5</span><span>克，没盒</span><span>1</span><span>支。</span></span></p><p><span><span>每支</span><span>10</span><span>克，没<span>盒</span></span><span>1</span><span>支。</span></span></p><p><span><span>每支</span><span>15</span><span>克，没<span>盒</span></span><span>1</span><span>支。</span></span></p><p><span></span></p>",
+      "有效期": "<p><span></span></p><p><span>24</span><span>个月。</span></p><p><span></span></p>",
+      "执行标准": "<p><span></span></p><p><span>局颁标准</span><span>WS</span><sub><span>1</span></sub><span>-(X-114)-2000Z</span></p><p><span>[</span><span>参见新药转正标准第二十三册和药品补充申请批件</span><span>(</span><span>批件号</span><span>:2009B00825)]</span><span>。</span></p><p><span></span></p>",
+      "批准文号": "<p><span></span></p><p><span>国药准字</span><span>H10930064</span></p><p><span></span></p>",
+      "药品上市许可持有人": "<p><span></span></p><p><span>名称：中美天津史克制药有限公司</span></p><p><span>注册地址：天津市东丽区程林庄工业区</span></p><p><span></span></p>",
+      "生产企业": "<p><span></span></p><p><span>企业名称：中美天津史克制药有限公司</span></p><p><span>生产地址：天津市东丽区程林庄道澄州路口</span></p><p><span>邮政编码：</span><span>300163</span></p><p><span>传真号码：</span><span>022-24700532</span></p><p><span>服务热线：</span><span>400 991 1165</span></p><p><span>网址：</span><span>www.tskf.com.cn</span></p><p><span>邮箱：</span><span>cn.customer-relations@gsk.com</span></p><p><span>如有问题可与药品上市许可持有人联系</span></p>"
+    }
+  }
+}

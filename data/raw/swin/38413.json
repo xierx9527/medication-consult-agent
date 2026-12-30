@@ -1,0 +1,35 @@
+{
+  "web_his_id": 38413,
+  "expected_generic": "蒙脱石散",
+  "slug": "montmorillonite-powder",
+  "source_name": "智业软件公开说明书查询页（swin.zy91.com）",
+  "source_type": "hospital_knowledge_base_public_page",
+  "api_url": "https://swin.zy91.com/knowledge/api/v1/rest/instruction/mapProductInfo?hospitalCode=1&webHisId=38413",
+  "page_url": "https://swin.zy91.com/pages/m-instruction/m.instruction.html?hospitalCode=1&webHisId=38413",
+  "retrieved_at": "2026-12-30T08:08:23+00:00",
+  "payload": {
+    "code": "200",
+    "message": "操作成功。",
+    "data": {
+      "说明书修订日期": "<p><span></span></p><p><span>202</span><span><span>5</span></span><span>年</span><span><span>10</span></span><span>月</span><span><span>01</span></span><span>日</span></p><p><span></span></p>",
+      "药品名称": "<p><span></span></p><p><span>通用名称：蒙脱石散</span></p><p><span>商品名称：肯特令</span></p><p><span>英文名称：</span><span>Montmorillonite Powder</span></p><p><span>汉语拼音：</span><span>Mengtuoshi San</span></p><p><span></span></p>",
+      "成份": "<p><span></span></p><p><span>本品每袋含有效成份蒙脱石</span><span>3</span><span>克，辅料为葡萄糖、香兰素、糖精钠。</span></p><p><span></span></p>",
+      "性状": "<p><span></span></p><p><span>本品为类白色或灰白色或微黄色细粉，味香甜。</span></p><p><span></span></p>",
+      "适应症": "<p><span></span></p><p><span>用于成人及儿童急、慢性腹泻。</span></p><p><span></span></p>",
+      "规格": "<p><span></span></p><p><span>每袋含蒙脱石</span><span>3</span><span>克</span></p><p><span></span></p>",
+      "用法用量": "<p><span></span></p><p><span>口服，成人每次</span><span>1</span><span>袋</span><span>（</span><span>3</span><span>克</span><span>）</span><span>，一日</span><span>3</span><span>次。儿童</span><span>1</span><span>岁以下每日</span><span>1</span><span>袋，分</span><span>3</span><span>次服；</span></p><p><span>1-2</span><span>岁每日</span><span>1-2</span><span>袋，分</span><span>3</span><span>次服；</span><span>2</span><span>岁以上每日</span><span>2-3</span><span>袋，分</span><span>3</span><span>次服，服用时将本品倒入半杯温开水</span><span>（</span><span>约</span><span>50</span><span>毫升</span><span>）</span><span>中混匀快速服完。治疗急性腹泻时首次剂量应加倍。</span></p><p><span></span></p>",
+      "不良反应": "<p><span></span></p><p><span>少数人可能产生轻度便秘。</span></p><p><span></span></p>",
+      "禁忌": "<p><span></span></p><p><span>对本品任何成份过敏者禁用。</span></p><p><span></span></p>",
+      "注意事项": "<p><span></span></p><p><span>1.</span><span>治疗急性腹泻时，应注意纠正脱水。</span></p><p><span>2.</span><span>如出现便秘，可减少剂量继续服用。</span></p><p><span>3.</span><span>需同服肠道杀菌药时，请咨询医师。</span></p><p><span>4.</span><span>儿童用量请咨询医师或药师。</span></p><p><span>5.</span><span>儿童急性腹泻服用本品</span><span>1</span><span>天后，慢性腹泻服用</span><span>2-3</span><span>天后症状未改善，请咨询医师或药师。</span></p><p><span>6.</span><span>如服用过量或出现严重不良反应，应立即就医。</span></p><p><span>7.</span><span>对本品过敏者禁用，过敏体质者慎用。</span></p><p><span>8.</span><span>本品性状发生改变时禁止使用。</span></p><p><span>9.</span><span>请将本品放在儿童不能接触的地方。</span></p><p><span>10.</span><span>儿童必须在成人监护下使用。</span></p><p><span>11.</span><span>如正在使用其他药品，使用本品前请咨询医师或药师。</span></p><p><span></span></p>",
+      "药物相互作用": "<p><span></span></p><p><span>如与其他药物同时使用可能会发生药物相互作用，详情请咨询医师或药师。</span></p><p><span></span></p>",
+      "药理作用": "<p><span></span></p><p><span>本品为天然蒙脱石微粒粉剂，具有层纹状结构和非均匀性电荷分布，对消化道内的病毒、病菌及其产生的毒素、气体等有极强的固定、抑制作用，使其失去致病作用；此外对消化道黏膜还具有很强的覆盖保护能力，修复、提高黏膜屏障对攻击因子的防御功能，具有平衡正常菌群和局部止痛作用。</span></p><p><span></span></p>",
+      "贮藏": "<p><span></span></p><p><span>密封，在干燥处保存。</span></p><p><span></span></p>",
+      "包装": "<p><span></span></p><p><span>1.</span><span>复合膜袋装，每盒</span><span>6</span><span>袋。</span><span>2.</span><span>复合膜袋装，每盒</span><span>12</span><span>袋。</span><span>3.</span><span>复合膜袋装，每盒</span><span>16</span><span>袋。</span></p><p><span></span></p>",
+      "有效期": "<p><span></span></p><p><span>48</span><span>个月</span></p><p><span></span></p>",
+      "执行标准": "<p><span></span></p><p><span>《中国药典》</span><span>202</span><span><span>5</span></span><span>年版二部和国家药品监督管理局标准</span><span>YBH06502019</span><span>（</span><span>方英石及其他杂质、干燥失重</span><span>）</span></p><p><span></span></p>",
+      "批准文号": "<p><span></span></p><p><span>国药准字</span><span>H19980050</span></p><p><span></span></p>",
+      "药品上市许可持有人": "<p><span></span></p><p><span>药品上市许可持有人：浙江仟源海力生制药有限公司</span></p><p><span>注册地址：浙江省舟山经济开发区新港园区新港十一道</span><span>66</span><span>号</span></p><p><span></span></p>",
+      "生产企业": "<p><span></span></p><p><span>生产企业：浙江仟源海力生制药有限公司</span></p><p><span>生产地址：浙江省舟山经济开发区新港园区新港十一道</span><span>66</span><span>号</span></p><p><span>邮政编码：</span><span>316013</span></p><p><span>电话号码：</span><span>0580-2085301</span></p><p><span>传真号码：</span><span>0580-2085525</span></p><p><span>公司网址：</span><span>www.hls-pharm.com</span></p><p><span>如有问题可与生产企业联系</span></p><p><span> </span></p><p><br/></p>"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+name: medication-consult-agent
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: medication-consult-agent:0.1.0
+    ports:
+      - "${MEDAGENT_PORT:-8000}:8000"
+    environment:
+      PORT: "8000"
+      MEDAGENT_VAR_DIR: "/app/var"
+      MEDAGENT_TZ_OFFSET_MINUTES: "${MEDAGENT_TZ_OFFSET_MINUTES:-480}"
+      QDRANT_URL: "http://qdrant:6333"
+      MEDAGENT_QDRANT_COLLECTION: "medagent_chunks_v1"
+      MEDAGENT_QDRANT_STARTUP_WAIT: "30"
+      MEDAGENT_EMBEDDING_DIM: "384"
+    volumes:
+      - app-data:/app/var
+    depends_on:
+      - qdrant
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.15.1
+    volumes:
+      - qdrant-data:/qdrant/storage
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'cat < /dev/null > /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+volumes:
+  app-data:
+  qdrant-data:
+

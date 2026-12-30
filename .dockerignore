@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+venv
+var
+tests
+docs
+data/raw
+__pycache__
+*.pyc
+*.db
+.env
+

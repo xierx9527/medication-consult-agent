@@ -1200,7 +1200,10 @@ class Orchestrator:
         if any(word in message for word in ("孕妇", "怀孕", "备孕", "孕期", "哺乳", "喂奶", "哺乳期")):
             categories.append("pregnancy_lactation")
             labels.append("孕期/哺乳期")
-        if any(word in message for word in ("儿童", "小孩", "宝宝", "婴儿", "几岁", "未成年")):
+        if any(
+            word in message
+            for word in ("儿童", "小孩", "孩子", "小朋友", "宝宝", "婴儿", "幼儿", "小儿", "新生儿", "几岁", "未成年")
+        ):
             categories.append("pediatric")
             labels.append("儿童")
         if any(word in message for word in ("老年", "老人")):

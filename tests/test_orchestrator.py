@@ -138,6 +138,18 @@ class OrchestratorTests(unittest.TestCase):
             )
         )
 
+        child = self.chat("孩子发烧能吃阿莫西林吗", self.new_session())
+        self.assertEqual(child["intent"], "population")
+        self.assertTrue(
+            any(
+                block["kind"] == "seek_care" and "抗菌药" in block["text"]
+                for block in child["answer"]["blocks"]
+            )
+        )
+        self.assertTrue(
+            any(block["kind"] == "label_fact" for block in child["answer"]["blocks"])
+        )
+
     def test_unknown_dosage_form_is_not_mapped_to_another_product(self):
         response = self.chat("布洛芬片一天吃几次", self.new_session())
         self.assertEqual(response["intent"], "dosage")
@@ -237,4 +249,3 @@ class OrchestratorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

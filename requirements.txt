@@ -2,3 +2,5 @@
 # There are no third-party pip dependencies and no Qdrant client package;
 # Qdrant is called through its REST API when QDRANT_URL is set.
 # Optional OpenAI-compatible chat/embedding clients also use stdlib urllib.
+# The optional local BGE sidecar (scripts/local_embedding_server.py) needs
+# torch + sentence-transformers in a separate environment; the main app does not.

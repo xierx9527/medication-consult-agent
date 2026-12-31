@@ -19,7 +19,7 @@
 | 有出处的回答 | 每条说明书事实绑定 `E1…En` 引文，包含原文、章节、规格、厂家/持有人、批准文号、版本日期、来源链接和采集时间 |
 | 安全护栏 | 不推荐药品；拒绝剂量加倍/减量/停药/换药；抗菌药、精神类、心血管类问题一律提示咨询医生或药师；急症和过量场景优先给出急救指引 |
 | 多步编排 | 安全筛查 → 药名识别与剂型保护 → 说明书检索 → 相互作用校验 → 服用间隔/注意事项 → 必要时就医提示 → 引文绑定 |
-| 可选模型接口 | OpenAI 兼容对话模型仅用于意图识别；可选语义 embedding；未配置时保持规则意图和本地向量，失败自动回退 |
+| 可选模型接口 | OpenAI 兼容对话模型仅用于意图识别；可选外部或本地语义 embedding（附本地 BGE sidecar）；未配置时保持规则意图和本地向量，失败自动回退 |
 | 实用工具 | 药品检索、知识库检索、药品详情、相互作用校验、剂量单位换算、服药提醒 |
 | 中文 Web 界面 | 对话、出处卡片、药品库与详情弹窗、服药提醒、单位换算、执行过程可视化；适配桌面和移动端 |
 | 部署 | 零第三方 pip 依赖；支持本机直接运行，或通过 Docker Compose 一键启动应用与 Qdrant 向量库 |
@@ -242,6 +242,29 @@ python scripts\check_models.py
 
 该脚本只分别调用一次意图分类和一次嵌入，不输出密钥；未配置外部模型时只显示本地模式，配置后调用失败会返回非零退出码。
 
+### 本地 BGE 嵌入服务（可选）
+
+主程序运行时仍保持零第三方依赖。若希望在本机使用 `bge-small-zh-v1.5` 等 sentence-transformers 模型，可在独立 Python 环境中启动一个 OpenAI 兼容嵌入 sidecar（该环境需要 `torch` 与 `sentence-transformers`；有 GPU 时会自动使用）：
+
+```powershell
+& 'C:\path\to\env\python.exe' 'scripts\local_embedding_server.py' --model-path 'D:\models\bge-small-zh-v1.5' --port 8010
+```
+
+服务默认只监听 `127.0.0.1:8010`，提供 `POST /v1/embeddings`、`GET /v1/models` 和 `GET /health`。启动后，项目 `.env` 可配置 DeepSeek 对话 + 本地 BGE 嵌入：
+
+```dotenv
+MEDAGENT_CHAT_BASE_URL=https://api.deepseek.com
+MEDAGENT_CHAT_MODEL=deepseek-flash
+MEDAGENT_CHAT_API_KEY=你的DeepSeek密钥
+
+MEDAGENT_EMBED_BASE_URL=http://127.0.0.1:8010/v1
+MEDAGENT_EMBED_MODEL=bge-small-zh-v1.5
+MEDAGENT_EMBED_TIMEOUT=120
+# MEDAGENT_EMBED_DIM=512   # 可选；默认自动探测
+```
+
+先启动本地嵌入服务，再启动应用。若 sidecar 未启动，应用启动时会自动回退到本地 hashing 并在 `/api/stats.embedding_error` 记录原因。跨服务 base URL 不同时，嵌入请求不会继承对话模型密钥。
+
 ## 测试
 
 ```powershell
@@ -249,7 +272,7 @@ python -m unittest discover -s tests -v
 python scripts\audit_retrieval.py
 ```
 
-66 个自动化测试覆盖：数据完整性与数量范围、引用元数据、原始快照、证据逐字校验、检索命中与过滤、相互作用规则/扫描/未检索到、剂型保护和复方屏蔽、三条演示场景、急症与剂量调整拦截、特殊人群、提醒 CRUD 与到点窗口、单位换算、HTTP API、静态页安全头；以及使用进程内 Qdrant 替身和 OpenAI 兼容替身服务验证模型请求、意图白名单、安全分支不调用模型、嵌入批处理/维度校验和故障回退。
+68 个自动化测试覆盖：数据完整性与数量范围、引用元数据、原始快照、证据逐字校验、检索命中与过滤、相互作用规则/扫描/未检索到、剂型保护和复方屏蔽、三条演示场景、急症与剂量调整拦截、特殊人群、提醒 CRUD 与到点窗口、单位换算、HTTP API、静态页安全头；使用进程内 Qdrant 替身和 OpenAI 兼容替身服务验证模型请求、意图白名单、安全分支不调用模型、嵌入批处理/维度校验和故障回退，并验证本地嵌入 sidecar 的 HTTP 接口契约。
 
 检索抽查脚本验证五个场景：用法用量、贮藏、官方录入说明书、孕妇禁忌、相互作用两个产品同时进入前列；结果与引用元数据均会输出。
 
@@ -258,7 +281,7 @@ python scripts\audit_retrieval.py
 - [Dockerfile](Dockerfile)：基于 `python:3.12-slim`，非 root 运行，零 pip 安装；`/app/var` 为持久化卷，内置 `/api/health` 健康检查。
 - [compose.yaml](compose.yaml)：`app` + `qdrant`（`qdrant/qdrant:v1.15.1`）。应用启动时等待 Qdrant 并写入索引，Qdrant 不可用时自动回退到同一 embedding 空间的内存向量检索。
 - `.dockerignore` 排除 `.git`、测试、`var`、原始快照和文档，镜像仅包含运行所需内容。
-- GitHub Actions 在每次推送时运行 66 个测试、检索抽查、Compose 配置校验和镜像构建。CI 不依赖真实外部模型服务。
+- GitHub Actions 在每次推送时运行 68 个测试、检索抽查、Compose 配置校验和镜像构建。CI 不依赖真实外部模型服务。
 
 ## 目录结构
 
@@ -282,7 +305,7 @@ python scripts\audit_retrieval.py
 │   ├── interactions.py / reminders.py
 │   ├── answers.py / units.py
 │   └── static/                    # 无构建步骤的前端
-├── scripts/                       # 采集、构建、抽查、模型联调检查
+├── scripts/                       # 采集、构建、抽查、模型联调检查、本地嵌入服务
 ├── tests/                         # unittest
 └── docs/                          # 安全、数据管线、来源清单
 ```
@@ -292,7 +315,7 @@ python scripts\audit_retrieval.py
 - 当前收录 37 个具体产品，覆盖常见家庭用药类别，但不代表同成分的全部厂家、剂型和规格。
 - 说明书数据来自公开接口与药企官网，尚未逐条人工复核；版本日期以来源页面为准，不等同于药监数据库的实时确认。
 - 相互作用覆盖以 32 条人工规则和已收录说明书字段为限，不覆盖食物、保健品、中药、注射剂配伍、全部 DDI、药物基因组或肝肾功能定量调整。
-- 最终回答始终由受控模板生成，不交给语言模型自由生成。可选对话模型只做意图分类；未配置时完全在本机离线运行，配置后用户问题会发送给对话模型服务。外部 embedding 默认关闭；启用后说明书切块与查询会发送给嵌入服务，语义召回质量取决于所配置的模型，尚无金标评测。
+- 最终回答始终由受控模板生成，不交给语言模型自由生成。可选对话模型只做意图分类；未配置时完全在本机离线运行，配置后用户问题会发送给对话模型服务。外部 embedding 默认关闭；启用后说明书切块与查询会发送给所配置的嵌入服务，若运行本机的 BGE sidecar 则只在本机处理；语义召回质量取决于所配置的模型，尚无金标评测。
 - 服药提醒依赖页面保持打开和浏览器通知权限；暂未提供服务端推送、短信/微信通知、漏服处理或已服用打卡。
 - 暂未提供用户系统、审计日志、HTTPS 终止和多副本共享会话，定位于可演示、可评测的初始版本。
 - 自动化测试使用 Qdrant 与 OpenAI 兼容替身服务验证接口，不依赖真实外部服务；实际部署后可通过 `/api/stats` 查看模型启用状态、`vector_backend` 和 `embedding_error`。

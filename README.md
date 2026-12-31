@@ -19,6 +19,7 @@
 | 有出处的回答 | 每条说明书事实绑定 `E1…En` 引文，包含原文、章节、规格、厂家/持有人、批准文号、版本日期、来源链接和采集时间 |
 | 安全护栏 | 不推荐药品；拒绝剂量加倍/减量/停药/换药；抗菌药、精神类、心血管类问题一律提示咨询医生或药师；急症和过量场景优先给出急救指引 |
 | 多步编排 | 安全筛查 → 药名识别与剂型保护 → 说明书检索 → 相互作用校验 → 服用间隔/注意事项 → 必要时就医提示 → 引文绑定 |
+| 可选模型接口 | OpenAI 兼容对话模型仅用于意图识别；可选语义 embedding；未配置时保持规则意图和本地向量，失败自动回退 |
 | 实用工具 | 药品检索、知识库检索、药品详情、相互作用校验、剂量单位换算、服药提醒 |
 | 中文 Web 界面 | 对话、出处卡片、药品库与详情弹窗、服药提醒、单位换算、执行过程可视化；适配桌面和移动端 |
 | 部署 | 零第三方 pip 依赖；支持本机直接运行，或通过 Docker Compose 一键启动应用与 Qdrant 向量库 |
@@ -26,8 +27,8 @@
 ### 产品特点
 
 - **具体到产品，而不是泛化的成分说明**：每条说明书绑定一个具体厂家、剂型、规格和批准文号的记录，避免混用同名不同产品。
-- **可选 Qdrant，天然可离线**：不配置外部服务时使用本地向量 + BM25；Compose 部署时自动启用 Qdrant。
-- **受控生成而非自由发挥**：当前版本使用“检索 + 规则 + 结构化模板”生成回答，不让语言模型改写说明书事实。
+- **默认离线，外部组件可选**：不配置外部服务时使用规则意图 + 本地向量 + BM25；可按需接入 OpenAI 兼容对话模型、语义 embedding 模型和 Qdrant。
+- **受控生成而非自由发挥**：最终回答仍由“检索 + 规则 + 结构化模板”生成；对话模型只做意图分类，不生成或改写说明书事实、引用和安全结论。
 - **可审计**：数据来源、规则证据和检索命中均可通过接口、测试和抽查脚本复核。
 
 ## 快速开始
@@ -41,6 +42,8 @@ python run.py
 ```
 
 打开 <http://127.0.0.1:8000>。默认使用本地向量索引 + BM25，服药提醒保存在 `var/medagent.db`。
+
+默认不需要任何模型 API key；若项目根目录存在 `.env`，本机启动时会自动读取（已存在的环境变量优先）。启用可选对话/嵌入模型见[配置](#配置)。
 
 ### Docker Compose 一键部署
 
@@ -60,7 +63,7 @@ docker compose down          # 停止，保留提醒和向量数据
 docker compose down -v       # 同时清空提醒和 Qdrant 数据
 ```
 
-应用启动时会等待 Qdrant 并写入 739 个切块的 384 维向量。若 Qdrant 暂不可用，应用会回退到本地向量检索并继续服务；可通过 `/api/stats` 或界面顶部状态确认当前后端。
+应用启动时会等待 Qdrant 并写入 739 个切块的向量：默认是 384 维 hashing 向量，配置外部 embedding 后使用对应模型的维度。若 Qdrant 暂不可用，应用会回退到本地内存向量检索并继续服务；可通过 `/api/stats` 或界面顶部状态确认当前后端。
 
 ## 演示场景
 
@@ -93,15 +96,18 @@ flowchart LR
   O --> T4[interaction_check]
   O --> T5[dose_unit_convert]
   O --> T6[medication_reminder]
+  O --> M[可选对话模型：仅意图识别]
   O --> G[高风险/剂量调整护栏]
   T2 --> C[739 个说明书切块]
-  C --> H[BM25 + hashing embedding]
+  C --> H[BM25 + embedding（默认 hashing，可选语义模型）]
   C --> Q[(Qdrant 可选)]
   T4 --> R[32 条规则表 + 说明书扫描]
   G --> A[结构化答案：说明书事实 / 通用提醒 / 出处]
 ```
 
 处理主线：**安全筛查（急症优先）→ 药名识别（剂型/复方保护）→ 意图识别 → 说明书检索 → 相互作用校验 → 服用间隔/注意事项 → 必要时就医提示 → 引文绑定**。核心编排在 [orchestrator.py](src/medagent/orchestrator.py)，结构化答案由 [answers.py](src/medagent/answers.py) 管理。
+
+意图识别以确定性规则为主；只有配置对话模型、规则意图为 `general` 且已识别出药品时，模型才可提交白名单内的意图。急症、剂量调整拒答、单位换算和提醒等分支在模型调用前已经确定，模型不参与这些安全决策。
 
 ## 安全与回答设计
 
@@ -120,6 +126,13 @@ flowchart LR
 4. **急症优先于检索**：误服、过量、一次大量服药、自伤风险或当前严重症状（如胸痛、呼吸困难、意识改变等）直接返回急救指引，不给说明书事实或剂量内容。
 5. **严格产品边界**：未收录药品、其他剂型或复方会被明确提示，不会拆成已收录成分后套用。仅报成分名时，按知识库唯一收录产品理解并完整披露产品信息。
 6. **无依据不编造**：未命中检索、缺少特殊人群章节或无法确定药品时，直接说明并建议咨询医生或药师。
+
+### 外部模型边界
+
+- 可选对话模型**只输出意图标签**，允许的标签是适应证、用法用量、禁忌、注意事项、相互作用、贮藏、特殊人群和 `general`；它不生成最终文字、说明书事实或剂量，也不能选择急症、剂量调整拒答等安全分支。模型调用失败、超时或返回非法标签时，回退到确定性规则意图。
+- 急症/过量/自伤筛查、剂量调整拒答、单位换算和服药提醒在意图识别之前处理，**不依赖外部模型**。`label_fact` 与引文校验完全在本地执行。
+- 默认不发起任何外部模型请求。启用对话模型后，仅当前用户问题会发送给该服务；启用外部 embedding 后，说明书切块和检索查询会发送给嵌入服务。
+- API 密钥只通过本地 `.env` 或进程环境变量提供，不写入代码、日志或 `/api/stats`；上层错误信息不回显服务商响应正文。
 
 ## 数据与知识库
 
@@ -141,8 +154,8 @@ flowchart LR
 
 ## 检索与引用
 
-- 检索算法为 **BM25 + 384 维 hashing embedding** 的加权 RRF 融合。`knowledge_base_search` 支持按药品和章节过滤，编排器会按意图路由到对应章节（例如用法用量问题只检索 `dosage`）。
-- 默认向量是可离线、可重复的字符 n-gram/词 token 哈希基线；系统保留了切换语义 embedding 的检索接口。生产化建议使用医学语义模型，并继续使用 Qdrant 向量存储。
+- 检索算法为 **BM25 + embedding** 的加权 RRF 融合。默认 embedding 是可离线、可重复的 384 维字符 n-gram/词 token 哈希基线；配置 `MEDAGENT_EMBED_MODEL` 后切换到 OpenAI 兼容语义 embedding，并自动探测、校验向量维度。`knowledge_base_search` 支持按药品和章节过滤，编排器会按意图路由到对应章节（例如用法用量问题只检索 `dosage`）。
+- 外部 embedding 在启动时批量生成全部切块向量；请求失败时自动回退到本地 hashing。检索阶段查询嵌入失败时退化为纯词法排序；Qdrant 检索失败时回退到同 embedding 空间的内存向量。
 - 本机未设置 `QDRANT_URL` 时使用内存向量索引；Docker Compose 自动启用 Qdrant 并持久化索引。两条路径共用同一检索接口。
 - 每条引文包含原文 `quote`、章节、通用名/商品名、规格、厂家/持有人、批准文号、版本日期、来源 URL、采集时间和原始快照路径。前端点击 `E1` 等引用编号会展开并高亮对应来源卡。
 - 相互作用规则表位于 [interaction_table.json](data/curated/interaction_table.json)。规则证据不是药监部门官方分级，也不等同于完整 DDI 数据库；“未检索到直接记录”不等于安全。
@@ -171,6 +184,8 @@ Content-Type: application/json
 
 响应包含 `session_id`、`intent`、`recognized_drugs`、`unsupported`、`resolved_from_context`、`answer` 和 `trace`。`answer` 内含 `headline`、`refused`、`blocks`、`citations` 和 `suggestions`。
 
+启用可选对话模型后，`trace` 会额外记录 `chat_model` 的意图识别步骤；模型输出不会进入 `answer.blocks` 或 `citations`。`/api/stats` 会返回 `chat_model` 状态与 `embedding_provider`、`embedding_model`、`embedding_dim`、`embedding_error` 等诊断字段。
+
 其他接口：
 
 - `GET /api/health`、`GET /api/stats`
@@ -193,9 +208,39 @@ Content-Type: application/json
 | `MEDAGENT_QDRANT_COLLECTION` | `medagent_chunks_v1` | Qdrant 集合名（应用启动时重建） |
 | `MEDAGENT_QDRANT_STARTUP_WAIT` | `20` | 启动时等待 Qdrant 的秒数（Compose 中为 30） |
 | `MEDAGENT_EMBEDDING_DIM` | `384` | hashing embedding 维度 |
+| `MEDAGENT_CHAT_BASE_URL` | `https://api.openai.com/v1` | OpenAI 兼容对话 API 根地址；也可用 `OPENAI_BASE_URL` |
+| `MEDAGENT_CHAT_MODEL` | 空 | 用于意图识别的对话模型名；空 = 关闭；也可用 `OPENAI_MODEL` |
+| `MEDAGENT_CHAT_API_KEY` | 空 | 对话 API 密钥；也可用 `OPENAI_API_KEY`；不要提交到仓库 |
+| `MEDAGENT_CHAT_TIMEOUT` | `10` | 对话请求超时（秒） |
+| `MEDAGENT_CHAT_MAX_TOKENS` | `40` | 意图分类输出的 token 上限 |
+| `MEDAGENT_EMBED_MODEL` | 空 | 外部语义嵌入模型名；空 = 使用本地 hashing；也可用 `OPENAI_EMBEDDING_MODEL` |
+| `MEDAGENT_EMBED_BASE_URL` | 空 | 嵌入 API 根地址；空 = 沿用对话 base URL；也可用 `OPENAI_BASE_URL` |
+| `MEDAGENT_EMBED_API_KEY` | 空 | 嵌入 API 密钥；空 = 仅在嵌入与对话使用同一 base URL 时沿用对话密钥；跨服务需单独设置 |
+| `MEDAGENT_EMBED_DIM` | `0` | 期望嵌入维度；`0` = 自动探测，非 0 时严格校验 |
+| `MEDAGENT_EMBED_TIMEOUT` | `30` | 嵌入请求超时（秒） |
+| `MEDAGENT_EMBED_BATCH_SIZE` | `32` | 启动时每批嵌入的切块数 |
 | `MEDAGENT_MAX_MESSAGE_CHARS` | `1000` | 单条问题最大长度 |
 
-运行时采用**零第三方 pip 依赖**：HTTP 服务、检索、Qdrant REST 客户端、SQLite 提醒均基于 Python 标准库实现。
+运行时采用**零第三方 pip 依赖**：HTTP 服务、检索、Qdrant REST 客户端、OpenAI 兼容 HTTP 客户端、SQLite 提醒均基于 Python 标准库实现。
+
+`.env.example` 是配置模板。项目根目录的 `.env` 会在本机启动时自动读取，但**不会覆盖已存在的进程环境变量**；`.env` 与真实密钥不提交。对话模型和外部嵌入均默认关闭，仓库不包含任何真实密钥。示例（密钥请通过本地 `.env` 或环境变量提供）：
+
+```dotenv
+# 对话模型仅用于意图识别；不设置时保持规则意图
+MEDAGENT_CHAT_MODEL=gpt-4o-mini
+OPENAI_API_KEY=replace-with-your-local-secret
+
+# 可选：启用外部语义嵌入；不设置时使用本地 hashing
+MEDAGENT_EMBED_MODEL=text-embedding-3-small
+```
+
+若只配置了对话模型，嵌入仍保持本地 hashing；若要使用外部嵌入，必须设置 `MEDAGENT_EMBED_MODEL`（或 `OPENAI_EMBEDDING_MODEL`）。模型名和端点取决于实际使用的 OpenAI 兼容服务。启动后可通过 `GET /api/stats` 查看 `chat_model` 是否启用以及 `embedding_provider`、`embedding_model`、`embedding_dim`、`embedding_error`。配置后也可以先运行一次最小联调：
+
+```powershell
+python scripts\check_models.py
+```
+
+该脚本只分别调用一次意图分类和一次嵌入，不输出密钥；未配置外部模型时只显示本地模式，配置后调用失败会返回非零退出码。
 
 ## 测试
 
@@ -204,16 +249,16 @@ python -m unittest discover -s tests -v
 python scripts\audit_retrieval.py
 ```
 
-50 个自动化测试覆盖：数据完整性与数量范围、引用元数据、原始快照、证据逐字校验、检索命中与过滤、相互作用规则/扫描/未检索到、剂型保护和复方屏蔽、三条演示场景、急症与剂量调整拦截、特殊人群、提醒 CRUD 与到点窗口、单位换算、HTTP API、静态页安全头，以及使用进程内 Qdrant 替身验证向量集合创建、upsert、过滤检索和故障回退。
+66 个自动化测试覆盖：数据完整性与数量范围、引用元数据、原始快照、证据逐字校验、检索命中与过滤、相互作用规则/扫描/未检索到、剂型保护和复方屏蔽、三条演示场景、急症与剂量调整拦截、特殊人群、提醒 CRUD 与到点窗口、单位换算、HTTP API、静态页安全头；以及使用进程内 Qdrant 替身和 OpenAI 兼容替身服务验证模型请求、意图白名单、安全分支不调用模型、嵌入批处理/维度校验和故障回退。
 
 检索抽查脚本验证五个场景：用法用量、贮藏、官方录入说明书、孕妇禁忌、相互作用两个产品同时进入前列；结果与引用元数据均会输出。
 
 ## Docker 部署
 
 - [Dockerfile](Dockerfile)：基于 `python:3.12-slim`，非 root 运行，零 pip 安装；`/app/var` 为持久化卷，内置 `/api/health` 健康检查。
-- [compose.yaml](compose.yaml)：`app` + `qdrant`（`qdrant/qdrant:v1.15.1`）。应用启动时等待 Qdrant 并写入索引，Qdrant 不可用时自动回退本地向量检索。
+- [compose.yaml](compose.yaml)：`app` + `qdrant`（`qdrant/qdrant:v1.15.1`）。应用启动时等待 Qdrant 并写入索引，Qdrant 不可用时自动回退到同一 embedding 空间的内存向量检索。
 - `.dockerignore` 排除 `.git`、测试、`var`、原始快照和文档，镜像仅包含运行所需内容。
-- GitHub Actions 在每次推送时运行 50 个测试、检索抽查、Compose 配置校验和镜像构建。
+- GitHub Actions 在每次推送时运行 66 个测试、检索抽查、Compose 配置校验和镜像构建。CI 不依赖真实外部模型服务。
 
 ## 目录结构
 
@@ -233,11 +278,11 @@ python scripts\audit_retrieval.py
 │   ├── guardrails.py              # 急症/剂量调整/意图规则
 │   ├── entities.py                # 药名识别、剂型保护、上下文
 │   ├── knowledge.py / chunking.py
-│   ├── embeddings.py / vectorstore.py
+│   ├── embeddings.py / model_clients.py / vectorstore.py
 │   ├── interactions.py / reminders.py
 │   ├── answers.py / units.py
 │   └── static/                    # 无构建步骤的前端
-├── scripts/                       # 采集、构建、抽查
+├── scripts/                       # 采集、构建、抽查、模型联调检查
 ├── tests/                         # unittest
 └── docs/                          # 安全、数据管线、来源清单
 ```
@@ -247,10 +292,10 @@ python scripts\audit_retrieval.py
 - 当前收录 37 个具体产品，覆盖常见家庭用药类别，但不代表同成分的全部厂家、剂型和规格。
 - 说明书数据来自公开接口与药企官网，尚未逐条人工复核；版本日期以来源页面为准，不等同于药监数据库的实时确认。
 - 相互作用覆盖以 32 条人工规则和已收录说明书字段为限，不覆盖食物、保健品、中药、注射剂配伍、全部 DDI、药物基因组或肝肾功能定量调整。
-- 当前回答采用受控生成，不接入外部大语言模型；默认向量为本地哈希基线，语义召回能力有限。
+- 最终回答始终由受控模板生成，不交给语言模型自由生成。可选对话模型只做意图分类；未配置时完全在本机离线运行，配置后用户问题会发送给对话模型服务。外部 embedding 默认关闭；启用后说明书切块与查询会发送给嵌入服务，语义召回质量取决于所配置的模型，尚无金标评测。
 - 服药提醒依赖页面保持打开和浏览器通知权限；暂未提供服务端推送、短信/微信通知、漏服处理或已服用打卡。
 - 暂未提供用户系统、审计日志、HTTPS 终止和多副本共享会话，定位于可演示、可评测的初始版本。
-- 自动化测试使用 Qdrant 替身服务验证接口；实际部署后可通过 `/api/stats` 确认 `vector_backend` 是否为 `qdrant`。
+- 自动化测试使用 Qdrant 与 OpenAI 兼容替身服务验证接口，不依赖真实外部服务；实际部署后可通过 `/api/stats` 查看模型启用状态、`vector_backend` 和 `embedding_error`。
 
 ## 相关文档
 

@@ -12,8 +12,15 @@ from typing import Any
 
 from .chunking import Chunk, DEFAULT_MAX_CHARS, chunk_label
 from .config import Settings
-from .embeddings import BM25Index, cosine_similarity, embed_text, lexical_tokens
+from .embeddings import (
+    BM25Index,
+    EmbeddingProvider,
+    HashingEmbeddingProvider,
+    cosine_similarity,
+    lexical_tokens,
+)
 from .label_extract import label_holder
+from .model_clients import ModelClientError, build_embedding_provider
 from .vectorstore import QdrantError, QdrantVectorStore
 
 logger = logging.getLogger(__name__)
@@ -45,6 +52,7 @@ class KnowledgeBase:
         labels: dict[str, dict] | None = None,
         qdrant_store: QdrantVectorStore | None = None,
         max_chars: int = DEFAULT_MAX_CHARS,
+        embedding_provider: EmbeddingProvider | None = None,
     ) -> None:
         self.settings = settings
         self.labels: dict[str, dict] = labels if labels is not None else self._load_labels()
@@ -67,10 +75,34 @@ class KnowledgeBase:
 
         self.tokenized = [lexical_tokens(chunk.text) for chunk in self.chunks]
         self.bm25 = BM25Index(self.tokenized)
-        self.dim = settings.embedding_dim
-        self.vectors = [embed_text(chunk.text, self.dim) for chunk in self.chunks]
+        provider = embedding_provider or build_embedding_provider(settings)
+        self.embedding_error = ""
+        try:
+            vectors = provider.embed_documents([chunk.text for chunk in self.chunks])
+        except ModelClientError as exc:
+            if provider.kind == "hashing":
+                raise
+            self.embedding_error = (
+                f"Embedding request failed ({exc}); using local hashing fallback."
+            )
+            logger.warning(self.embedding_error)
+            provider = HashingEmbeddingProvider(settings.embedding_dim)
+            vectors = provider.embed_documents([chunk.text for chunk in self.chunks])
+        if len(vectors) != len(self.chunks):
+            raise RuntimeError("Embedding provider returned the wrong number of vectors.")
+        inferred_dim = len(vectors[0]) if vectors else settings.embedding_dim
+        if inferred_dim <= 0 or any(len(vector) != inferred_dim for vector in vectors):
+            raise RuntimeError("Embedding provider returned inconsistent vector dimensions.")
+        if provider.dimension not in (0, inferred_dim):
+            raise RuntimeError("Embedding provider dimension metadata was inconsistent.")
+        self.embedding_provider = provider
+        self.vectors = vectors
+        self.dim = inferred_dim
         self.qdrant = qdrant_store
-        self.vector_backend = "local-hashing"
+        self.local_vector_backend = (
+            "local-hashing" if provider.kind == "hashing" else "local-external"
+        )
+        self.vector_backend = self.local_vector_backend
         self.qdrant_error = ""
         if settings.qdrant_url:
             self._init_qdrant(qdrant_store)
@@ -93,6 +125,13 @@ class KnowledgeBase:
             timeout=self.settings.qdrant_timeout,
             startup_wait=self.settings.qdrant_startup_wait,
         )
+        if store.dim != self.dim:
+            self.qdrant_error = (
+                f"Qdrant dimension {store.dim} does not match embedding dimension "
+                f"{self.dim}; using local index."
+            )
+            logger.warning(self.qdrant_error)
+            return
         if not store.wait_until_ready():
             self.qdrant_error = "Qdrant was not ready before the startup timeout; using local index."
             logger.warning(self.qdrant_error)
@@ -175,34 +214,50 @@ class KnowledgeBase:
         lex_rank = {idx: rank + 1 for rank, idx in enumerate(lex_ranked)}
         vector_scores: dict[int, float] = {}
         dense_ranked: list[int] = []
+        query_vector: list[float] | None = None
         if mode in ("hybrid", "vector"):
-            query_vector = embed_text(query, self.dim)
-            if self.qdrant is not None and self.vector_backend == "qdrant":
-                try:
-                    hits = self.qdrant.search(
-                        query_vector,
-                        limit=len(candidate_indexes),
-                        drug_ids=drug_ids,
-                        sections=sections,
+            try:
+                query_vector = self.embedding_provider.embed_query(query)
+            except ModelClientError as exc:
+                logger.warning(
+                    "Embedding query failed; falling back to lexical retrieval: %s", exc
+                )
+                if mode == "vector":
+                    return []
+                query_vector = None
+            if query_vector is not None:
+                if self.qdrant is not None and self.vector_backend == "qdrant":
+                    try:
+                        hits = self.qdrant.search(
+                            query_vector,
+                            limit=len(candidate_indexes),
+                            drug_ids=drug_ids,
+                            sections=sections,
+                        )
+                        for chunk_id, score in hits:
+                            index = self._chunk_index.get(chunk_id)
+                            if index is not None and index in set(candidate_indexes):
+                                vector_scores[index] = score
+                    except QdrantError as exc:
+                        logger.warning(
+                            "Qdrant search failed, falling back to in-memory vectors: %s",
+                            exc,
+                        )
+                        self.qdrant_error = str(exc)
+                        self.vector_backend = self.local_vector_backend
+                        self.qdrant = None
+                if not vector_scores:
+                    for index in candidate_indexes:
+                        vector_scores[index] = cosine_similarity(
+                            query_vector, self.vectors[index]
+                        )
+                dense_ranked = sorted(
+                    candidate_indexes,
+                    key=lambda idx: (
+                        -vector_scores.get(idx, 0.0),
+                        self.chunk_order[self.chunks[idx].chunk_id],
                     )
-                    for chunk_id, score in hits:
-                        index = self._chunk_index.get(chunk_id)
-                        if index is not None and index in set(candidate_indexes):
-                            vector_scores[index] = score
-                except QdrantError as exc:
-                    logger.warning("Qdrant search failed, falling back to local vectors: %s", exc)
-                    self.qdrant_error = str(exc)
-                    self.vector_backend = "local-hashing"
-                    self.qdrant = None
-            if not vector_scores:
-                for index in candidate_indexes:
-                    vector_scores[index] = cosine_similarity(
-                        query_vector, self.vectors[index]
-                    )
-            dense_ranked = sorted(
-                candidate_indexes,
-                key=lambda idx: (-vector_scores.get(idx, 0.0), self.chunk_order[self.chunks[idx].chunk_id]),
-            )
+                )
         dense_rank = {idx: rank + 1 for rank, idx in enumerate(dense_ranked)}
 
         results: list[SearchResult] = []
@@ -213,6 +268,8 @@ class KnowledgeBase:
                 fused = lex_score
             elif mode == "vector":
                 fused = vec_score
+            elif query_vector is None:
+                fused = lex_score
             else:
                 fused = 0.58 / (60 + lex_rank[index]) + 0.42 / (60 + dense_rank.get(index, len(candidate_indexes) + 1))
             results.append(
@@ -308,6 +365,12 @@ class KnowledgeBase:
             (label.get("source") or {}).get("type", "unknown")
             for label in self.labels.values()
         )
+        if self.embedding_provider.kind == "hashing":
+            embedding_label = "local hashing (char n-gram + word tokens)"
+        else:
+            embedding_label = f"OpenAI-compatible embedding ({self.embedding_provider.model})"
+        if self.vector_backend == "qdrant":
+            embedding_label += " stored in Qdrant"
         return {
             "label_count": len(self.labels),
             "chunk_count": len(self.chunks),
@@ -315,12 +378,15 @@ class KnowledgeBase:
             "risk_tag_counts": dict(risk_counts),
             "source_type_counts": dict(source_counts),
             "vector_backend": self.vector_backend,
-            "embedding": "local hashing (char n-gram + word tokens)" if self.vector_backend != "qdrant" else "local hashing stored in Qdrant",
+            "embedding": embedding_label,
+            "embedding_provider": self.embedding_provider.kind,
+            "embedding_model": self.embedding_provider.model,
             "embedding_dim": self.dim,
+            "embedding_error": self.embedding_error,
+            "local_vector_backend": self.local_vector_backend,
             "qdrant_enabled": bool(self.settings.qdrant_url),
             "qdrant_error": self.qdrant_error,
             "labels_built_at": self.manifest.get("generated_at", ""),
             "app_version": self.settings.app_version,
             "source_counts": dict(source_counts),
         }
-

@@ -12,6 +12,7 @@ import math
 import re
 import unicodedata
 from collections import Counter
+from typing import Protocol, Sequence
 
 _CJK_RUN_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]+")
 _ALNUM_RE = re.compile(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*")
@@ -64,6 +65,36 @@ def cosine_similarity(left: list[float], right: list[float]) -> float:
     return sum(a * b for a, b in zip(left, right))
 
 
+class EmbeddingProvider(Protocol):
+    kind: str
+    model: str
+    dimension: int
+
+    def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+        ...
+
+    def embed_query(self, text: str) -> list[float]:
+        ...
+
+
+class HashingEmbeddingProvider:
+    """Offline baseline implementing the same interface as external providers."""
+
+    kind = "hashing"
+
+    def __init__(self, dimension: int = 384):
+        if dimension <= 0:
+            raise ValueError("embedding dim must be positive")
+        self.dimension = int(dimension)
+        self.model = f"local-hashing-{self.dimension}"
+
+    def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+        return [embed_text(text, self.dimension) for text in texts]
+
+    def embed_query(self, text: str) -> list[float]:
+        return embed_text(text, self.dimension)
+
+
 class BM25Index:
     """Small in-memory BM25Okapi index over chunk token lists."""
 
@@ -104,4 +135,3 @@ class BM25Index:
 
     def scores(self, query_tokens: list[str]) -> list[float]:
         return [self.score(query_tokens, index) for index in range(self.doc_count)]
-

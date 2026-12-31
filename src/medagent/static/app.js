@@ -296,10 +296,16 @@ function renderStats() {
     container.appendChild(item);
   }
   const tools = Array.isArray(stats.tools) ? stats.tools.map((tool) => tool.name) : [];
+  const embeddingLabel = stats.embedding_provider === 'openai-compatible'
+    ? `外部嵌入 ${stats.embedding_model || ''}`.trim()
+    : '本地 hashing';
+  const chatLabel = stats.chat_model && stats.chat_model.enabled
+    ? `对话模型 ${stats.chat_model.model || ''}`.trim()
+    : '规则意图';
   const caption = createEl(
     'p',
     'stat-caption',
-    `工具：${tools.join(' · ')}\n嵌入维度：${stats.embedding_dim} · 规则表：${(stats.interactions && stats.interactions.title) || '未加载'}`,
+    `工具：${tools.join(' · ')}\n嵌入：${embeddingLabel}（${stats.embedding_dim} 维）· ${chatLabel} · 规则表：${(stats.interactions && stats.interactions.title) || '未加载'}`,
   );
   container.appendChild(caption);
 }

@@ -17,6 +17,7 @@ from .config import Settings
 from .guardrails import high_risk_tags
 from .interactions import InteractionChecker
 from .knowledge import KnowledgeBase
+from .model_clients import build_chat_model
 from .orchestrator import InputError, Orchestrator
 from .reminders import ReminderError, ReminderStore
 from .units import UnitError, convert_units
@@ -40,7 +41,14 @@ class Application:
             self.kb, self.settings.curated_dir / "interaction_table.json"
         )
         self.reminders = ReminderStore(self.settings)
-        self.orchestrator = Orchestrator(self.kb, self.checker, self.reminders, self.settings)
+        self.chat_model = build_chat_model(self.settings)
+        self.orchestrator = Orchestrator(
+            self.kb,
+            self.checker,
+            self.reminders,
+            self.settings,
+            chat_model=self.chat_model,
+        )
         self.static_dir = Path(__file__).resolve().parent / "static"
         self.started_at = self.settings.now_iso()
 
@@ -54,6 +62,16 @@ class Application:
                 "interactions": self.checker.stats(),
                 "reminder_count": len(self.reminders.list()),
                 "tools": self.orchestrator.tool_registry(),
+                "chat_model": {
+                    "enabled": self.chat_model is not None,
+                    "provider": (
+                        getattr(self.chat_model, "provider", "openai-compatible")
+                        if self.chat_model is not None
+                        else "rule-based"
+                    ),
+                    "model": getattr(self.chat_model, "model", "") if self.chat_model is not None else "",
+                    "role": "intent_only" if self.chat_model is not None else "deterministic_rules",
+                },
                 "high_risk_rule_tags": ["antibiotic", "psychotropic", "cardiovascular"],
                 "demo_queries": [
                     "阿莫西林和布洛芬能一起吃吗",
@@ -371,4 +389,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

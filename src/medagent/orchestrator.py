@@ -28,6 +28,7 @@ from .guardrails import (
 from .interactions import InteractionChecker
 from .knowledge import KnowledgeBase
 from .label_extract import label_holder
+from .model_clients import INTENT_LABELS, ChatModel
 from .reminders import ReminderError, ReminderStore
 from .textutil import sentences_with_keywords
 from .units import detect_conversion_request
@@ -134,11 +135,13 @@ class Orchestrator:
         checker: InteractionChecker,
         reminders: ReminderStore,
         settings: Settings,
+        chat_model: ChatModel | None = None,
     ):
         self.kb = kb
         self.checker = checker
         self.reminders = reminders
         self.settings = settings
+        self.chat_model = chat_model
         self.matcher = DrugMatcher(kb.labels, kb.catalog)
         self.sessions = SessionStore()
 
@@ -298,6 +301,36 @@ class Orchestrator:
             return self._finalize(session_id, "general", recognition, answer, trace)
 
         intent = detect_intent(message, len(recognition.mentions))
+        if intent == "general" and recognition.mentions and self.chat_model is not None:
+            try:
+                model_intent = self.chat_model.classify_intent(message)
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("Chat model intent classification failed: %s", exc)
+                trace.append(
+                    {
+                        "tool": "chat_model",
+                        "status": "warn",
+                        "summary": "对话模型意图识别失败，已回退确定性规则。",
+                    }
+                )
+            else:
+                if model_intent in INTENT_LABELS:
+                    intent = model_intent
+                    trace.append(
+                        {
+                            "tool": "chat_model",
+                            "status": "ok",
+                            "summary": f"对话模型仅用于意图识别：{intent}。",
+                        }
+                    )
+                else:
+                    trace.append(
+                        {
+                            "tool": "chat_model",
+                            "status": "warn",
+                            "summary": "对话模型返回了不支持的意图，已回退确定性规则。",
+                        }
+                    )
 
         if intent == "reminder":
             answer = self._reminder_answer(message, recognition, trace)

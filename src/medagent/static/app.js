@@ -297,7 +297,7 @@ function renderStats() {
   }
   const tools = Array.isArray(stats.tools) ? stats.tools.map((tool) => tool.name) : [];
   const embeddingLabel = stats.embedding_provider === 'openai-compatible'
-    ? `外部嵌入 ${stats.embedding_model || ''}`.trim()
+    ? `嵌入 ${stats.embedding_model || ''}`.trim()
     : '本地 hashing';
   const chatLabel = stats.chat_model && stats.chat_model.enabled
     ? `对话模型 ${stats.chat_model.model || ''}`.trim()

@@ -19,18 +19,40 @@ services:
       MEDAGENT_CHAT_BASE_URL: "${MEDAGENT_CHAT_BASE_URL:-}"
       MEDAGENT_CHAT_MODEL: "${MEDAGENT_CHAT_MODEL:-}"
       MEDAGENT_CHAT_API_KEY: "${MEDAGENT_CHAT_API_KEY:-}"
+      MEDAGENT_CHAT_TIMEOUT: "${MEDAGENT_CHAT_TIMEOUT:-10}"
       OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
       OPENAI_BASE_URL: "${OPENAI_BASE_URL:-}"
       OPENAI_MODEL: "${OPENAI_MODEL:-}"
-      MEDAGENT_EMBED_BASE_URL: "${MEDAGENT_EMBED_BASE_URL:-}"
-      MEDAGENT_EMBED_MODEL: "${MEDAGENT_EMBED_MODEL:-}"
-      MEDAGENT_EMBED_API_KEY: "${MEDAGENT_EMBED_API_KEY:-}"
-      OPENAI_EMBEDDING_MODEL: "${OPENAI_EMBEDDING_MODEL:-}"
-      MEDAGENT_EMBED_DIM: "${MEDAGENT_EMBED_DIM:-0}"
+      # Compose always uses the bundled BGE service; the local-Python .env may
+      # point at a host-side sidecar and is intentionally not used here.
+      MEDAGENT_EMBED_BASE_URL: "http://embedding:8010/v1"
+      MEDAGENT_EMBED_MODEL: "bge-small-zh-v1.5"
+      MEDAGENT_EMBED_DIM: "512"
+      MEDAGENT_EMBED_TIMEOUT: "120"
     volumes:
       - app-data:/app/var
     depends_on:
-      - qdrant
+      qdrant:
+        condition: service_started
+      embedding:
+        condition: service_healthy
+    restart: unless-stopped
+
+  embedding:
+    build:
+      context: .
+      dockerfile: Dockerfile.embedding
+      args:
+        HF_ENDPOINT: "${HF_ENDPOINT:-https://huggingface.co}"
+    image: medication-consult-agent-embedding:0.1.0
+    expose:
+      - "8010"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/health', timeout=2)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 120s
+      retries: 12
     restart: unless-stopped
 
   qdrant:

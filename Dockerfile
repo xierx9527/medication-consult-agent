@@ -5,11 +5,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONPATH=/app/src \
     PORT=8000 \
     MEDAGENT_VAR_DIR=/app/var \
-    MEDAGENT_TZ_OFFSET_MINUTES=480
+    MEDAGENT_TZ_OFFSET_MINUTES=480 \
+    MEDAGENT_NO_BROWSER=1
 
 WORKDIR /app
 
-COPY run.py ./
+COPY main.py ./
 COPY src ./src
 COPY data/labels ./data/labels
 COPY data/curated ./data/curated
@@ -27,5 +28,4 @@ VOLUME ["/app/var"]
 HEALTHCHECK --interval=30s --timeout=4s --start-period=8s --retries=3 \
   CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2)"]
 
-CMD ["python", "run.py"]
-
+CMD ["python", "main.py"]

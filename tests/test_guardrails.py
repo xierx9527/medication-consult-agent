@@ -5,6 +5,7 @@ import unittest
 from support import make_settings  # noqa: F401  (ensures src is on sys.path)
 
 from medagent.guardrails import (
+    detect_label_aspects,
     detect_intent,
     emergency_reason,
     extract_reminder_times,
@@ -45,6 +46,25 @@ class GuardrailTests(unittest.TestCase):
         self.assertEqual(detect_intent("布洛芬缓释胶囊怎么保存", 1), "storage")
         self.assertEqual(detect_intent("布洛芬缓释胶囊的注意事项", 1), "precautions")
         self.assertEqual(detect_intent("每天8点提醒我吃布洛芬", 1), "reminder")
+
+    def test_multi_aspect_request_detection(self):
+        self.assertEqual(
+            detect_label_aspects("复方对乙酰氨基酚片是治疗什么的，怎么服用"),
+            ["indication", "dosage"],
+        )
+        self.assertEqual(
+            detect_label_aspects("布洛芬缓释胶囊的适应症和用法用量"),
+            ["indication", "dosage"],
+        )
+        self.assertEqual(
+            detect_label_aspects("这个药有什么药效和服用方式"),
+            ["indication", "dosage"],
+        )
+        self.assertEqual(detect_label_aspects("布洛芬缓释胶囊的副作用"), ["precautions"])
+        self.assertEqual(detect_label_aspects("这个药一天吃几次"), ["dosage"])
+        self.assertEqual(
+            detect_intent("复方对乙酰氨基酚片是治疗什么的", 1), "indication"
+        )
 
     def test_reminder_time_extraction_never_infers_missing_clock_times(self):
         self.assertEqual(extract_reminder_times("每天8点提醒我吃布洛芬"), ["08:00"])

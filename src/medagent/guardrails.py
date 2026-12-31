@@ -71,16 +71,29 @@ POPULATION_RE = re.compile(
 STORAGE_RE = re.compile(r"保存|贮藏|储存|存放|冰箱|冷藏|有效期|保质期|过期|失效|放多久")
 DOSAGE_RE = re.compile(
     r"一天吃几次|一天几次|一日几次|吃几次|服几次|怎么吃|怎么服用|怎么服|如何服用|"
+    r"服用方式|服用方法|用药方法|怎么用药|如何用药|"
     r"用法用量|用量|吃几片|吃几粒|吃几袋|喝多少|吃多少|一次吃|一次服|"
     r"饭前|饭后|餐前|餐后|空腹|随餐|服用时间|吃药时间|吃多久|疗程|间隔多久|"
     r"多久吃一次|多久服一次|频次|一天.{0,4}(?:吃|服)"
 )
 CONTRAINDICATION_RE = re.compile(r"禁忌|禁用|慎用|不能吃|不能服|不宜|什么情况.{0,4}(?:不能|不宜)|能吃吗|可以吃吗")
 PRECAUTIONS_RE = re.compile(r"注意事项|注意什么|要注意|不良反应|副作用|有什么风险|有啥风险|风险")
-INDICATION_RE = re.compile(r"治什么|主治|适应症|功效|作用|管什么|用于什么|能治")
+INDICATION_RE = re.compile(
+    r"治什么|治疗什么|治疗啥|治啥|主治|适应症|功效|药效|作用|效果|管什么|用于什么|能治"
+)
 GREETING_RE = re.compile(
     r"^(你好|您好|嗨|hi|hello|在吗|你是谁|你能做什么|怎么用|使用说明|帮助)[!！。？?，,\s]*$",
     re.IGNORECASE,
+)
+LABEL_ASPECTS = (
+    "indication",
+    "dosage",
+    "contraindication",
+    "precautions",
+    "storage",
+)
+_LABEL_CLAUSE_SPLIT_RE = re.compile(
+    r"[，,。；;！!？?\n]+|以及|还有|同时|另外|并且|而且|和|与|及"
 )
 
 RISK_TAG_LABELS = {
@@ -131,6 +144,27 @@ def detect_intent(message: str, drug_count: int) -> str:
     if INDICATION_RE.search(text):
         return "indication"
     return "general"
+
+
+def detect_label_aspects(message: str) -> list[str]:
+    """Return the informational label aspects explicitly requested.
+
+    A question such as “是治疗什么的，怎么服用” asks for both indication and
+    dosage. Each clause is classified independently so overlapping wording
+    (for example “副作用” containing the substring “作用”) keeps the existing
+    single-intent priority. This helper only returns safe, informational
+    aspects; interaction, population and reminder handling stay separate.
+    """
+
+    aspects: list[str] = []
+    for clause in _LABEL_CLAUSE_SPLIT_RE.split(message or ""):
+        clause = clause.strip()
+        if not clause:
+            continue
+        intent = detect_intent(clause, 1)
+        if intent in LABEL_ASPECTS and intent not in aspects:
+            aspects.append(intent)
+    return aspects
 
 
 def extract_reminder_times(message: str) -> list[str]:

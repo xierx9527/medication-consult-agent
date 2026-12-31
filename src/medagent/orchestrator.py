@@ -12,6 +12,7 @@ from typing import Any
 from .answer_summary import (
     build_summary_block,
     build_summary_candidates,
+    summary_covers_aspects,
     validate_summary_ids,
 )
 from .answers import AnswerBuilder
@@ -23,6 +24,7 @@ from .guardrails import (
     REMINDER_INTENT_RE,
     REMINDER_LIST_RE,
     RISK_TAG_LABELS,
+    detect_label_aspects,
     detect_intent,
     emergency_reason,
     extract_reminder_times,
@@ -53,6 +55,21 @@ MODEL_SUMMARY_INTENTS = {
     "storage",
     "population",
     "general",
+    "multi",
+}
+ASPECT_LABELS = {
+    "indication": "适应证",
+    "dosage": "用法用量",
+    "contraindication": "禁忌",
+    "precautions": "注意事项",
+    "storage": "贮藏",
+}
+ASPECT_QUERY_HINTS = {
+    "indication": "适应症 治疗什么 用途",
+    "dosage": "用法用量 一次 一日 服用方法",
+    "contraindication": "禁忌 禁用",
+    "precautions": "注意事项 不良反应 副作用",
+    "storage": "贮藏 保存",
 }
 
 SESSION_ID_RE = re.compile(r"^[A-Za-z0-9_-]{8,80}$")
@@ -342,6 +359,22 @@ class Orchestrator:
             )
 
         intent = detect_intent(message, len(recognition.mentions))
+        multi_aspects: list[str] = []
+        if recognition.mentions and intent not in {"interaction", "population", "reminder"}:
+            candidate_aspects = detect_label_aspects(message)
+            if len(candidate_aspects) >= 2:
+                multi_aspects = candidate_aspects
+                intent = "multi"
+                aspect_text = "、".join(
+                    ASPECT_LABELS.get(aspect, aspect) for aspect in multi_aspects
+                )
+                trace.append(
+                    {
+                        "tool": "multi_intent_router",
+                        "status": "ok",
+                        "summary": f"问题同时涉及：{aspect_text}；将逐方面检索并合并回答。",
+                    }
+                )
         model_intent_ok = False
         if intent == "general" and recognition.mentions and self.chat_model is not None:
             try:
@@ -440,6 +473,8 @@ class Orchestrator:
             answer = self._population_answer(message, recognition)
         elif intent == "storage":
             answer = self._storage_answer(message, recognition)
+        elif intent == "multi":
+            answer = self._multi_aspect_answer(recognition, multi_aspects)
         elif intent == "dosage":
             answer = self._dosage_answer(message, recognition)
         elif intent == "contraindication":
@@ -554,12 +589,29 @@ class Orchestrator:
             or answer.get("refused")
         ):
             return
+        aspects = list(answer.get("requested_aspects") or [])
+        if len(aspects) > 2:
+            trace.append(
+                {
+                    "tool": "model_summary",
+                    "status": "skipped",
+                    "summary": "问题同时询问超过两个方面；为避免摘要遗漏，保留完整分方面回答。",
+                }
+            )
+            return
         candidates = build_summary_candidates(answer)
         if len(candidates) < 2:
             return
+        summary_message = message
+        if len(aspects) == 2:
+            focus = "、".join(ASPECT_LABELS.get(aspect, aspect) for aspect in aspects)
+            summary_message = (
+                f"{message}\n\n本题同时询问：{focus}。"
+                "请为每个方面至少选择 1 句，总句数不超过 2 句。"
+            )
         try:
             selected_ids = self.chat_model.select_summary_sentences(
-                message, candidates
+                summary_message, candidates
             )
         except Exception as exc:  # noqa: BLE001
             logger.warning("Model summary selection failed: %s", exc)
@@ -581,6 +633,16 @@ class Orchestrator:
                     "tool": "model_summary",
                     "status": "warn",
                     "summary": "模型摘要选择未通过本地校验，已保留完整本地回答。",
+                }
+            )
+            return
+        if aspects and not summary_covers_aspects(selected, aspects):
+            logger.warning("Model summary selection does not cover requested aspects")
+            trace.append(
+                {
+                    "tool": "model_summary",
+                    "status": "warn",
+                    "summary": "模型摘要未覆盖全部问题方面，已保留完整回答。",
                 }
             )
             return
@@ -1397,6 +1459,104 @@ class Orchestrator:
         return builder.build(
             headline=f"以下引用「{names}」说明书中的适应证。",
             suggestions=self._suggestions_for_mentions(recognition.mentions, mode="after_precautions"),
+        )
+
+    def _multi_aspect_answer(
+        self, recognition: RecognitionResult, aspects: list[str]
+    ) -> dict:
+        builder = AnswerBuilder(self.kb, "multi")
+        self._append_scope_notes(builder, recognition)
+        fallback_sections = {
+            "indication": ["indication"],
+            "dosage": ["dosage"],
+            "contraindication": ["contraindications"],
+            "precautions": ["precautions", "adverse_reactions"],
+            "storage": ["storage"],
+        }
+        sections_by_aspect = {
+            "indication": ["indication"],
+            "dosage": ["dosage"],
+            "contraindication": ["contraindications"],
+            "precautions": ["precautions", "adverse_reactions"],
+            "storage": ["storage"],
+        }
+        top_k_by_aspect = {
+            "indication": 2,
+            "dosage": 2,
+            "contraindication": 2,
+            "precautions": 2,
+            "storage": 1,
+        }
+        for mention in recognition.mentions:
+            for aspect in aspects:
+                query = (
+                    f"{mention.generic_name} "
+                    f"{ASPECT_QUERY_HINTS.get(aspect, ASPECT_LABELS.get(aspect, aspect))}"
+                )
+                hits = self.kb.search(
+                    query,
+                    top_k=top_k_by_aspect.get(aspect, 2),
+                    drug_ids=[mention.drug_id],
+                    sections=sections_by_aspect.get(aspect),
+                )
+                if hits:
+                    for result in hits:
+                        builder.add_label_fact(result.chunk.chunk_id)
+                else:
+                    chunks = self.kb.section_chunks(
+                        mention.drug_id, fallback_sections.get(aspect, [])
+                    )
+                    if chunks:
+                        builder.add_label_fact(chunks[0].chunk_id)
+                    else:
+                        label = ASPECT_LABELS.get(aspect, aspect)
+                        builder.add_note(
+                            f"未找到{label}字段",
+                            f"{mention.generic_name} 的当前结构化说明书中没有{label}字段。",
+                            severity="caution",
+                        )
+            if "dosage" in aspects:
+                self._add_administration_hints(
+                    builder, [mention], max_chunks_per_drug=2, max_sentences=2
+                )
+        self._append_high_risk(builder, recognition)
+        if "indication" in aspects:
+            builder.add_general_reminder(
+                "适应证是说明书列出的用途，不代表你的情况适合使用某种药；本工具不诊断、不处方，是否使用请咨询医生或药师。",
+                severity="caution",
+            )
+        if "dosage" in aspects:
+            builder.add_general_reminder(
+                "以上是说明书原文，不是为你个人制定的剂量或频次方案；不同厂家、剂型、规格的用法用量可能不同，请核对药盒并遵医嘱。",
+                severity="caution",
+            )
+            builder.add_general_reminder(
+                "如症状不缓解、加重或出现严重不适，请及时就医。不要自行加量、减量或改变频次。",
+                severity="caution",
+            )
+        if {"contraindication", "precautions"} & set(aspects):
+            builder.add_general_reminder(
+                "说明书中的禁忌/注意事项是通用信息，不能替代医生对你的评估；是否适合你使用，请咨询医生或药师。",
+                severity="caution",
+            )
+        if "storage" in aspects:
+            builder.add_general_reminder(
+                "请按说明书条件保存；如药品过期、性状改变或包装破损，不要使用，具体请咨询药师。不同厂家/剂型的贮藏条件可能不同。",
+                severity="caution",
+            )
+        if {"dosage", "contraindication", "precautions"} & set(aspects):
+            builder.add_general_reminder(EMERGENCY_SIGNS_TEXT, severity="danger")
+        builder.add_disclaimer()
+        names = "、".join(mention.generic_name for mention in recognition.mentions)
+        aspect_text = "、".join(
+            ASPECT_LABELS.get(aspect, aspect) for aspect in aspects
+        )
+        return builder.build(
+            headline=f"已按「{names}」说明书原文合并回答：{aspect_text}。",
+            suggestions=self._suggestions_for_mentions(
+                recognition.mentions, mode="after_precautions"
+            ),
+            extra={"requested_aspects": list(aspects)},
         )
 
     def _general_answer(

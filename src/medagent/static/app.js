@@ -39,6 +39,7 @@ const INTENT_LABELS = {
   indication: '适应证',
   general: '说明书检索',
   reminder: '服药提醒',
+  multi: '多项说明书问题',
   emergency: '紧急求助',
   unit_conversion: '单位换算',
   unclear: '需要补充信息',

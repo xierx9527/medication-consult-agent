@@ -15,6 +15,13 @@ from .textutil import split_sentences
 MAX_SUMMARY_SENTENCE_CHARS = 320
 MAX_SUMMARY_CANDIDATES = 24
 MAX_SUMMARY_SENTENCES = 2
+ASPECT_SECTIONS = {
+    "indication": {"indication"},
+    "dosage": {"dosage"},
+    "contraindication": {"contraindications"},
+    "precautions": {"precautions"},
+    "storage": {"storage"},
+}
 
 
 def _compact(text: str) -> str:
@@ -49,6 +56,7 @@ def build_summary_candidates(answer: dict) -> list[dict]:
                     "text": sentence,
                     "citation_ids": citation_ids,
                     "source_title": block.get("title", ""),
+                    "section": block.get("meta", {}).get("section", ""),
                 }
             )
             if len(candidates) >= MAX_SUMMARY_CANDIDATES:
@@ -74,6 +82,18 @@ def validate_summary_ids(ids: Any, candidates: Sequence[dict]) -> list[dict]:
             raise ValueError("summary selection ID is out of range")
         selected.append(candidates[value - 1])
     return selected
+
+
+def summary_covers_aspects(selected: Sequence[dict], aspects: Sequence[str]) -> bool:
+    """Check that a multi-aspect summary represents every requested aspect."""
+
+    required = [aspect for aspect in aspects if aspect in ASPECT_SECTIONS]
+    if len(required) < 2:
+        return True
+    selected_sections = {item.get("section", "") for item in selected}
+    return all(
+        bool(selected_sections & ASPECT_SECTIONS[aspect]) for aspect in required
+    )
 
 
 def build_summary_block(selected: Sequence[dict]) -> dict | None:

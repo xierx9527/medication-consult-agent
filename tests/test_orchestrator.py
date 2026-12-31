@@ -128,6 +128,33 @@ class OrchestratorTests(unittest.TestCase):
         )
         self.assertTrue(block["title"].endswith("（说明书原文）"))
 
+    def test_multi_aspect_question_answers_indication_and_dosage(self):
+        response = self.chat(
+            "复方对乙酰氨基酚片是治疗什么的，怎么服用", self.new_session()
+        )
+        self.assertEqual(response["intent"], "multi")
+        self.assertEqual(
+            response["answer"].get("requested_aspects"), ["indication", "dosage"]
+        )
+        facts = [
+            block
+            for block in response["answer"]["blocks"]
+            if block["kind"] == "label_fact"
+        ]
+        sections = {block["meta"]["section"] for block in facts}
+        self.assertIn("indication", sections)
+        self.assertIn("dosage", sections)
+        self.assertIn("适应证", response["answer"]["headline"])
+        self.assertIn("用法用量", response["answer"]["headline"])
+        self.assertTrue(
+            any(step["tool"] == "multi_intent_router" for step in response["trace"])
+        )
+        for block in facts:
+            chunk = self.app.kb.chunk_by_id[block["meta"]["chunk_id"]]
+            self.assertIn(
+                "".join(block["text"].split()), "".join(chunk.text.split())
+            )
+
     def test_curated_rule_reaches_answer_and_high_risk_warning(self):
         response = self.chat(
             "奥美拉唑肠溶胶囊和氯吡格雷能一起吃吗", self.new_session()

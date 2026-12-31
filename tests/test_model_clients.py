@@ -12,6 +12,7 @@ from pathlib import Path
 from support import ROOT, cleanup, make_settings
 
 from medagent.config import load_dotenv_file
+from medagent.answer_summary import build_summary_candidates
 from medagent.embeddings import embed_text
 from medagent.knowledge import KnowledgeBase
 from medagent.model_clients import (
@@ -665,6 +666,64 @@ class ModelOrchestrationTests(unittest.TestCase):
             )
             tools = {step["tool"]: step["status"] for step in response["trace"]}
             self.assertEqual(tools.get("model_summary"), "warn")
+        finally:
+            cleanup(app, self.var_dir)
+
+    def test_multi_aspect_answer_requires_complete_summary_coverage(self):
+        message = "复方对乙酰氨基酚片是治疗什么的，怎么服用"
+        self.fake.chat_routes["受控摘要选择器"] = '{"sentence_ids":[1]}'
+        app = Application(self.settings)
+        try:
+            partial = app.orchestrator.handle_chat(message, "model-multi-0001")
+            self.assertEqual(partial["intent"], "multi")
+            facts = [
+                block
+                for block in partial["answer"]["blocks"]
+                if block["kind"] == "label_fact"
+            ]
+            sections = {block["meta"]["section"] for block in facts}
+            self.assertIn("indication", sections)
+            self.assertIn("dosage", sections)
+            self.assertFalse(
+                any(block["kind"] == "ai_summary" for block in partial["answer"]["blocks"])
+            )
+            self.assertEqual(
+                {step["tool"]: step["status"] for step in partial["trace"]}.get(
+                    "model_summary"
+                ),
+                "warn",
+            )
+            candidates = build_summary_candidates(partial["answer"])
+            indication_id = next(
+                item["id"] for item in candidates if item["section"] == "indication"
+            )
+            dosage_id = next(
+                item["id"] for item in candidates if item["section"] == "dosage"
+            )
+            self.fake.chat_routes["受控摘要选择器"] = json.dumps(
+                {"sentence_ids": [indication_id, dosage_id]}
+            )
+            complete = app.orchestrator.handle_chat(message, "model-multi-0002")
+            summaries = [
+                block
+                for block in complete["answer"]["blocks"]
+                if block["kind"] == "ai_summary"
+            ]
+            self.assertEqual(len(summaries), 1)
+            expected_texts = {
+                item["text"]
+                for item in candidates
+                if item["id"] in (indication_id, dosage_id)
+            }
+            self.assertEqual(
+                set(summaries[0]["text"].splitlines()), expected_texts
+            )
+            self.assertEqual(
+                {step["tool"]: step["status"] for step in complete["trace"]}.get(
+                    "model_summary"
+                ),
+                "ok",
+            )
         finally:
             cleanup(app, self.var_dir)
 

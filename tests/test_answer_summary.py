@@ -7,6 +7,7 @@ from support import make_application  # noqa: F401  (adds src/ to sys.path)
 from medagent.answer_summary import (
     build_summary_block,
     build_summary_candidates,
+    summary_covers_aspects,
     validate_summary_ids,
 )
 
@@ -66,6 +67,20 @@ class AnswerSummaryTests(unittest.TestCase):
         self.assertEqual(block["meta"]["source_block_kind"], "label_fact")
         self.assertIn("已校验", block["title"])
         self.assertEqual(self.answer()["blocks"][0]["text"], before)
+
+    def test_multi_aspect_coverage_requires_every_requested_section(self):
+        self.assertFalse(
+            summary_covers_aspects(
+                [{"section": "dosage"}], ["indication", "dosage"]
+            )
+        )
+        self.assertTrue(
+            summary_covers_aspects(
+                [{"section": "indication"}, {"section": "dosage"}],
+                ["indication", "dosage"],
+            )
+        )
+        self.assertTrue(summary_covers_aspects([{"section": "dosage"}], ["dosage"]))
 
 
 if __name__ == "__main__":

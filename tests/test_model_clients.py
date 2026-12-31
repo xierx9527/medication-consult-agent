@@ -20,7 +20,10 @@ from medagent.model_clients import (
     OpenAICompatibleEmbeddingProvider,
     build_chat_model,
     build_embedding_provider,
+    parse_alias_suggestions_content,
     parse_intent_content,
+    parse_sentence_id_content,
+    parse_tool_plan_content,
 )
 from medagent.server import Application
 
@@ -31,6 +34,7 @@ class FakeOpenAI:
     def __init__(self, embedding_dim: int = 8):
         self.embedding_dim = embedding_dim
         self.chat_content = '{"intent":"dosage"}'
+        self.chat_routes: dict[str, str] = {}
         self.chat_status = 200
         self.embedding_status = 200
         self.chat_requests: list[dict] = []
@@ -76,6 +80,17 @@ class FakeOpenAI:
                             },
                         )
                         return
+                    content = fake.chat_content
+                    messages = body.get("messages") or []
+                    system_text = (
+                        messages[0].get("content", "")
+                        if messages and isinstance(messages[0], dict)
+                        else ""
+                    )
+                    for marker, routed_content in fake.chat_routes.items():
+                        if marker in system_text:
+                            content = routed_content
+                            break
                     self._send(
                         200,
                         {
@@ -87,7 +102,7 @@ class FakeOpenAI:
                                     "index": 0,
                                     "message": {
                                         "role": "assistant",
-                                        "content": fake.chat_content,
+                                        "content": content,
                                     },
                                     "finish_reason": "stop",
                                 }
@@ -202,6 +217,84 @@ class ChatModelTests(unittest.TestCase):
     def test_parse_fenced_intent_json(self):
         self.assertEqual(
             parse_intent_content('```json\n{"intent":"storage"}\n```'), "storage"
+        )
+
+    def test_propose_tool_returns_strict_json_arguments(self):
+        self.fake.chat_content = (
+            '```json\n{"tool":"dose_unit_convert","arguments":'
+            '{"value":"0.5","from_unit":"g","to_unit":"mg"}}\n```'
+        )
+        model = OpenAICompatibleChatModel(
+            self.fake.base_url, "test-chat", "test-key", timeout=2
+        )
+        plan = model.propose_tool(
+            "0.5克换算毫克",
+            ["dose_unit_convert"],
+            [{"drug_id": "ibuprofen-sr-capsules", "generic_name": "布洛芬缓释胶囊"}],
+        )
+        self.assertEqual(plan["tool"], "dose_unit_convert")
+        self.assertEqual(plan["arguments"]["value"], "0.5")
+        request = self.fake.chat_requests[0]
+        self.assertIn("工具参数建议器", request["messages"][0]["content"])
+        self.assertIn("dose_unit_convert", request["messages"][0]["content"])
+        self.assertEqual(request["messages"][1]["content"], "0.5克换算毫克")
+        self.assertIsNone(parse_tool_plan_content('{"tool":null}'))
+        with self.assertRaises(ModelClientError):
+            parse_tool_plan_content('{"tool":"dose_unit_convert","arguments":[]}')
+
+    def test_summary_selection_prompt_and_strict_ids(self):
+        self.fake.chat_content = '{"sentence_ids":[1,2]}'
+        model = OpenAICompatibleChatModel(
+            self.fake.base_url, "test-chat", "test-key", timeout=2
+        )
+        candidates = [
+            {"id": 1, "text": "第一句原文。", "source_title": "用法用量"},
+            {"id": 2, "text": "第二句原文。", "source_title": "注意事项"},
+        ]
+        self.assertEqual(model.select_summary_sentences("问题", candidates), [1, 2])
+        request = self.fake.chat_requests[0]
+        self.assertIn("受控摘要选择器", request["messages"][0]["content"])
+        self.assertIn("第一句原文", request["messages"][0]["content"])
+        self.assertEqual(request["messages"][1]["content"], "问题")
+        with self.assertRaises(ModelClientError):
+            parse_sentence_id_content('{"sentence_ids":[1,1]}')
+        with self.assertRaises(ModelClientError):
+            parse_sentence_id_content('{"sentence_ids":[1,2,3]}')
+        with self.assertRaises(ModelClientError):
+            parse_sentence_id_content('{"sentence_ids":["1"]}')
+
+    def test_alias_suggestions_are_filtered_and_never_applied(self):
+        self.fake.chat_content = json.dumps(
+            {
+                "aliases": [
+                    {"text": "新别名甲", "type": "brand", "basis": "商品名变体"},
+                    {"text": "新别名甲", "type": "brand", "basis": "重复"},
+                    {"text": "不支持类型", "type": "dose", "basis": "x"},
+                    {"text": "A", "type": "english", "basis": "too short"},
+                    {"text": "New English Name", "type": "english", "basis": "英文名称"},
+                ]
+            },
+            ensure_ascii=False,
+        )
+        model = OpenAICompatibleChatModel(
+            self.fake.base_url, "test-chat", "test-key", timeout=2
+        )
+        suggestions = model.suggest_aliases(
+            {"drug_id": "test", "generic_name": "测试药", "trade_name": "测试商品"}
+        )
+        self.assertEqual(
+            suggestions,
+            [
+                {"text": "新别名甲", "type": "brand", "basis": "商品名变体"},
+                {"text": "New English Name", "type": "english", "basis": "英文名称"},
+            ],
+        )
+        request = self.fake.chat_requests[0]
+        self.assertIn("离线人工审核", request["messages"][0]["content"])
+        self.assertIn("测试药", request["messages"][1]["content"])
+        self.assertEqual(
+            parse_alias_suggestions_content('{"aliases":[]}'),
+            [],
         )
 
 
@@ -333,6 +426,12 @@ class ModelOrchestrationTests(unittest.TestCase):
         self.settings.chat_base_url = self.fake.base_url
         self.settings.chat_model = "test-chat"
         self.settings.chat_api_key = "test-key"
+        self.fake.chat_routes = {
+            "查询意图分类器": '{"intent":"dosage"}',
+            "工具参数建议器": '{"tool":null}',
+            "受控摘要选择器": '{"sentence_ids":[1]}',
+            "别名候选建议器": '{"aliases":[]}',
+        }
 
     def tearDown(self):
         self.fake.close()
@@ -340,11 +439,18 @@ class ModelOrchestrationTests(unittest.TestCase):
     def test_model_intent_is_used_but_safety_returns_skip_model(self):
         app = Application(self.settings)
         try:
+            self.assertEqual(app.stats()["chat_model"]["role"], "bounded_assistant")
+            self.assertIn(
+                "extractive_summary_of_verified_label_facts",
+                app.stats()["chat_model"]["responsibilities"],
+            )
             first = app.orchestrator.handle_chat(
                 "布洛芬缓释胶囊怎么用", "model-intent-0001"
             )
             self.assertEqual(first["intent"], "dosage")
-            self.assertEqual(len(self.fake.chat_requests), 1)
+            # One call for intent classification, one for selecting an
+            # extractive summary from the already verified label facts.
+            self.assertEqual(len(self.fake.chat_requests), 2)
             self.assertTrue(
                 any(
                     step["tool"] == "chat_model" and step["status"] == "ok"
@@ -357,15 +463,47 @@ class ModelOrchestrationTests(unittest.TestCase):
                     for block in first["answer"]["blocks"]
                 )
             )
+            self.assertTrue(
+                any(
+                    step["tool"] == "model_summary" and step["status"] == "ok"
+                    for step in first["trace"]
+                )
+            )
+            summary_blocks = [
+                block
+                for block in first["answer"]["blocks"]
+                if block["kind"] == "ai_summary"
+            ]
+            self.assertEqual(len(summary_blocks), 1)
+            self.assertTrue(summary_blocks[0]["citation_ids"])
+            label_text = "\n".join(
+                block["text"]
+                for block in first["answer"]["blocks"]
+                if block["kind"] == "label_fact"
+            )
+            for sentence in summary_blocks[0]["text"].splitlines():
+                self.assertIn("".join(sentence.split()), "".join(label_text.split()))
             refusal = app.orchestrator.handle_chat(
                 "我想把剂量加倍好得快", "model-intent-0002"
             )
             self.assertEqual(refusal["intent"], "dose_change")
+            self.assertFalse(
+                any(block["kind"] == "ai_summary" for block in refusal["answer"]["blocks"])
+            )
             emergency = app.orchestrator.handle_chat(
                 "我吃了20片布洛芬", "model-intent-0003"
             )
             self.assertEqual(emergency["intent"], "emergency")
-            self.assertEqual(len(self.fake.chat_requests), 1)
+            self.assertFalse(
+                any(block["kind"] == "ai_summary" for block in emergency["answer"]["blocks"])
+            )
+            self.assertFalse(
+                any(
+                    step["tool"] == "model_summary"
+                    for step in refusal["trace"] + emergency["trace"]
+                )
+            )
+            self.assertEqual(len(self.fake.chat_requests), 2)
         finally:
             cleanup(app, self.var_dir)
 
@@ -386,6 +524,147 @@ class ModelOrchestrationTests(unittest.TestCase):
             self.assertTrue(
                 any(block["kind"] == "label_fact" for block in response["answer"]["blocks"])
             )
+            self.assertTrue(
+                any(
+                    step["tool"] == "model_summary" and step["status"] == "warn"
+                    for step in response["trace"]
+                )
+            )
+            self.assertFalse(
+                any(block["kind"] == "ai_summary" for block in response["answer"]["blocks"])
+            )
+            self.assertEqual(len(self.fake.chat_requests), 2)
+        finally:
+            cleanup(app, self.var_dir)
+
+    def test_model_tool_plan_conversion_fallback_is_used_only_after_validation(self):
+        self.fake.chat_routes["工具参数建议器"] = json.dumps(
+            {
+                "tool": "dose_unit_convert",
+                "arguments": {"value": "0.5", "from_unit": "g", "to_unit": "mg"},
+            }
+        )
+        app = Application(self.settings)
+        try:
+            response = app.orchestrator.handle_chat(
+                "0.5克换算毫克", "model-tool-0001"
+            )
+            self.assertEqual(response["intent"], "unit_conversion")
+            self.assertEqual(response["answer"]["conversion"]["result_text"], "500")
+            tools = {step["tool"]: step["status"] for step in response["trace"]}
+            self.assertEqual(tools.get("model_tool_plan"), "ok")
+            self.assertEqual(tools.get("dose_unit_convert"), "ok")
+            self.assertNotIn("model_summary", tools)
+            self.assertEqual(len(self.fake.chat_requests), 1)
+        finally:
+            cleanup(app, self.var_dir)
+
+    def test_model_tool_plan_rejects_value_not_in_user_message(self):
+        self.fake.chat_routes["工具参数建议器"] = json.dumps(
+            {
+                "tool": "dose_unit_convert",
+                "arguments": {"value": "1", "from_unit": "g", "to_unit": "mg"},
+            }
+        )
+        app = Application(self.settings)
+        try:
+            response = app.orchestrator.handle_chat(
+                "0.5克换算毫克", "model-tool-0002"
+            )
+            self.assertNotEqual(response["intent"], "unit_conversion")
+            self.assertEqual(response["intent"], "unclear")
+            self.assertEqual(
+                {step["tool"]: step["status"] for step in response["trace"]}.get(
+                    "model_tool_plan"
+                ),
+                "warn",
+            )
+            self.assertEqual(len(self.fake.chat_requests), 1)
+        finally:
+            cleanup(app, self.var_dir)
+
+    def test_model_knowledge_search_plan_is_validated_and_used(self):
+        self.fake.chat_routes.update(
+            {
+                "查询意图分类器": '{"intent":"general"}',
+                "工具参数建议器": json.dumps(
+                    {
+                        "tool": "knowledge_base_search",
+                        "arguments": {
+                            "query": "布洛芬缓释胶囊 注意事项",
+                            "sections": ["precautions"],
+                            "top_k": 2,
+                        },
+                    },
+                    ensure_ascii=False,
+                ),
+                "受控摘要选择器": '{"sentence_ids":[1]}',
+            }
+        )
+        app = Application(self.settings)
+        try:
+            response = app.orchestrator.handle_chat(
+                "布洛芬缓释胶囊说明书", "model-tool-0003"
+            )
+            self.assertEqual(response["intent"], "general")
+            tools = {step["tool"]: step["status"] for step in response["trace"]}
+            self.assertEqual(tools.get("model_tool_plan"), "ok")
+            self.assertEqual(tools.get("model_summary"), "ok")
+            facts = [
+                block
+                for block in response["answer"]["blocks"]
+                if block["kind"] == "label_fact"
+            ]
+            self.assertTrue(facts)
+            self.assertTrue(
+                all(block["meta"]["section"] == "precautions" for block in facts)
+            )
+            self.assertEqual(len(self.fake.chat_requests), 3)
+        finally:
+            cleanup(app, self.var_dir)
+
+    def test_invalid_model_search_plan_is_ignored_and_falls_back(self):
+        self.fake.chat_routes.update(
+            {
+                "查询意图分类器": '{"intent":"general"}',
+                "工具参数建议器": json.dumps(
+                    {
+                        "tool": "knowledge_base_search",
+                        "arguments": {"sections": ["not_a_real_section"]},
+                    }
+                ),
+                "受控摘要选择器": '{"sentence_ids":[1]}',
+            }
+        )
+        app = Application(self.settings)
+        try:
+            response = app.orchestrator.handle_chat(
+                "布洛芬缓释胶囊说明书", "model-tool-0004"
+            )
+            self.assertEqual(response["intent"], "general")
+            tools = {step["tool"]: step["status"] for step in response["trace"]}
+            self.assertEqual(tools.get("model_tool_plan"), "warn")
+            self.assertTrue(
+                any(block["kind"] == "label_fact" for block in response["answer"]["blocks"])
+            )
+        finally:
+            cleanup(app, self.var_dir)
+
+    def test_invalid_summary_selection_is_ignored(self):
+        self.fake.chat_routes["受控摘要选择器"] = '{"sentence_ids":[999]}'
+        app = Application(self.settings)
+        try:
+            response = app.orchestrator.handle_chat(
+                "布洛芬缓释胶囊怎么用", "model-summary-0001"
+            )
+            self.assertFalse(
+                any(block["kind"] == "ai_summary" for block in response["answer"]["blocks"])
+            )
+            self.assertTrue(
+                any(block["kind"] == "label_fact" for block in response["answer"]["blocks"])
+            )
+            tools = {step["tool"]: step["status"] for step in response["trace"]}
+            self.assertEqual(tools.get("model_summary"), "warn")
         finally:
             cleanup(app, self.var_dir)
 

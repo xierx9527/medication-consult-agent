@@ -70,7 +70,16 @@ class Application:
                         else "rule-based"
                     ),
                     "model": getattr(self.chat_model, "model", "") if self.chat_model is not None else "",
-                    "role": "intent_only" if self.chat_model is not None else "deterministic_rules",
+                    "role": "bounded_assistant" if self.chat_model is not None else "deterministic_rules",
+                    "responsibilities": (
+                        [
+                            "intent_classification",
+                            "tool_argument_proposal_with_local_validation",
+                            "extractive_summary_of_verified_label_facts",
+                        ]
+                        if self.chat_model is not None
+                        else ["deterministic_rules"]
+                    ),
                 },
                 "high_risk_rule_tags": ["antibiotic", "psychotropic", "cardiovascular"],
                 "demo_queries": [

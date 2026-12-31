@@ -138,6 +138,13 @@ class DrugMatcher:
         normalized = normalize_for_match(text)
         if len(normalized) < 2:
             return
+        for existing in self._alias_groups.get(normalized, []):
+            if (
+                existing["drug_id"] == drug_id
+                and existing["type"] == alias_type
+                and existing["text"] == text.strip()
+            ):
+                return
         record = {
             "text": text.strip(),
             "type": alias_type,
@@ -160,7 +167,26 @@ class DrugMatcher:
                 else:
                     alias_type = alias.get("type", "ingredient")
                     text = alias.get("text", "")
-                priority = 3 if alias_type in ("generic", "trade", "brand") else 2
+                priority = 3 if alias_type in ("generic", "trade", "brand", "english") else 2
+                self._add_alias(text, alias_type, priority, drug_id)
+
+        # The curated catalog is the reviewed alias registry. It can add
+        # official English names and trade aliases without regenerating labels.
+        for raw in self.catalog.get("drugs", []) or []:
+            if not isinstance(raw, dict):
+                continue
+            drug_id = raw.get("drug_id", "")
+            if drug_id not in self.labels:
+                continue
+            for alias in raw.get("aliases", []) or []:
+                if isinstance(alias, str):
+                    alias_type, text = "ingredient", alias
+                elif isinstance(alias, dict):
+                    alias_type = alias.get("type", "ingredient")
+                    text = alias.get("text", "")
+                else:
+                    continue
+                priority = 3 if alias_type in ("generic", "trade", "brand", "english") else 2
                 self._add_alias(text, alias_type, priority, drug_id)
 
         for raw in self.catalog.get("unsupported_terms", []) or []:

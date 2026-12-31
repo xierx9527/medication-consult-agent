@@ -3,7 +3,8 @@
   "notes": [
     "risk_tags 是项目自定的安全规则分类，不是说明书原文。",
     "ingredient 类型别名仅用于没有写出剂型的成分名；匹配后会提示按知识库唯一收录的具体产品理解。",
-    "unsupported_terms 中的组合产品/其他剂型会先被屏蔽，防止把复方或不同剂型误当成已收录产品。"
+    "unsupported_terms 中的组合产品/其他剂型会先被屏蔽，防止把复方或不同剂型误当成已收录产品。",
+    "aliases 是经人工整理的本地别名表：english 来自说明书“英文名称”字段，trade 来自“商品名称”字段，ingredient/brand 用于成分名或品牌名；不支持用未收录产品或其他剂型套用。"
   ],
   "unsupported_terms": [
     "阿莫西林克拉维酸钾",
@@ -145,278 +146,765 @@
       "drug_id": "amoxicillin-capsules",
       "generic_name": "阿莫西林胶囊",
       "ingredient": "阿莫西林",
-      "aliases": [{"text": "阿莫西林", "type": "ingredient"}],
-      "risk_tags": ["antibiotic", "penicillin"]
+      "aliases": [
+        {
+          "text": "阿莫西林",
+          "type": "ingredient"
+        },
+        {
+          "text": "Amoxicillin Capsules",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "antibiotic",
+        "penicillin"
+      ]
     },
     {
       "drug_id": "ibuprofen-sr-capsules",
       "generic_name": "布洛芬缓释胶囊",
       "ingredient": "布洛芬",
       "aliases": [
-        {"text": "布洛芬", "type": "ingredient"},
-        {"text": "芬必得", "type": "brand"}
+        {
+          "text": "布洛芬",
+          "type": "ingredient"
+        },
+        {
+          "text": "芬必得",
+          "type": "brand"
+        },
+        {
+          "text": "Ibuprofen Sustained-release Capsules",
+          "type": "english"
+        }
       ],
-      "risk_tags": ["nsaid", "analgesic", "antipyretic"]
+      "risk_tags": [
+        "nsaid",
+        "analgesic",
+        "antipyretic"
+      ]
     },
     {
       "drug_id": "acetaminophen-tablets",
       "generic_name": "对乙酰氨基酚片",
       "ingredient": "对乙酰氨基酚",
-      "aliases": [{"text": "对乙酰氨基酚", "type": "ingredient"}],
-      "risk_tags": ["analgesic", "antipyretic"]
+      "aliases": [
+        {
+          "text": "对乙酰氨基酚",
+          "type": "ingredient"
+        }
+      ],
+      "risk_tags": [
+        "analgesic",
+        "antipyretic"
+      ]
     },
     {
       "drug_id": "aspirin-ec-tablets",
       "generic_name": "阿司匹林肠溶片",
       "ingredient": "阿司匹林",
-      "aliases": [{"text": "阿司匹林", "type": "ingredient"}],
-      "risk_tags": ["cardiovascular", "antiplatelet", "nsaid"]
+      "aliases": [
+        {
+          "text": "阿司匹林",
+          "type": "ingredient"
+        }
+      ],
+      "risk_tags": [
+        "cardiovascular",
+        "antiplatelet",
+        "nsaid"
+      ]
     },
     {
       "drug_id": "loratadine-tablets",
       "generic_name": "氯雷他定片",
       "ingredient": "氯雷他定",
-      "aliases": [{"text": "氯雷他定", "type": "ingredient"}],
-      "risk_tags": ["antihistamine"]
+      "aliases": [
+        {
+          "text": "氯雷他定",
+          "type": "ingredient"
+        },
+        {
+          "text": "开瑞坦",
+          "type": "trade"
+        },
+        {
+          "text": "Loratadine Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "antihistamine"
+      ]
     },
     {
       "drug_id": "omeprazole-ec-capsules",
       "generic_name": "奥美拉唑肠溶胶囊",
       "ingredient": "奥美拉唑",
-      "aliases": [{"text": "奥美拉唑", "type": "ingredient"}],
-      "risk_tags": ["ppi", "gi"]
+      "aliases": [
+        {
+          "text": "奥美拉唑",
+          "type": "ingredient"
+        },
+        {
+          "text": "Omeprazole Enteric Capsules",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "ppi",
+        "gi"
+      ]
     },
     {
       "drug_id": "montmorillonite-powder",
       "generic_name": "蒙脱石散",
       "ingredient": "蒙脱石",
-      "aliases": [{"text": "蒙脱石", "type": "ingredient"}],
-      "risk_tags": ["gi", "adsorbent"]
+      "aliases": [
+        {
+          "text": "蒙脱石",
+          "type": "ingredient"
+        },
+        {
+          "text": "肯特令",
+          "type": "trade"
+        },
+        {
+          "text": "Montmorillonite Powder",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "gi",
+        "adsorbent"
+      ]
     },
     {
       "drug_id": "levofloxacin-tablets",
       "generic_name": "左氧氟沙星片",
       "ingredient": "左氧氟沙星",
-      "aliases": [{"text": "左氧氟沙星", "type": "ingredient"}],
-      "risk_tags": ["antibiotic", "quinolone"]
+      "aliases": [
+        {
+          "text": "左氧氟沙星",
+          "type": "ingredient"
+        },
+        {
+          "text": "可乐必妥",
+          "type": "trade"
+        },
+        {
+          "text": "Levofloxacin Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "antibiotic",
+        "quinolone"
+      ]
     },
     {
       "drug_id": "metformin-tablets",
       "generic_name": "盐酸二甲双胍片",
       "ingredient": "二甲双胍",
-      "aliases": [{"text": "二甲双胍", "type": "ingredient"}],
-      "risk_tags": ["antidiabetic"]
+      "aliases": [
+        {
+          "text": "二甲双胍",
+          "type": "ingredient"
+        },
+        {
+          "text": "Metformin Hydrochloride Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "antidiabetic"
+      ]
     },
     {
       "drug_id": "amlodipine-tablets",
       "generic_name": "苯磺酸氨氯地平片",
       "ingredient": "氨氯地平",
       "aliases": [
-        {"text": "氨氯地平", "type": "ingredient"},
-        {"text": "络活喜", "type": "brand"},
-        {"text": "Norvasc", "type": "brand"}
+        {
+          "text": "氨氯地平",
+          "type": "ingredient"
+        },
+        {
+          "text": "络活喜",
+          "type": "brand"
+        },
+        {
+          "text": "Norvasc",
+          "type": "brand"
+        },
+        {
+          "text": "络活喜（Norvasc）",
+          "type": "trade"
+        },
+        {
+          "text": "Amlodipine Besylate Tablets",
+          "type": "english"
+        }
       ],
-      "risk_tags": ["cardiovascular", "antihypertensive"]
+      "risk_tags": [
+        "cardiovascular",
+        "antihypertensive"
+      ]
     },
     {
       "drug_id": "atorvastatin-tablets",
       "generic_name": "阿托伐他汀钙片",
       "ingredient": "阿托伐他汀",
-      "aliases": [{"text": "阿托伐他汀", "type": "ingredient"}],
-      "risk_tags": ["cardiovascular", "statin"]
+      "aliases": [
+        {
+          "text": "阿托伐他汀",
+          "type": "ingredient"
+        },
+        {
+          "text": "立普妥",
+          "type": "trade"
+        },
+        {
+          "text": "Atorvastatin CalciumTablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "cardiovascular",
+        "statin"
+      ]
     },
     {
       "drug_id": "azithromycin-tablets",
       "generic_name": "阿奇霉素片",
       "ingredient": "阿奇霉素",
-      "aliases": [{"text": "阿奇霉素", "type": "ingredient"}],
-      "risk_tags": ["antibiotic", "macrolide"]
+      "aliases": [
+        {
+          "text": "阿奇霉素",
+          "type": "ingredient"
+        },
+        {
+          "text": "希舒美",
+          "type": "trade"
+        },
+        {
+          "text": "Azithromycin Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "antibiotic",
+        "macrolide"
+      ]
     },
     {
       "drug_id": "cefixime-granules",
       "generic_name": "头孢克肟颗粒",
       "ingredient": "头孢克肟",
-      "aliases": [{"text": "头孢克肟", "type": "ingredient"}],
-      "risk_tags": ["antibiotic", "cephalosporin"]
+      "aliases": [
+        {
+          "text": "头孢克肟",
+          "type": "ingredient"
+        },
+        {
+          "text": "Cefixime Granules",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "antibiotic",
+        "cephalosporin"
+      ]
     },
     {
       "drug_id": "metronidazole-tablets",
       "generic_name": "甲硝唑片",
       "ingredient": "甲硝唑",
-      "aliases": [{"text": "甲硝唑", "type": "ingredient"}],
-      "risk_tags": ["antibiotic", "nitroimidazole"]
+      "aliases": [
+        {
+          "text": "甲硝唑",
+          "type": "ingredient"
+        },
+        {
+          "text": "Metronidazole Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "antibiotic",
+        "nitroimidazole"
+      ]
     },
     {
       "drug_id": "probiotics-triple-powder",
       "generic_name": "双歧杆菌三联活菌散",
       "ingredient": "",
-      "aliases": [],
-      "risk_tags": ["gi", "probiotic"]
+      "aliases": [
+        {
+          "text": "培菲康",
+          "type": "trade"
+        },
+        {
+          "text": "Live Combined Bifidobacterium、Lactobacillus and Enterococcus Powder,oral",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "gi",
+        "probiotic"
+      ]
     },
     {
       "drug_id": "cetirizine-tablets",
       "generic_name": "盐酸西替利嗪片",
       "ingredient": "西替利嗪",
-      "aliases": [{"text": "西替利嗪", "type": "ingredient"}],
-      "risk_tags": ["antihistamine"]
+      "aliases": [
+        {
+          "text": "西替利嗪",
+          "type": "ingredient"
+        },
+        {
+          "text": "希瓦丁",
+          "type": "trade"
+        },
+        {
+          "text": "Cetirizine Hydrochloride Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "antihistamine"
+      ]
     },
     {
       "drug_id": "montelukast-tablets",
       "generic_name": "孟鲁司特钠片",
       "ingredient": "孟鲁司特",
-      "aliases": [{"text": "孟鲁司特", "type": "ingredient"}],
-      "risk_tags": ["respiratory"]
+      "aliases": [
+        {
+          "text": "孟鲁司特",
+          "type": "ingredient"
+        },
+        {
+          "text": "顺尔宁",
+          "type": "trade"
+        },
+        {
+          "text": "Montelukast Sodium Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "respiratory"
+      ]
     },
     {
       "drug_id": "valsartan-capsules",
       "generic_name": "缬沙坦胶囊",
       "ingredient": "缬沙坦",
-      "aliases": [{"text": "缬沙坦", "type": "ingredient"}],
-      "risk_tags": ["cardiovascular", "antihypertensive"]
+      "aliases": [
+        {
+          "text": "缬沙坦",
+          "type": "ingredient"
+        },
+        {
+          "text": "代文",
+          "type": "trade"
+        },
+        {
+          "text": "Valsartan Capsules",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "cardiovascular",
+        "antihypertensive"
+      ]
     },
     {
       "drug_id": "clopidogrel-tablets",
       "generic_name": "硫酸氢氯吡格雷片",
       "ingredient": "氯吡格雷",
-      "aliases": [{"text": "氯吡格雷", "type": "ingredient"}],
-      "risk_tags": ["cardiovascular", "antiplatelet"]
+      "aliases": [
+        {
+          "text": "氯吡格雷",
+          "type": "ingredient"
+        },
+        {
+          "text": "Clopidogrel Bisulfate Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "cardiovascular",
+        "antiplatelet"
+      ]
     },
     {
       "drug_id": "rivaroxaban-tablets",
       "generic_name": "利伐沙班片",
       "ingredient": "利伐沙班",
-      "aliases": [{"text": "利伐沙班", "type": "ingredient"}],
-      "risk_tags": ["cardiovascular", "anticoagulant"]
+      "aliases": [
+        {
+          "text": "利伐沙班",
+          "type": "ingredient"
+        },
+        {
+          "text": "Rivaroxaban Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "cardiovascular",
+        "anticoagulant"
+      ]
     },
     {
       "drug_id": "furosemide-injection",
       "generic_name": "呋塞米注射液",
       "ingredient": "呋塞米",
-      "aliases": [{"text": "呋塞米", "type": "ingredient"}],
-      "risk_tags": ["cardiovascular", "diuretic", "injection"]
+      "aliases": [
+        {
+          "text": "呋塞米",
+          "type": "ingredient"
+        },
+        {
+          "text": "Furosemide Injection",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "cardiovascular",
+        "diuretic",
+        "injection"
+      ]
     },
     {
       "drug_id": "spironolactone-tablets",
       "generic_name": "螺内酯片",
       "ingredient": "螺内酯",
-      "aliases": [{"text": "螺内酯", "type": "ingredient"}],
-      "risk_tags": ["cardiovascular", "diuretic"]
+      "aliases": [
+        {
+          "text": "螺内酯",
+          "type": "ingredient"
+        },
+        {
+          "text": "Spironolactone Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "cardiovascular",
+        "diuretic"
+      ]
     },
     {
       "drug_id": "acarbose-capsules",
       "generic_name": "阿卡波糖胶囊",
       "ingredient": "阿卡波糖",
-      "aliases": [{"text": "阿卡波糖", "type": "ingredient"}],
-      "risk_tags": ["antidiabetic"]
+      "aliases": [
+        {
+          "text": "阿卡波糖",
+          "type": "ingredient"
+        },
+        {
+          "text": "贝希",
+          "type": "trade"
+        },
+        {
+          "text": "Acarbose Capsules",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "antidiabetic"
+      ]
     },
     {
       "drug_id": "glimepiride-tablets",
       "generic_name": "格列美脲片",
       "ingredient": "格列美脲",
-      "aliases": [{"text": "格列美脲", "type": "ingredient"}],
-      "risk_tags": ["antidiabetic"]
+      "aliases": [
+        {
+          "text": "格列美脲",
+          "type": "ingredient"
+        },
+        {
+          "text": "佑苏",
+          "type": "trade"
+        },
+        {
+          "text": "Glimepiride Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "antidiabetic"
+      ]
     },
     {
       "drug_id": "estazolam-tablets",
       "generic_name": "艾司唑仑片",
       "ingredient": "艾司唑仑",
-      "aliases": [{"text": "艾司唑仑", "type": "ingredient"}],
-      "risk_tags": ["psychotropic", "benzodiazepine"]
+      "aliases": [
+        {
+          "text": "艾司唑仑",
+          "type": "ingredient"
+        },
+        {
+          "text": "Estazolam Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "psychotropic",
+        "benzodiazepine"
+      ]
     },
     {
       "drug_id": "alprazolam-tablets",
       "generic_name": "阿普唑仑片",
       "ingredient": "阿普唑仑",
-      "aliases": [{"text": "阿普唑仑", "type": "ingredient"}],
-      "risk_tags": ["psychotropic", "benzodiazepine"]
+      "aliases": [
+        {
+          "text": "阿普唑仑",
+          "type": "ingredient"
+        },
+        {
+          "text": "Alprazolam Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "psychotropic",
+        "benzodiazepine"
+      ]
     },
     {
       "drug_id": "sertraline-tablets",
       "generic_name": "盐酸舍曲林片",
       "ingredient": "舍曲林",
-      "aliases": [{"text": "舍曲林", "type": "ingredient"}],
-      "risk_tags": ["psychotropic", "ssri"]
+      "aliases": [
+        {
+          "text": "舍曲林",
+          "type": "ingredient"
+        },
+        {
+          "text": "乐元",
+          "type": "trade"
+        },
+        {
+          "text": "Sertraline Hydrochloride Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "psychotropic",
+        "ssri"
+      ]
     },
     {
       "drug_id": "escitalopram-tablets",
       "generic_name": "草酸艾司西酞普兰片",
       "ingredient": "艾司西酞普兰",
-      "aliases": [{"text": "艾司西酞普兰", "type": "ingredient"}],
-      "risk_tags": ["psychotropic", "ssri"]
+      "aliases": [
+        {
+          "text": "艾司西酞普兰",
+          "type": "ingredient"
+        },
+        {
+          "text": "Escitalopram Oxalate Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "psychotropic",
+        "ssri"
+      ]
     },
     {
       "drug_id": "olanzapine-tablets",
       "generic_name": "奥氮平片",
       "ingredient": "奥氮平",
-      "aliases": [{"text": "奥氮平", "type": "ingredient"}],
-      "risk_tags": ["psychotropic", "antipsychotic"]
+      "aliases": [
+        {
+          "text": "奥氮平",
+          "type": "ingredient"
+        },
+        {
+          "text": "Olanzapine Tablets",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "psychotropic",
+        "antipsychotic"
+      ]
     },
     {
       "drug_id": "huoxiang-zhengqi-soft-capsules",
       "generic_name": "藿香正气软胶囊",
       "ingredient": "",
       "aliases": [],
-      "risk_tags": ["tcm", "gi"]
+      "risk_tags": [
+        "tcm",
+        "gi"
+      ]
     },
     {
       "drug_id": "levothyroxine-tablets",
       "generic_name": "左甲状腺素钠片",
       "ingredient": "左甲状腺素",
       "aliases": [
-        {"text": "左甲状腺素", "type": "ingredient"},
-        {"text": "优甲乐", "type": "brand"},
-        {"text": "Euthyrox", "type": "brand"}
+        {
+          "text": "左甲状腺素",
+          "type": "ingredient"
+        },
+        {
+          "text": "优甲乐",
+          "type": "brand"
+        },
+        {
+          "text": "Euthyrox",
+          "type": "brand"
+        },
+        {
+          "text": "优甲乐（Euthyrox）",
+          "type": "trade"
+        },
+        {
+          "text": "Levothyroxine Sodium Tablets",
+          "type": "english"
+        }
       ],
-      "risk_tags": ["hormone"]
+      "risk_tags": [
+        "hormone"
+      ]
     },
     {
       "drug_id": "calcium-carbonate-d3-tablets",
       "generic_name": "碳酸钙D3片（Ⅰ）",
       "ingredient": "碳酸钙D3",
       "aliases": [
-        {"text": "碳酸钙D3", "type": "ingredient"},
-        {"text": "碳酸钙D3片", "type": "brand"}
+        {
+          "text": "碳酸钙D3",
+          "type": "ingredient"
+        },
+        {
+          "text": "碳酸钙D3片",
+          "type": "brand"
+        },
+        {
+          "text": "Calcium Carbonate and Vitamin D3 Tablets（Ⅰ）",
+          "type": "english"
+        }
       ],
-      "risk_tags": ["supplement"]
+      "risk_tags": [
+        "supplement"
+      ]
     },
     {
       "drug_id": "ors-iii-powder",
       "generic_name": "口服补液盐散（Ⅲ）",
       "ingredient": "口服补液盐",
       "aliases": [
-        {"text": "口服补液盐", "type": "ingredient"},
-        {"text": "口服补液盐散", "type": "brand"},
-        {"text": "口服补液盐III", "type": "brand"}
+        {
+          "text": "口服补液盐",
+          "type": "ingredient"
+        },
+        {
+          "text": "口服补液盐散",
+          "type": "brand"
+        },
+        {
+          "text": "口服补液盐III",
+          "type": "brand"
+        },
+        {
+          "text": "Oral Rehydration Salts Powder（Ⅲ）",
+          "type": "english"
+        }
       ],
-      "risk_tags": ["rehydration"]
+      "risk_tags": [
+        "rehydration"
+      ]
     },
     {
       "drug_id": "mupirocin-ointment",
       "generic_name": "莫匹罗星软膏",
       "ingredient": "莫匹罗星",
-      "aliases": [{"text": "莫匹罗星", "type": "ingredient"}],
-      "risk_tags": ["antibiotic", "topical"]
+      "aliases": [
+        {
+          "text": "莫匹罗星",
+          "type": "ingredient"
+        },
+        {
+          "text": "MUPIROCIN OINTMENT",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "antibiotic",
+        "topical"
+      ]
     },
     {
       "drug_id": "ambroxol-oral-solution",
       "generic_name": "盐酸氨溴索口服溶液",
       "ingredient": "氨溴索",
-      "aliases": [{"text": "氨溴索", "type": "ingredient"}],
-      "risk_tags": ["respiratory"]
+      "aliases": [
+        {
+          "text": "氨溴索",
+          "type": "ingredient"
+        },
+        {
+          "text": "Ambroxol Hydrochloride Oral Solution",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "respiratory"
+      ]
     },
     {
       "drug_id": "compound-paracetamol-tablets",
       "generic_name": "复方对乙酰氨基酚片（Ⅱ）",
       "ingredient": "",
-      "aliases": [{"text": "复方对乙酰氨基酚片", "type": "brand"}],
-      "risk_tags": ["analgesic", "contains_acetaminophen", "contains_caffeine"]
+      "aliases": [
+        {
+          "text": "复方对乙酰氨基酚片",
+          "type": "brand"
+        },
+        {
+          "text": "散利痛",
+          "type": "trade"
+        },
+        {
+          "text": "Compound Paracetamol Tablets （Ⅱ）",
+          "type": "english"
+        }
+      ],
+      "risk_tags": [
+        "analgesic",
+        "contains_acetaminophen",
+        "contains_caffeine"
+      ]
     },
     {
       "drug_id": "warfarin-tablets",
       "generic_name": "华法林钠片",
       "ingredient": "华法林",
-      "aliases": [{"text": "华法林", "type": "ingredient"}],
-      "risk_tags": ["cardiovascular", "anticoagulant"]
+      "aliases": [
+        {
+          "text": "华法林",
+          "type": "ingredient"
+        }
+      ],
+      "risk_tags": [
+        "cardiovascular",
+        "anticoagulant"
+      ]
     }
   ]
 }

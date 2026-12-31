@@ -86,7 +86,7 @@ class Settings:
     chat_model: str = ""
     chat_api_key: str = field(default="", repr=False)
     chat_timeout: float = 10.0
-    chat_max_tokens: int = 40
+    chat_max_tokens: int = 1024
     embed_base_url: str = ""
     embed_model: str = ""
     embed_api_key: str = field(default="", repr=False)
@@ -138,7 +138,7 @@ class Settings:
             ).strip(),
             chat_api_key=chat_api_key,
             chat_timeout=_env_float("MEDAGENT_CHAT_TIMEOUT", 10.0),
-            chat_max_tokens=_env_int("MEDAGENT_CHAT_MAX_TOKENS", 40),
+            chat_max_tokens=_env_int("MEDAGENT_CHAT_MAX_TOKENS", 1024),
             embed_base_url=(
                 os.environ.get("MEDAGENT_EMBED_BASE_URL")
                 or os.environ.get("OPENAI_BASE_URL")

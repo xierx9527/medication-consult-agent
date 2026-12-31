@@ -9,6 +9,11 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Any
 
+from .answer_summary import (
+    build_summary_block,
+    build_summary_candidates,
+    validate_summary_ids,
+)
 from .answers import AnswerBuilder
 from .config import Settings
 from .entities import DrugMatcher, RecognitionResult
@@ -31,9 +36,24 @@ from .label_extract import label_holder
 from .model_clients import INTENT_LABELS, ChatModel
 from .reminders import ReminderError, ReminderStore
 from .textutil import keyword_excerpt
+from .tool_policy import (
+    execute_dose_conversion,
+    looks_like_conversion_request,
+    validate_tool_plan,
+)
 from .units import detect_conversion_request
 
 logger = logging.getLogger(__name__)
+
+MODEL_SUMMARY_INTENTS = {
+    "indication",
+    "dosage",
+    "contraindication",
+    "precautions",
+    "storage",
+    "population",
+    "general",
+}
 
 SESSION_ID_RE = re.compile(r"^[A-Za-z0-9_-]{8,80}$")
 EMERGENCY_SIGNS_TEXT = (
@@ -245,7 +265,9 @@ class Orchestrator:
         if emergency:
             answer = self._emergency_answer()
             self.sessions.touch(session_id)
-            return self._finalize(session_id, "emergency", RecognitionResult(), answer, trace)
+            return self._finalize(
+                session_id, "emergency", RecognitionResult(), answer, trace, message=message
+            )
 
         dose_change = is_dose_change_request(message)
         wants_reminder = bool(REMINDER_INTENT_RE.search(message))
@@ -277,9 +299,24 @@ class Orchestrator:
                 }
             )
             self._update_session(session_id, recognition)
-            return self._finalize(session_id, "dose_change", recognition, answer, trace)
+            return self._finalize(
+                session_id, "dose_change", recognition, answer, trace, message=message
+            )
 
         conversion = detect_conversion_request(message)
+        if (
+            conversion is None
+            and self.chat_model is not None
+            and looks_like_conversion_request(message)
+        ):
+            plan = self._try_model_tool_plan(
+                message,
+                ("dose_unit_convert",),
+                recognition,
+                trace,
+            )
+            if plan is not None:
+                conversion = execute_dose_conversion(plan)
         if conversion:
             answer = self._conversion_answer(conversion)
             trace.append(
@@ -293,14 +330,19 @@ class Orchestrator:
                 }
             )
             self._update_session(session_id, recognition)
-            return self._finalize(session_id, "unit_conversion", recognition, answer, trace)
+            return self._finalize(
+                session_id, "unit_conversion", recognition, answer, trace, message=message
+            )
 
         if not recognition.mentions and not recognition.unsupported and GREETING_RE.match(message):
             answer = self._greeting_answer()
             self.sessions.touch(session_id)
-            return self._finalize(session_id, "general", recognition, answer, trace)
+            return self._finalize(
+                session_id, "general", recognition, answer, trace, message=message
+            )
 
         intent = detect_intent(message, len(recognition.mentions))
+        model_intent_ok = False
         if intent == "general" and recognition.mentions and self.chat_model is not None:
             try:
                 model_intent = self.chat_model.classify_intent(message)
@@ -316,11 +358,12 @@ class Orchestrator:
             else:
                 if model_intent in INTENT_LABELS:
                     intent = model_intent
+                    model_intent_ok = True
                     trace.append(
                         {
                             "tool": "chat_model",
                             "status": "ok",
-                            "summary": f"对话模型仅用于意图识别：{intent}。",
+                            "summary": f"对话模型意图识别成功（白名单）：{intent}。",
                         }
                     )
                 else:
@@ -332,10 +375,21 @@ class Orchestrator:
                         }
                     )
 
+        general_search_plan = None
+        if model_intent_ok and intent == "general" and recognition.mentions:
+            general_search_plan = self._try_model_tool_plan(
+                message,
+                ("knowledge_base_search",),
+                recognition,
+                trace,
+            )
+
         if intent == "reminder":
             answer = self._reminder_answer(message, recognition, trace)
             self._update_session(session_id, recognition)
-            return self._finalize(session_id, "reminder", recognition, answer, trace)
+            return self._finalize(
+                session_id, "reminder", recognition, answer, trace, message=message
+            )
 
         if not recognition.mentions:
             if recognition.unsupported:
@@ -352,7 +406,14 @@ class Orchestrator:
                     "summary": "未识别到已收录药品；不进行无依据的药品推荐或说明书引用。",
                 }
             )
-            return self._finalize(session_id, intent if intent != "general" else "unclear", recognition, answer, trace)
+            return self._finalize(
+                session_id,
+                intent if intent != "general" else "unclear",
+                recognition,
+                answer,
+                trace,
+                message=message,
+            )
 
         if intent == "interaction" and len(recognition.mentions) < 2:
             answer = self._incomplete_interaction_answer(recognition)
@@ -388,10 +449,14 @@ class Orchestrator:
         elif intent == "indication":
             answer = self._indication_answer(message, recognition)
         else:
-            answer = self._general_answer(message, recognition)
+            answer = self._general_answer(
+                message, recognition, search_plan=general_search_plan
+            )
 
         self._update_session(session_id, recognition)
-        return self._finalize(session_id, intent, recognition, answer, trace)
+        return self._finalize(
+            session_id, intent, recognition, answer, trace, message=message
+        )
 
     # ------------------------------------------------------------------ tracing/session
     def _normalize_session_id(self, session_id: str | None) -> str:
@@ -424,6 +489,131 @@ class Orchestrator:
             return "检测到指代但当前会话没有可用的药品上下文。"
         return "未识别到已收录药品名称。"
 
+    def _try_model_tool_plan(
+        self,
+        message: str,
+        allowed_tools: tuple[str, ...],
+        recognition: RecognitionResult,
+        trace: list[dict],
+    ) -> dict | None:
+        if self.chat_model is None:
+            return None
+        try:
+            raw = self.chat_model.propose_tool(
+                message,
+                list(allowed_tools),
+                [mention.to_dict() for mention in recognition.mentions],
+            )
+            plan = validate_tool_plan(
+                raw,
+                allowed_tools=allowed_tools,
+                recognized_drug_ids=recognition.drug_ids,
+                message=message,
+                max_query_chars=self.settings.max_message_chars,
+            )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Model tool proposal rejected: %s", exc)
+            trace.append(
+                {
+                    "tool": "model_tool_plan",
+                    "status": "warn",
+                    "summary": f"模型工具参数未采用：{exc}",
+                }
+            )
+            return None
+        if plan is None:
+            trace.append(
+                {
+                    "tool": "model_tool_plan",
+                    "status": "skipped",
+                    "summary": "模型未提出工具调用。",
+                }
+            )
+            return None
+        trace.append(
+            {
+                "tool": "model_tool_plan",
+                "status": "ok",
+                "summary": (
+                    f"模型提出 {plan['tool']} 参数，已通过本地白名单与原话依据校验。"
+                ),
+            }
+        )
+        return plan
+
+    def _append_model_summary(
+        self,
+        message: str,
+        intent: str,
+        answer: dict,
+        trace: list[dict],
+    ) -> None:
+        if (
+            self.chat_model is None
+            or intent not in MODEL_SUMMARY_INTENTS
+            or answer.get("refused")
+        ):
+            return
+        candidates = build_summary_candidates(answer)
+        if len(candidates) < 2:
+            return
+        try:
+            selected_ids = self.chat_model.select_summary_sentences(
+                message, candidates
+            )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Model summary selection failed: %s", exc)
+            trace.append(
+                {
+                    "tool": "model_summary",
+                    "status": "warn",
+                    "summary": "模型摘要生成失败，已保留完整本地回答。",
+                }
+            )
+            return
+        try:
+            selected = validate_summary_ids(selected_ids, candidates)
+            block = build_summary_block(selected) if selected else None
+        except (TypeError, ValueError) as exc:
+            logger.warning("Model summary selection rejected: %s", exc)
+            trace.append(
+                {
+                    "tool": "model_summary",
+                    "status": "warn",
+                    "summary": "模型摘要选择未通过本地校验，已保留完整本地回答。",
+                }
+            )
+            return
+        if block is None:
+            trace.append(
+                {
+                    "tool": "model_summary",
+                    "status": "skipped",
+                    "summary": "模型未选取摘要句；完整回答保持不变。",
+                }
+            )
+            return
+        blocks = answer.setdefault("blocks", [])
+        insert_at = next(
+            (
+                index
+                for index, item in enumerate(blocks)
+                if item.get("kind") == "disclaimer"
+            ),
+            len(blocks),
+        )
+        blocks.insert(insert_at, block)
+        trace.append(
+            {
+                "tool": "model_summary",
+                "status": "ok",
+                "summary": (
+                    f"模型从 {len(candidates)} 条已核验说明书中选取 "
+                    f"{len(selected)} 句；摘要仅由原文句子组成，未改写或新增事实。"
+                ),
+            }
+        )
+
     def _finalize(
         self,
         session_id: str,
@@ -431,6 +621,7 @@ class Orchestrator:
         recognition: RecognitionResult,
         answer: dict,
         trace: list[dict],
+        message: str = "",
     ) -> dict:
         blocks = answer.get("blocks", [])
         facts = [block for block in blocks if block.get("kind") == "label_fact"]
@@ -450,6 +641,8 @@ class Orchestrator:
                     "summary": "已追加高风险药物/需医生或药师评估的提示。",
                 }
             )
+        self._append_model_summary(message, intent, answer, trace)
+        blocks = answer.get("blocks", [])
         trace.append(
             {
                 "tool": "answer_builder",
@@ -1206,14 +1399,31 @@ class Orchestrator:
             suggestions=self._suggestions_for_mentions(recognition.mentions, mode="after_precautions"),
         )
 
-    def _general_answer(self, message: str, recognition: RecognitionResult) -> dict:
+    def _general_answer(
+        self,
+        message: str,
+        recognition: RecognitionResult,
+        search_plan: dict | None = None,
+    ) -> dict:
         builder = AnswerBuilder(self.kb, "general")
         self._append_scope_notes(builder, recognition)
+        default_query = message
+        if not re.search(r"什么|哪|怎么|注意|禁忌|用法|用量|保存|不良|适应", message):
+            default_query = message + " 适应症 用法 禁忌 注意事项"
         for mention in recognition.mentions:
-            query = message
-            if not re.search(r"什么|哪|怎么|注意|禁忌|用法|用量|保存|不良|适应", message):
-                query = message + " 适应症 用法 禁忌 注意事项"
-            hits = self.kb.search(query, top_k=3, drug_ids=[mention.drug_id])
+            hits = []
+            if search_plan is not None:
+                arguments = search_plan["arguments"]
+                hits = self.kb.search(
+                    arguments["query"],
+                    top_k=arguments["top_k"],
+                    drug_ids=[mention.drug_id],
+                    sections=arguments["sections"] or None,
+                )
+            if not hits:
+                hits = self.kb.search(
+                    default_query, top_k=3, drug_ids=[mention.drug_id]
+                )
             for result in hits:
                 builder.add_label_fact(result.chunk.chunk_id)
         self._append_high_risk(builder, recognition)

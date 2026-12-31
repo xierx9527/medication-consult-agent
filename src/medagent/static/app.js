@@ -15,6 +15,7 @@ const state = {
 
 const KIND_META = {
   label_fact: { badge: '说明书事实' },
+  ai_summary: { badge: 'AI 辅助摘要' },
   general_reminder: { badge: '通用安全提醒' },
   seek_care: { badge: '需咨询医生或药师' },
   kb_note: { badge: '检索范围说明' },
@@ -300,7 +301,7 @@ function renderStats() {
     ? `嵌入 ${stats.embedding_model || ''}`.trim()
     : '本地 hashing';
   const chatLabel = stats.chat_model && stats.chat_model.enabled
-    ? `对话模型 ${stats.chat_model.model || ''}`.trim()
+    ? `对话模型 ${stats.chat_model.model || ''}（意图/参数/受控摘要）`
     : '规则意图';
   const caption = createEl(
     'p',
@@ -333,6 +334,9 @@ function renderDrugs() {
       drug.generic_name,
       drug.trade_name,
       drug.ingredient,
+      ...(Array.isArray(drug.aliases)
+        ? drug.aliases.map((alias) => (typeof alias === 'string' ? alias : alias.text || ''))
+        : []),
       drug.manufacturer,
       drug.approval_number,
       drug.specification,

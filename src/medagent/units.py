@@ -21,6 +21,9 @@ VOLUME_FACTORS = {
     "L": Decimal("1"),
     "mL": Decimal("0.001"),
 }
+CONVERSION_DISCLAIMER = (
+    "本工具只做质量或体积单位换算，不提供剂量、频次、片数或疗程建议。"
+)
 UNIT_ALIASES = {
     "kg": "kg",
     "千克": "kg",
@@ -50,6 +53,13 @@ _CONVERSION_RE = re.compile(
     rf"(?P<value>\d+(?:\.\d+)?)\s*(?P<from>{_UNIT_PATTERN})\s*"
     r"(?:等于|等于多少|是|=|＝|换算成|换算为|换成|转换成|折合|合)\s*"
     rf"(?:多少|几)?\s*(?P<to>{_UNIT_PATTERN})(?![A-Za-z])"
+)
+_NUMERIC_UNIT_RE = re.compile(
+    rf"(?P<value>\d+(?:\.\d+)?)\s*(?P<unit>{_UNIT_PATTERN})(?![A-Za-z])"
+)
+_TARGET_UNIT_RE = re.compile(
+    rf"(?:等于|相当于|换算(?:成|为)?|转换成|折算(?:成|为)?|折合(?:成|为)?|换成|是|=|＝)"
+    rf"\s*[?？]?\s*(?:多少|几)?\s*(?P<unit>{_UNIT_PATTERN})(?![A-Za-z])"
 )
 
 
@@ -95,8 +105,49 @@ def convert_units(value, from_unit: str, to_unit: str) -> dict:
         "result_text": _clean_number(result),
         "dimension": dimension,
         "display": f"{_clean_number(amount)} {source} = {_clean_number(result)} {target}",
-        "disclaimer": "本工具只做质量或体积单位换算，不提供剂量、频次、片数或疗程建议。",
+        "disclaimer": CONVERSION_DISCLAIMER,
     }
+
+
+def numeric_unit_pairs(text: str) -> list[dict]:
+    """Return explicit ``number + unit`` pairs from user text.
+
+    Used to verify model-proposed tool arguments against the original message:
+    the model may normalise a unit or number format, but may not invent a value
+    or a measurement that the user did not write.
+    """
+
+    pairs: list[dict] = []
+    for match in _NUMERIC_UNIT_RE.finditer(text or ""):
+        try:
+            amount = Decimal(match.group("value"))
+            unit = canonical_unit(match.group("unit"))
+        except (InvalidOperation, UnitError):
+            continue
+        pairs.append(
+            {
+                "value": amount,
+                "value_text": match.group("value"),
+                "unit": unit,
+                "start": match.start(),
+                "end": match.end(),
+            }
+        )
+    return pairs
+
+
+def conversion_target_units(text: str) -> list[str]:
+    """Return target units explicitly written after a conversion cue."""
+
+    units: list[str] = []
+    for match in _TARGET_UNIT_RE.finditer(text or ""):
+        try:
+            unit = canonical_unit(match.group("unit"))
+        except UnitError:
+            continue
+        if unit not in units:
+            units.append(unit)
+    return units
 
 
 def detect_conversion_request(message: str) -> dict | None:
@@ -111,6 +162,5 @@ def detect_conversion_request(message: str) -> dict | None:
             "from_unit": match.group("from"),
             "to_unit": match.group("to"),
             "value": float(match.group("value")),
-            "disclaimer": "本工具只做质量或体积单位换算，不提供剂量、频次、片数或疗程建议。",
+            "disclaimer": CONVERSION_DISCLAIMER,
         }
-

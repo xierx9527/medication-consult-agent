@@ -794,6 +794,12 @@ summary:focus-visible {
   background: #f9fdfc;
 }
 
+.block-ai_summary {
+  --accent: #1d4ed8;
+  --soft: #e6edff;
+  background: #f7faff;
+}
+
 .block-general_reminder {
   --accent: #b45309;
   --soft: #fff3df;

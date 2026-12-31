@@ -62,6 +62,10 @@ class KnowledgeBase:
                 "Run `python scripts/build_labels.py` first."
             )
         self.catalog = load_json(settings.curated_dir / "drug_catalog.json", {"drugs": []})
+        self.catalog_aliases: dict[str, list] = {}
+        for raw in self.catalog.get("drugs", []) or []:
+            if isinstance(raw, dict) and raw.get("drug_id"):
+                self.catalog_aliases[raw["drug_id"]] = list(raw.get("aliases", []) or [])
         self.manifest = load_json(settings.labels_dir / "_manifest.json", {})
 
         self.chunks: list[Chunk] = []
@@ -334,6 +338,22 @@ class KnowledgeBase:
     def label_summary(self, label: dict) -> dict:
         version = label.get("version") or {}
         source = label.get("source") or {}
+        aliases = list(label.get("aliases", []) or [])
+        seen = {
+            (
+                alias.get("text") if isinstance(alias, dict) else alias,
+                alias.get("type", "ingredient") if isinstance(alias, dict) else "ingredient",
+            )
+            for alias in aliases
+        }
+        for alias in self.catalog_aliases.get(label["drug_id"], []):
+            key = (
+                alias.get("text") if isinstance(alias, dict) else alias,
+                alias.get("type", "ingredient") if isinstance(alias, dict) else "ingredient",
+            )
+            if key not in seen:
+                aliases.append(alias)
+                seen.add(key)
         return {
             "drug_id": label["drug_id"],
             "generic_name": label.get("generic_name", ""),
@@ -346,7 +366,7 @@ class KnowledgeBase:
             "version_date": version.get("effective_version_date", ""),
             "approved_date": version.get("approved_date", ""),
             "risk_tags": label.get("risk_tags", []),
-            "aliases": label.get("aliases", []),
+            "aliases": aliases,
             "source_name": source.get("name", ""),
             "source_type": source.get("type", ""),
             "source_url": source.get("page_url") or source.get("url", ""),

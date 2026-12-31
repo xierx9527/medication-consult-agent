@@ -31,7 +31,15 @@ docker compose up -d --build
 
 Compose 中的 `embedding` 使用 CPU 运行 BGE；不需要宿主机的 Conda 环境、本地模型目录或 GPU。Compose 会忽略 `.env` 中给本机 Python 使用的 `MEDAGENT_EMBED_BASE_URL`，始终使用内置 BGE 服务。
 
-DeepSeek 对话模型是可选项：`.env` 中设置 `OPENAI_API_KEY`（或 `MEDAGENT_CHAT_API_KEY`）和 `MEDAGENT_CHAT_MODEL=deepseek-flash` 后启用；没有密钥时仍可使用规则意图、检索和安全护栏。DeepSeek 不提供 embedding，脚本不要为它设置嵌入模型。
+DeepSeek 对话模型是可选项：`.env` 中设置 `OPENAI_API_KEY`（或 `MEDAGENT_CHAT_API_KEY`）和 `MEDAGENT_CHAT_MODEL=deepseek-flash` 后启用；没有密钥时仍可使用规则意图、检索和安全护栏。启用后它承担意图分类、低风险工具参数建议，以及从已校验说明书中选取受控摘要；参数和摘要都要经过本地校验，失败回退本地路径。DeepSeek 是推理型服务时，需给它足够的 `MEDAGENT_CHAT_MAX_TOKENS`（默认 1024），否则推理 token 可能占满额度导致正文为空；应用会安全回退。DeepSeek 不提供 embedding，脚本不要为它设置嵌入模型。
+
+### 可选的离线别名候选
+
+```powershell
+python scripts\suggest_aliases.py --drug-id acarbose-capsules
+```
+
+默认输出到 `var/alias-suggestions.json`，标记为未审核草稿，不会修改 `drug_catalog.json`，也不会在运行时生效。候选必须结合说明书名称、厂家、剂型和来源人工核对后，才能加入经校对的别名表。
 
 后续启动不需要重新构建：
 

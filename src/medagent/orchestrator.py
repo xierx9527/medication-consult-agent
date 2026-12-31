@@ -30,7 +30,7 @@ from .knowledge import KnowledgeBase
 from .label_extract import label_holder
 from .model_clients import INTENT_LABELS, ChatModel
 from .reminders import ReminderError, ReminderStore
-from .textutil import sentences_with_keywords
+from .textutil import keyword_excerpt
 from .units import detect_conversion_request
 
 logger = logging.getLogger(__name__)
@@ -613,9 +613,11 @@ class Orchestrator:
         found = []
         for section in ("precautions", "overdose"):
             for chunk in self.kb.section_chunks(drug_id, [section]):
-                hits = sentences_with_keywords(chunk.text, OVERDOSE_KEYWORDS, max_sentences=2)
-                if hits:
-                    found.append((len(hits), section, chunk, "\n".join(hits)))
+                excerpt, hit_count = keyword_excerpt(
+                    chunk.text, OVERDOSE_KEYWORDS, max_sentences=2
+                )
+                if hit_count:
+                    found.append((hit_count, section, chunk, excerpt))
         if not found:
             return None
         # Prefer the overdose section, then a precautions chunk with the most hits.
@@ -1027,14 +1029,14 @@ class Orchestrator:
         for mention in mentions:
             found_for_drug = 0
             for chunk in self.kb.section_chunks(mention.drug_id, ["dosage", "precautions"]):
-                sentences = sentences_with_keywords(
+                excerpt, _ = keyword_excerpt(
                     chunk.text, ADMIN_HINT_KEYWORDS, max_sentences=max_sentences
                 )
-                if not sentences:
+                if not excerpt:
                     continue
                 builder.add_label_fact(
                     chunk.chunk_id,
-                    text="\n".join(sentences),
+                    text=excerpt,
                     title_suffix="说明书原文·服用时间/方式节选",
                 )
                 added = True

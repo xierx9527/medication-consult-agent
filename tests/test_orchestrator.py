@@ -5,6 +5,9 @@ import uuid
 
 from support import cleanup, make_application
 
+from medagent.answers import AnswerBuilder
+from medagent.textutil import split_sentences
+
 
 class OrchestratorTests(unittest.TestCase):
     @classmethod
@@ -89,6 +92,41 @@ class OrchestratorTests(unittest.TestCase):
         )
         self.assertNotIn("一日2次", all_fact_text)
         self.assertTrue(any("立即就医" in block["text"] for block in third["answer"]["blocks"]))
+
+    def test_label_facts_are_contiguous_verbatim_label_text(self):
+        session_id = self.new_session()
+        for message in (
+            "阿莫西林和布洛芬能一起吃吗",
+            "这个药一天吃几次",
+            "我想把剂量加倍好得快",
+        ):
+            response = self.chat(message, session_id)
+            facts = [
+                block
+                for block in response["answer"]["blocks"]
+                if block["kind"] == "label_fact"
+            ]
+            self.assertTrue(facts, message)
+            for block in facts:
+                chunk = self.app.kb.chunk_by_id[block["meta"]["chunk_id"]]
+                compact_text = "".join(block["text"].split())
+                compact_chunk = "".join(chunk.text.split())
+                self.assertIn(compact_text, compact_chunk, block["title"])
+
+    def test_answer_builder_falls_back_to_full_chunk_for_noncontiguous_excerpt(self):
+        chunk = self.app.kb.chunk_by_id["ibuprofen-sr-capsules:precautions:01"]
+        sentences = split_sentences(chunk.text)
+        self.assertGreater(len(sentences), 2)
+        assembled = sentences[0] + "\n" + sentences[-1]
+        self.assertNotIn(assembled, chunk.text)
+        builder = AnswerBuilder(self.app.kb, "test")
+        block = builder.add_label_fact(
+            chunk.chunk_id, text=assembled, title_suffix="说明书原文·节选"
+        )
+        self.assertEqual(
+            "".join(block["text"].split()), "".join(chunk.text.split())
+        )
+        self.assertTrue(block["title"].endswith("（说明书原文）"))
 
     def test_curated_rule_reaches_answer_and_high_risk_warning(self):
         response = self.chat(

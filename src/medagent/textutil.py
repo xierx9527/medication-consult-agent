@@ -213,10 +213,40 @@ def sentences_with_keywords(text: str, keywords: list[str], max_sentences: int =
     return hits
 
 
+def keyword_excerpt(
+    text: str, keywords: list[str], max_sentences: int = 3
+) -> tuple[str, int]:
+    """Return a contiguous, verbatim excerpt covering matching sentences.
+
+    Selected sentences are often not adjacent in the label. Joining them would
+    create text that is not a substring of the source chunk, so include every
+    sentence between the first and last hit instead.
+    """
+
+    hits = sentences_with_keywords(text, keywords, max_sentences=max_sentences)
+    if not hits:
+        return "", 0
+    spans: list[tuple[int, int]] = []
+    cursor = 0
+    for sentence in hits:
+        start = text.find(sentence, cursor)
+        if start < 0:
+            start = text.find(sentence)
+        if start < 0:
+            continue
+        end = start + len(sentence)
+        spans.append((start, end))
+        cursor = end
+    if not spans:
+        return "", 0
+    start = min(start for start, _ in spans)
+    end = max(end for _, end in spans)
+    return text[start:end], len(spans)
+
+
 def first_nonempty(mapping: dict, *keys: str) -> str:
     for key in keys:
         value = mapping.get(key)
         if value:
             return value
     return ""
-

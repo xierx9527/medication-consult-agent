@@ -58,7 +58,7 @@
 
 ## 4. 说明书事实与通用提醒
 
-- `label_fact`：文本必须是某个切块原文或其逐字子串（节选），至少绑定一个 `citation_id`；引用卡必须带厂家、批准文号、版本日期、章节、来源。
+- `label_fact`：文本必须是某个切块原文或其连续的逐字子串（节选），至少绑定一个 `citation_id`；不得把多个不连续句子拼接成“说明书原文”。引用卡必须带厂家、批准文号、版本日期、章节、来源。
 - `general_reminder`：通用安全提醒，不是说明书原文，不带 `citation_id`。
 - `seek_care` / `kb_note` / `interaction_check` / `interval_guidance`：分别是升级提示、检索范围说明、规则结果和间隔说明；与 `label_fact` 使用不同标签和样式。
 - 人工交互表 `evidence[].quote` 在加载时与对应说明书章节做空白归一化后的**逐字**比对；不匹配记为 warning，测试要求为零。

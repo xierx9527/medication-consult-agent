@@ -11,6 +11,7 @@ from medagent.guardrails import (
     is_dose_change_request,
 )
 from medagent.units import UnitError, convert_units, detect_conversion_request
+from medagent.textutil import keyword_excerpt
 
 
 class GuardrailTests(unittest.TestCase):
@@ -68,6 +69,13 @@ class GuardrailTests(unittest.TestCase):
         self.assertIsNotNone(detected)
         self.assertEqual(detected["result_text"], "500")
         self.assertIsNone(detect_conversion_request("这个药一天吃几次"))
+
+    def test_keyword_excerpt_keeps_intervening_label_text(self):
+        text = "第一句。第二句需要关注。第三句是间隔原文。第四句也需要关注。第五句。"
+        excerpt, hits = keyword_excerpt(text, ["需要关注"], max_sentences=2)
+        self.assertEqual(hits, 2)
+        self.assertIn("第三句是间隔原文", excerpt)
+        self.assertIn(excerpt, text)
 
 
 if __name__ == "__main__":

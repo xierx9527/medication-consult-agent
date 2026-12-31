@@ -12,6 +12,10 @@ DISCLAIMER_TEXT = (
 )
 
 
+def _compact(text: str) -> str:
+    return "".join((text or "").split())
+
+
 class AnswerBuilder:
     def __init__(self, kb: KnowledgeBase, intent: str):
         self.kb = kb
@@ -69,12 +73,24 @@ class AnswerBuilder:
         if chunk is None:
             return None
         label = self.kb.labels[chunk.drug_id]
-        display_text = (text if text is not None else chunk.text).strip()
-        if text is not None and "".join(display_text.split()) != "".join(chunk.text.split()):
-            suffix = title_suffix or "说明书原文·节选"
-        else:
-            suffix = title_suffix or "说明书原文"
+        if text is None:
             display_text = chunk.text
+            suffix = title_suffix or "说明书原文"
+        else:
+            display_text = text.strip()
+            compact_text = _compact(display_text)
+            compact_chunk = _compact(chunk.text)
+            if compact_text and compact_text in compact_chunk:
+                if compact_text == compact_chunk:
+                    display_text = chunk.text
+                    suffix = title_suffix or "说明书原文"
+                else:
+                    suffix = title_suffix or "说明书原文·节选"
+            else:
+                # Fail closed: never present an assembled or edited string as
+                # verbatim label text. The complete source chunk is safe.
+                display_text = chunk.text
+                suffix = "说明书原文"
         citation_id = self.cite_chunk(chunk_id)
         return self.add_block(
             kind="label_fact",
@@ -124,4 +140,3 @@ class AnswerBuilder:
         if extra:
             answer.update(extra)
         return answer
-
